@@ -9,8 +9,8 @@ function load(root,tf,asof){
  const [date,...nums]=line.split(','),m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(date);
  if(!m||nums.length!==5||nums.some(x=>!x.trim()||!Number.isFinite(+x)))throw Error('Invalid row: '+line);
  const t=Date.UTC(+m[3],+m[1]-1,+m[2]),[o,h,l,c,v]=nums.map(Number),d=new Date(t);
- if(d.getUTCMonth()!==+m[1]-1||d.getUTCDate()!==+m[2]||t<=prev||l<=0||h<Math.max(o,c,l)||l>Math.min(o,c)||v<0||[0,6].includes(d.getUTCDay())||(tf==='1W'&&d.getUTCDay()!==1))throw Error('Invalid or unordered candle: '+line);
- prev=t;return {date:d.toISOString().slice(0,10),t:t/1000,o,h,l,c,v};
+ if(d.getUTCMonth()!==+m[1]-1||d.getUTCDate()!==+m[2]||t<=prev||l<=0||h<Math.max(o,c,l)||l>Math.min(o,c)||v<0||[0,6].includes(d.getUTCDay()))throw Error('Invalid or unordered candle: '+line);
+ prev=t;return {date:d.toISOString().slice(0,10),t:tf==='1W'?(t/1000-((d.getUTCDay()+6)%7)*86400):t/1000,o,h,l,c,v};
  }).filter(r=>tf==='1D'?r.t*1000<=asof:r.t*1000+4*86400000<=asof);
 }
 module.exports={load,files};
