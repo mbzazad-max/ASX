@@ -26,7 +26,7 @@ jobs:
         with:
           node-version: '22'
       - run: node build/render.cjs stock-data
-      - run: test -s public/index.html && grep -q 'CBA Cycle' public/index.html
+      - run: test -s public/index.html && test -s public/cba/index.html && grep -q '/asx/cba/' public/index.html && grep -q 'CBA Cycle' public/cba/index.html
       - run: npx --yes wrangler@4 deploy
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
