@@ -1,0 +1,33 @@
+name: Build and deploy ASX
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'build/**'
+      - 'worker/**'
+      - 'wrangler.jsonc'
+      - '.github/workflows/build.yml'
+permissions:
+  contents: read
+concurrency:
+  group: asx-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: mbzazad-max/stock-data
+          path: stock-data
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node build/render.cjs stock-data
+      - run: test -s public/index.html && grep -q 'CBA Cycle' public/index.html
+      - run: npx --yes wrangler@4 deploy
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
