@@ -24,7 +24,9 @@
 
     // early warning
     c.append(el('p', null, `<b>⚡ Early warning</b> is on the ${dd(ex && ex.day)} low (${f(ex && ex.v)})${F.live ? ', still live' : ', <b>no longer live</b>'}. It restarts on a <b>new 30-day closing low</b>: a close at or below the lowest close of the previous 29 trading days.`));
-    c.append(table(['Session', 'Close at or below', 'From now', 'Set by the close of'], F.sessions.map((s) => [dw(s.day), `<b>${f(s.level)}</b>`, sp(s.pct), dw(s.set_by)])));
+    c.append(table(['Session', 'Close at or below', 'From now', 'Set by the close of'], F.sessions.map((s) => [dw(s.day) + (s.ex_div !== undefined ? ' <span class="rf-pill" title="ex-dividend">ex-div</span>' : ''), `<b>${f(s.level)}</b>`, sp(s.pct), dw(s.set_by)])));
+    if (P.ex_low) c.append(el('p', 'note', `⚠️ That low came within 3 sessions of the ${dd(P.ex_low.ex)} ex-dividend date${P.ex_low.amt ? ` ($${P.ex_low.amt.toFixed(2)})` : ''}: part of the drop is the dividend coming off the price, not selling.`));
+    if (F.sessions.some((s) => s.ex_div !== undefined)) c.append(el('p', 'note', `An <b>ex-div</b> session is marked: on that day the price drops by about the dividend, which alone can set a new 30-day low.`));
     const hl = ex && F.sessions.length && F.sessions[0].level > ex.v;
     c.append(el('p', 'note', `The bar rises as older, lower closes drop out of the window. ${hl ? `A new 30-day low above ${f(ex.v)} would be a <b>higher low</b>, the usual start of a new bottom; the early signs (RSI divergence, key reversal, 10D, ★ swing break, 20D) then count from that day.` : ''} Each row assumes the sessions before it close above their own level (if one doesn't, the watch has already restarted there). Dates skip weekends and known ASX holidays.`));
 

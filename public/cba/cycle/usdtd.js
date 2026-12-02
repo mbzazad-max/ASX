@@ -185,7 +185,7 @@ function make(A) {
   function fastSection(F, top) {
     const box = el('div'); box.style.cssText = 'border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin:4px 0 12px';
     const X = F.extreme, col = /confirmed|Best/.test(F.status) ? tc(top) : /warning|Setup|possible/.test(F.status) ? 'var(--warn)' : 'var(--muted)';
-    box.append(el('p', { className: 'rf-note' }, `<b style="color:var(--ink);font-size:14px">⚡ Early warning (daily)</b> · fast signs after the latest ${NM} <b>30-day ${top ? 'high' : 'low'}</b>: ${f2(X.v)} on ${dd(X.day)}${X.days_ago ? ` (${X.days_ago} days ago)` : ' (today)'}${OB ? '' : `, BTC ${usd(X.btc)}`}. Earlier than the signs below, with more false alarms: they call a short-term ${B ? (top ? NM + ' pullback' : NM + ' bounce') : (top ? 'crypto bounce' : 'crypto pullback')}, not the cycle turn.`));
+    box.append(el('p', { className: 'rf-note' }, `<b style="color:var(--ink);font-size:14px">⚡ Early warning (daily)</b> · fast signs after the latest ${NM} <b>30-day ${top ? 'high' : 'low'}</b>: ${f2(X.v)} on ${dd(X.day)}${X.days_ago ? ` (${X.days_ago} days ago)` : ' (today)'}${OB || A.nobtc ? '' : `, BTC ${usd(X.btc)}`}. Earlier than the signs below, with more false alarms: they call a short-term ${B ? (top ? NM + ' pullback' : NM + ' bounce') : (top ? 'crypto bounce' : 'crypto pullback')}, not the cycle turn.`));
     const dv = F.divergence;
     box.append(el('p', null, `<b style="color:${col}">${F.status}.</b>` + (dv ? ` <span style="color:var(--muted)">Daily RSI: ${dd(dv.prev_day)} ${top ? 'high' : 'low'} ${dv.prev_rsi} → ${dd(X.day)} ${dv.rsi}${dv.divergence ? (top ? ' (weaker: divergence)' : ' (stronger: divergence)') : ' (no divergence)'}.</span>` : '')));
     const fmtRow = (lab, s, isBase) => [
@@ -245,7 +245,7 @@ function make(A) {
     const col = /likely in|confirmed/.test(w.status) ? tc(top) : /warning|setup/.test(w.status) ? 'var(--warn)' : 'var(--muted)';
     if (w.fast) c.append(fastSection(w.fast, top));
     const ST = w.since_turn, opp = top ? 'low' : 'high', own = top ? 'high' : 'low';
-    const bt = (v) => (OB ? '' : `, BTC ${usd(v)}`);
+    const bt = (v) => (OB || A.nobtc ? '' : `, BTC ${usd(v)}`);   // Stocks: same fix for the swing-confirmation heading
     const track = w.mode === 'waiting' ? `nothing to track yet: ${NM} made a new 90-day ${opp} on ${dd(ST.day)} (${f2(ST.v)}${bt(ST.btc)})`
       : w.mode === 'since_turn' ? `the ${own} since the ${dd(ST.day)} ${NM} ${opp} (${f2(ST.v)}): <b>${f2(X.v)}</b> on ${dd(X.day)}${X.days_ago ? ` (${X.days_ago} days ago)` : ' (today)'}${bt(X.btc)}`
       : `the latest ${NM} <b>90-day ${own}</b>: ${f2(X.v)} on ${dd(X.day)}${X.days_ago ? ` (${X.days_ago} days ago)` : ' (today)'}${bt(X.btc)}`;
