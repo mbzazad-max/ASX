@@ -186,7 +186,7 @@ function summarise(list, key, baseKey) {
 }
 
 function analyse(B, tf, halfT, scale = 1, over = {}) {
-  const p = { ...P[tf], tol: P[tf].tol * scale, move: P[tf].move * scale, pole: P[tf].pole * scale, ...over }, cache = new Map(), pv = pivots(B, p.k);
+  const p = { ...P[tf], tol: P[tf].tol * scale, move: P[tf].move * scale, pole: P[tf].pole * scale, near: Math.min(60, (tf === 'daily' ? 20 : 30) * scale), ...over }, cache = new Map(), pv = pivots(B, p.k);
   const L = [...lines(B, pv.lo, 1, p), ...lines(B, pv.hi, -1, p)];
   const T = [], K = [];
   for (const x of L) { const ev = follow(B, x, p, cache); x.ev = ev; ev.touches.forEach((t) => T.push({ ...t, side: x.side })); if (ev.brk) K.push({ ...ev.brk, side: x.side }); }
@@ -209,12 +209,18 @@ function analyse(B, tf, halfT, scale = 1, over = {}) {
       pts: (() => { const cs = n - CH, i0 = Math.max(x.i1, cs); return [[i0 - cs, r2(x.at(i0))], [n - 1 - cs + EXT, r2(x.at(n - 1 + EXT))]]; })(), now: r2(v), next: r2(vNext), pct: r1((v / last.c - 1) * 100),
       slope_month: r1(((x.at(n - 1 + (tf === 'daily' ? 21 : 4.33)) / v) - 1) * 100), zone: [r2(v * (1 - p.tol)), r2(v * (1 + p.tol))] };
   }).filter((x) => x.kind === 'support' ? x.now < last.c * (1 + p.tol) : x.now > last.c * (1 - p.tol))
-    .filter((x) => x.now > 0 && Math.abs(x.pct) <= (tf === 'daily' ? 20 : 30))   // near enough to matter (a steep old line can sit far away)
+    .filter((x) => x.now > 0 && Math.abs(x.pct) <= p.near)   // near enough to matter (a steep old line can sit far away)
     .sort((a, b) => Math.abs(a.pct) - Math.abs(b.pct));
+  // when nothing is near: why (owner, 3 Dec 2026: "for some assets you didn't draw any trend line")
+  const allLive = L.filter((x) => !x.ev.brk && n - 1 - x.i1 <= p.live && x.known < n && x.at(n - 1) > 0);
+  const recentBreaks = L.filter((x) => x.ev.brk && n - 1 - x.ev.brk.i <= (tf === 'daily' ? 120 : 26)).length;
+  const farthest = allLive.map((x) => ({ kind: x.side > 0 ? 'support' : 'resistance', pct: r1((x.at(n - 1) / last.c - 1) * 100) }))
+    .filter((x) => Math.abs(x.pct) > p.near).sort((a, b) => Math.abs(a.pct) - Math.abs(b.pct));
+  const none = { recent_breaks: recentBreaks, recent_window: tf === 'daily' ? '6 months' : '6 months', far: farthest.slice(0, 2), near: p.near };
   const liveNear = [...live.filter((x) => x.kind === 'support').slice(0, 3), ...live.filter((x) => x.kind === 'resistance').slice(0, 3)].sort((a, b) => Math.abs(a.pct) - Math.abs(b.pct));
   const recentFlags = F.slice().sort((a, b) => b.i - a.i).slice(0, 6).map((x) => ({ side: x.side > 0 ? 'bull' : 'bear', day: day(B[x.i].t), close: r2(B[x.i].c), target: r2(x.target), stop: r2(x.stop),
     result: x.res == null ? 'open' : x.res ? 'target hit' : 'stopped' }));
-  return { tf, params: p, record: rec, live: liveNear, forming: formingFlags(B, p), recent_flags: recentFlags,
+  return { tf, params: p, record: rec, live: liveNear, none, forming: formingFlags(B, p), recent_flags: recentFlags,
     chart: B.slice(-CH).map((b) => [day(b.t), r2(b.c), r2(b.h), r2(b.l)]), ext: EXT };
 }
 
