@@ -5,10 +5,10 @@
   'use strict';
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const dd = (s) => { if (!s) return '—'; const d = new Date(s + 'T00:00:00Z'); return d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
-  const f = (v) => (v == null ? '—' : '$' + (+v).toFixed(2));
+  let U = '$'; const f = (v) => (v == null ? '—' : U + (+v).toFixed(2));
   const sp = (v) => (v == null ? '—' : `<span class="${v > 0 ? 'pos' : v < 0 ? 'neg' : ''}">${v > 0 ? '+' : ''}${(+v).toFixed(1)}%</span>`);
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
-  const pill = (txt, kind) => `<span class="rf-pill" style="${kind === 'ok' ? 'background:var(--up-bg);color:var(--up)' : kind === 'warn' ? 'background:var(--warn-bg);color:var(--warn)' : ''}">${txt}</span>`;
+  const pill = (txt, kind) => `<span class="rf-pill" style="white-space:normal;max-width:100%;${kind === 'ok' ? 'background:var(--up-bg);color:var(--up)' : kind === 'warn' ? 'background:var(--warn-bg);color:var(--warn)' : ''}">${txt}</span>`;
   function table(head, rows) {
     const t = el('table');
     t.append(el('thead', null, '<tr>' + head.map((h) => `<th>${h}</th>`).join('') + '</tr>'));
@@ -60,8 +60,10 @@
   function divCard(name, P) {
     const V = P.dividends; if (!V) return null;
     const c = card('Dividends <span style="font-weight:400;color:var(--muted);font-size:13px">(not in the price returns above)</span>');
-    c.append(el('p', null, `Last 12 months: <b>$${V.ttm.toFixed(2)}</b> a share = <b>${V.yield}%</b> at ${f(P.price)} (${V.grossed}% grossed up for full franking). ${V.next_hint}`));
-    c.append(el('p', 'note', `On the ex-dividend date the price drops by about the dividend (1.3–2.3% for ${name} lately). That drop alone can set a new 30-day low on the daily signs, so check the date before reading a fresh low as weakness.`));
+    const wh = V.market === 'US' ? ' US dividends carry US withholding tax for an Australian resident (usually 15% with a W-8BEN form, 30% without); check your own situation with your accountant.' : '';
+    if (V.small) { c.append(el('p', null, `Last 12 months: <b>$${V.ttm.toFixed(2)}</b> a share = <b>${V.yield}%</b> at ${f(P.price)}: too small to move the price on ex-dates, so they are not flagged.${wh}`)); return c; }
+    c.append(el('p', null, `Last 12 months: <b>$${V.ttm.toFixed(2)}</b> a share = <b>${V.yield}%</b> at ${f(P.price)}${V.grossed != null ? ` (${V.grossed}% grossed up for full franking)` : ''}. ${V.next_hint}${wh}`));
+    c.append(el('p', 'note', `On the ex-dividend date the price drops by about the dividend (${V.recent.filter((d) => d.pct != null).length ? Math.min(...V.recent.filter((d) => d.pct != null).map((d) => d.pct)).toFixed(1) + '–' + Math.max(...V.recent.filter((d) => d.pct != null).map((d) => d.pct)).toFixed(1) + '%' : 'about the dividend'} for ${name} lately). That drop alone can set a new 30-day low on the daily signs, so check the date before reading a fresh low as weakness.`));
     c.append(table(['Ex-dividend date', 'Dividend', 'Share of the price', 'Price that day'], V.recent.map((d) => [dd(d.ex), d.amt != null ? f(d.amt) : '—', d.pct != null ? d.pct.toFixed(1) + '%' : '—', sp(d.move)])));
     return c;
   }
@@ -83,7 +85,7 @@
     if (Y) { new MutationObserver(() => fold(Y)).observe(Y, { childList: true }); fold(Y); }
     if (!R) return;
     fetch('investor.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((P) => {
-      if (!P) return;
+      if (!P) return; if (P.unit != null) U = P.unit;
       R.replaceChildren(...[investorCard(name, P), zonesCard(name, P), divCard(name, P)].filter(Boolean));
     }).catch(() => {});
   };

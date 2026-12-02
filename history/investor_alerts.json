@@ -2,6 +2,29 @@
  "stocks": {
   "CBA": {
    "alerted": []
+  },
+  "SPX": {
+   "alerted": []
+  },
+  "NVDA": {
+   "alerted": []
+  },
+  "GOOGL": {
+   "alerted": []
+  },
+  "AMZN": {
+   "alerted": []
+  },
+  "TSLA": {
+   "alerted": []
+  },
+  "IBM": {
+   "alerted": []
+  },
+  "DELL": {
+   "alerted": [
+    "pull:2026-11-23"
+   ]
   }
  },
  "log": []

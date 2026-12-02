@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T10:04:52.000Z",
+ "generated": "2026-12-02T12:18:07.000Z",
  "stocks": [
   {
    "sym": "CBA",
@@ -8,6 +8,76 @@
    "last_day": "2026-12-02",
    "days": 7763,
    "weeks": 1602,
+   "dropped_forming": 0,
+   "behind_trading_days": 0
+  },
+  {
+   "sym": "SPX",
+   "file": "SP_DLY_SPX, 1D_f0312.csv",
+   "first_day": "2004-05-21",
+   "last_day": "2026-12-01",
+   "days": 5668,
+   "weeks": 1176,
+   "dropped_forming": 0,
+   "behind_trading_days": 0
+  },
+  {
+   "sym": "NVDA",
+   "file": "BATS_NVDA, 1D_71209.csv",
+   "first_day": "2004-05-20",
+   "last_day": "2026-12-01",
+   "days": 5669,
+   "weeks": 1176,
+   "dropped_forming": 0,
+   "behind_trading_days": 0
+  },
+  {
+   "sym": "GOOGL",
+   "file": "BATS_GOOGL, 1D_fb256.csv",
+   "first_day": "2004-08-19",
+   "last_day": "2026-12-01",
+   "days": 5607,
+   "weeks": 1163,
+   "dropped_forming": 0,
+   "behind_trading_days": 0
+  },
+  {
+   "sym": "AMZN",
+   "file": "BATS_AMZN, 1D_42596.csv",
+   "first_day": "2004-05-20",
+   "last_day": "2026-12-01",
+   "days": 5669,
+   "weeks": 1176,
+   "dropped_forming": 0,
+   "behind_trading_days": 0
+  },
+  {
+   "sym": "TSLA",
+   "file": "BATS_TSLA, 1D_9c2ec.csv",
+   "first_day": "2010-06-29",
+   "last_day": "2026-12-01",
+   "days": 4132,
+   "weeks": 857,
+   "dropped_forming": 0,
+   "behind_trading_days": 0
+  },
+  {
+   "sym": "IBM",
+   "file": "BATS_IBM, 1D_bbcf2.csv",
+   "first_day": "2004-05-20",
+   "last_day": "2026-12-01",
+   "days": 5669,
+   "weeks": 1176,
+   "dropped_forming": 0,
+   "behind_trading_days": 0
+  },
+  {
+   "sym": "DELL",
+   "file": "BATS_DELL, 1D_d8235.csv",
+   "first_day": "2016-08-17",
+   "last_day": "2026-12-01",
+   "days": 2587,
+   "weeks": 537,
    "dropped_forming": 0,
    "behind_trading_days": 0
   }
