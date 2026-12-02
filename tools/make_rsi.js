@@ -98,6 +98,15 @@ let out = patch(src, [
   // card: no BTC box or correlation (no context ticker)
   ["const btcBox = bs.hit != null ?", "const btcBox = true ? '' : bs.hit != null ?"],
   ['No date, levels or BTC behaviour until they agree;', 'No date or levels until they agree;'],
+  // predicted price at the target close, shown right under the date (the same number as the value row lower down,
+  // which on the crypto page was the BTC box; the owner asked for it next to the date, 2 Dec 2026)
+  ['.target .rng{font-size:12.5px;color:var(--muted)}',
+   '.target .rng{font-size:12.5px;color:var(--muted)}\n.target .px{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line,#d5dde5);font-size:13px}\n.target .px .pv{font-family:var(--mono);font-size:20px;font-weight:600}'],
+  ['    const bs = p.btc;\n', `    const pxV = p.vals && p.vals.U, pxLine = cf || !pxV ? '' : pxV.mid == null
+      ? \`<div class="px"><div class="lbl">Predicted ${N} price at the \${p.target} close</div><div class="rng">Lacks confirmation: \${esc(pxV.why)}.</div></div>\`
+      : \`<div class="px"><div class="lbl">Predicted ${N} price at the \${p.target} close</div><span class="pv">\${fmtV('U', pxV.mid)}</span> \${pxV.method === 'D' ? \`<span class="\${cls(pxV.mid / pxV.base - 1)}">\${pct(pxV.mid / pxV.base - 1)}</span> from \${fmtV('U', pxV.base)} at the last close\` : pxV.passed ? \`(now \${fmtV('U', pxV.now)}, already past it)\` : \`(now \${fmtV('U', pxV.now)})\`}<div class="rng num">Range \${fmtV('U', pxV.lo)} – \${fmtV('U', pxV.hi)} · \${pxV.method === 'D' ? \`\${pxV.nb} past \${p.target === Z.hi ? '30 → 70' : '70 → 30'} swings that had moved about as much by this stage\` : \`median of \${pxV.n} past swings, measured from this swing's start\`}\${pxV.low && !p.low ? ' · low confidence' : ''}\${pxV.passed ? \`. ${N} is already past this level, so any further move lacks confirmation\` : ''}. Not yet backtested on ${N}.</div></div>\`;
+    const bs = p.btc;\n`],
+  ["dateBlock}</div>\n      ${trigLine}", "dateBlock}${pxLine}</div>\n      ${trigLine}"],
   // lede
   ["U: '<b>USDT.D + USDC.D</b> RSI(7) sets the swings on these cards; every RSI on the card is this one unless it says BTC. BTCUSD is shown for context only. Dates and levels come only from past swings; where there are too few, the card says so. Dominance RSI at 70 has tended to line up with BTC lows, and at 30 with BTC highs.',",
    `U: '<b>${N}</b> RSI(7) sets the swings on these cards (Daily and Weekly). RSI at 70 = ${N} stretched up (top / take-profit zone); at 30 = stretched down (bottom / buy zone). Dates and levels come only from ${N}\\'s own past swings; where there are too few, the card says so.',`],
