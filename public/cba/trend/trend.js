@@ -20,15 +20,16 @@
   function verdict(R) {
     const a = R.all; if (!a || a.n < 20) return { k: 'few', txt: 'Too few cases' };
     const same = (x) => R.early.n >= 8 && R.late.n >= 8 && Math.sign(R.early.edge) === Math.sign(R.late.edge);
-    if (a.edge >= 5 && same()) return { k: 'good', txt: 'Better than chance' };
-    if (a.edge <= -5 && same()) return { k: 'bad', txt: 'Worse than chance' };
+    const robust = (sg) => !R.signs || R.signs.every((x) => x === sg);   // keeps its direction with other settings
+    if (a.edge >= 5 && same()) return robust(1) ? { k: 'good', txt: 'Better than chance' } : { k: 'flat', txt: 'About chance (not robust)' };
+    if (a.edge <= -5 && same()) return robust(-1) ? { k: 'bad', txt: 'Worse than chance' } : { k: 'flat', txt: 'About chance (not robust)' };
     return { k: 'flat', txt: 'About chance' };
   }
   const EV = [
-    ['support_hold', 'Price touches a support line', 'it bounced 5% (daily) / 10% (weekly) before closing below the line', { good: 'A real buy zone.', flat: 'No better than any day: not a buy signal on its own.', bad: 'Bounces were rarer than on an ordinary day: do not buy just because it touches.', few: '' }],
-    ['resistance_hold', 'Price touches a resistance line', 'it fell 5% / 10% before closing above the line', { good: 'A real sell / trim zone.', flat: 'About chance: a soft sell zone at best.', bad: 'Not a sell zone.', few: '' }],
-    ['support_break', 'Close below a support line', 'it fell another 5% / 10% before closing back above', { good: 'A real warning: a broken support line tends to keep falling.', flat: 'About chance.', bad: 'Breaks below support often reversed.', few: '' }],
-    ['resistance_break', 'Close above a resistance line', 'it rose another 5% / 10% before closing back below', { good: 'Breakouts followed through: worth acting on.', flat: 'About chance.', bad: 'Breakouts mostly failed: do not chase them.', few: '' }],
+    ['support_hold', 'Price touches a support line', 'it bounced {d}% (daily) / {w}% (weekly) before closing below the line', { good: 'A real buy zone.', flat: 'No better than any day: not a buy signal on its own.', bad: 'Bounces were rarer than on an ordinary day: do not buy just because it touches.', few: '' }],
+    ['resistance_hold', 'Price touches a resistance line', 'it fell {d}% / {w}% before closing above the line', { good: 'A real sell / trim zone.', flat: 'About chance: a soft sell zone at best.', bad: 'Not a sell zone.', few: '' }],
+    ['support_break', 'Close below a support line', 'it fell another {d}% / {w}% before closing back above', { good: 'A real warning: a broken support line tends to keep falling.', flat: 'About chance.', bad: 'Breaks below support often reversed.', few: '' }],
+    ['resistance_break', 'Close above a resistance line', 'it rose another {d}% / {w}% before closing back below', { good: 'Breakouts followed through: worth acting on.', flat: 'About chance.', bad: 'Breakouts mostly failed: do not chase them.', few: '' }],
     ['bull_flag', 'Bull flag breakout', 'it reached the flag target (pole height) before the flag low', { good: 'Worth acting on.', flat: 'About chance.', bad: 'Failed more than chance.', few: 'Too rare to judge on this stock.' }],
     ['bear_flag', 'Bear flag breakdown', 'it reached the flag target before the flag high', { good: 'Worth acting on.', flat: 'About chance.', bad: 'Failed more than chance.', few: 'Too rare to judge on this stock.' }],
   ];
@@ -43,7 +44,7 @@
         return `${a.n ? `${a.rate}% <span class="note">vs ${a.base}%</span>` : '—'}<br><span style="color:${col(v.k)};font-weight:500">${v.txt}</span><br><span class="note">${a.n} cases · halves ${R.early.edge != null ? (R.early.edge > 0 ? '+' : '') + R.early.edge : '—'}/${R.late.edge != null ? (R.late.edge > 0 ? '+' : '') + R.late.edge : '—'}</span>`; };
       const ks = ['daily', 'weekly'].map((tf) => verdict(T[tf].record[key]).k);
       const k = ks.includes('good') ? 'good' : ks.every((x) => x === 'few') ? 'few' : ks.includes('bad') && !ks.includes('flat') ? 'bad' : ks.includes('bad') ? 'bad' : 'flat';
-      rows.push([`<b>${label}</b><br><span class="note">worked = ${what}</span>`, cell('daily'), cell('weekly'), use[k] || '']);
+      rows.push([`<b>${label}</b><br><span class="note">worked = ${what.replace('{d}', +(T.daily.params.move * 100).toFixed(1)).replace('{w}', +(T.weekly.params.move * 100).toFixed(1))}</span>`, cell('daily'), cell('weekly'), use[k] || '']);
     }
     c.append(table(['Event', 'Daily: worked vs chance', 'Weekly', 'Use it as'], rows));
     const sum = summary(name, T);
@@ -91,7 +92,7 @@
     const A = T[tf], title = tf === 'daily' ? 'Daily trend lines' : 'Weekly trend lines';
     const c = card(`${title} <span style="font-weight:400;color:var(--muted);font-size:13px">(last ${tf === 'daily' ? 'year' : 'five years'})</span>`);
     const last = A.chart[A.chart.length - 1];
-    c.append(el('p', 'note', `Close ${f(last[1])} on ${dd(last[0])} (last closed ${tf === 'daily' ? 'day' : 'week'}). Green = support line, red = resistance line, each with its ±${(A.params.tol * 100).toFixed(0)}% zone; only unbroken lines with 3+ touches are drawn.`));
+    c.append(el('p', 'note', `Close ${f(last[1])} on ${dd(last[0])} (last closed ${tf === 'daily' ? 'day' : 'week'}). Green = support line, red = resistance line, each with its ±${+(A.params.tol * 100).toFixed(1)}% zone; only unbroken lines with 3+ touches are drawn.`));
     const box = el('div'); box.style.color = 'var(--ink)'; box.innerHTML = chart(name, A); c.append(box);
     if (!A.live.length) { c.append(el('p', 'note', 'No live 3-touch trend line near the price right now.')); return c; }
     const V = (k) => verdict(A.record[k]);
@@ -99,7 +100,9 @@
     const z = [];
     if (sup) z.push(['<b>Buy zone</b> (nearest support)', `<b>${f(sup.zone[0])} – ${f(sup.zone[1])}</b>`, sp(sup.pct), `Touches held ${A.record.support_hold.all.rate}% vs ${A.record.support_hold.all.base}% chance: ${V('support_hold').txt.toLowerCase()}. A <b>close below ${f(sup.zone[0])}</b> breaks it: ${V('support_break').k === 'good' ? 'historically a real warning' : V('support_break').txt.toLowerCase()}.`]);
     if (res) z.push(['<b>Sell / trim zone</b> (nearest resistance)', `<b>${f(res.zone[0])} – ${f(res.zone[1])}</b>`, sp(res.pct), `Touches turned price down ${A.record.resistance_hold.all.rate}% vs ${A.record.resistance_hold.all.base}% chance: ${V('resistance_hold').txt.toLowerCase()}. A <b>close above ${f(res.zone[1])}</b> breaks it: ${V('resistance_break').k === 'bad' ? 'historically these breakouts mostly failed' : V('resistance_break').txt.toLowerCase()}.`]);
-    if (z.length) c.append(table(['Zone', 'Price', 'From now', 'What the record says'], z));
+    if (!sup) z.push(['<b>Buy zone</b>', '—', '—', `No live support line within ${tf === 'daily' ? 20 : 30}% below the price right now.`]);
+    if (!res) z.push(['<b>Sell / trim zone</b>', '—', '—', `No live resistance line within ${tf === 'daily' ? 20 : 30}% above the price right now.`]);
+    c.append(table(['Zone', 'Price', 'From now', 'What the record says'], z));
     c.append(el('p', null, '<b>All live lines</b> (nearest first)'));
     c.append(table(['Line', 'Now', 'From now', 'Touches', 'Slope / month', 'Drawn from'], A.live.map((l) => [l.kind === 'support' ? '<span style="color:var(--up)">Support</span>' : '<span style="color:var(--down,#c0392b)">Resistance</span>', f(l.now), sp(l.pct), l.touches, sp(l.slope_month), `${dd(l.from)} · ${dd(l.p2)} · ${dd(l.p3)}`])));
     return c;
@@ -114,14 +117,14 @@
     const rec = [];
     for (const tf of ['daily', 'weekly']) for (const fl of T[tf].recent_flags.slice(0, 3)) rec.push([`${fl.side === 'bull' ? 'Bull' : 'Bear'} · ${tf}`, dd(fl.day), f(fl.close), `${f(fl.target)} / ${f(fl.stop)}`, fl.result]);
     if (rec.length) { const d = el('details'); d.append(el('summary', 'note', 'Recent flags and how they ended')); d.append(table(['Flag', 'Breakout', 'Close', 'Target / stop', 'Result'], rec)); c.append(d); }
-    c.append(el('p', 'note', `Flag rules: a pole of 8%+ in up to 10 days (weekly: 15%+ in up to 8 weeks), then 4–15 days (3–10 weeks) drifting sideways or against the pole, retracing at most half of it; breakout = first close beyond the flag. Target = pole height from the breakout; stop = the far side of the flag. ${name} is a steady stock: flags are rare on it, so their record is thin.`));
+    c.append(el('p', 'note', `Flag rules: a pole of ${+(T.daily.params.pole * 100).toFixed(1)}%+ in up to 10 days (weekly: ${+(T.weekly.params.pole * 100).toFixed(1)}%+ in up to 8 weeks), then 4–15 days (3–10 weeks) drifting sideways or against the pole, retracing at most half of it; breakout = first close beyond the flag. Target = pole height from the breakout; stop = the far side of the flag. Where flags are rare, their record is thin and the tab says so.`));
     return c;
   }
 
   function methodCard(T) {
     const c = card('How the lines are drawn');
     const p = T.daily.params, w = T.weekly.params;
-    c.append(el('p', 'note', `Pivot lows / highs = the lowest low / highest high of ${p.k} days (${w.k} weeks) on each side, known only that many bars later. A line joins two pivots and counts once a <b>third pivot</b> lands on it (within ${(p.tol * 100).toFixed(0)}% daily, ${(w.tol * 100).toFixed(0)}% weekly) with no close through it in between. It stays live until a close beyond it by more than that margin, or it is ${p.live} days (${w.live} weeks) old. <b>Touch</b> = the low (high) comes within the margin and the close stays on its side; it <b>worked</b> if price then moved ${(p.move * 100).toFixed(0)}% (${(w.move * 100).toFixed(0)}%) away before closing through the line, within ${p.horizon} days (${w.horizon} weeks). <b>Break</b> worked if price moved another ${(p.move * 100).toFixed(0)}% (${(w.move * 100).toFixed(0)}%) within ${p.follow} days (${w.follow} weeks) before closing back across. <b>Chance</b> = the same target and stop from every bar of the history. The verdicts held up with other settings too (pivots of 3–8 days, margins of 0.5–2%, moves of 3–8%). Closed bars only; past record, not a forecast; not financial advice.`));
+    c.append(el('p', 'note', `Pivot lows / highs = the lowest low / highest high of ${p.k} days (${w.k} weeks) on each side, known only that many bars later. A line joins two pivots and counts once a <b>third pivot</b> lands on it (within ${+(p.tol * 100).toFixed(1)}% daily, ${+(w.tol * 100).toFixed(1)}% weekly) with no close through it in between. It stays live until a close beyond it by more than that margin, or it is ${p.live} days (${w.live} weeks) old. <b>Touch</b> = the low (high) comes within the margin and the close stays on its side; it <b>worked</b> if price then moved ${+(p.move * 100).toFixed(1)}% (${+(w.move * 100).toFixed(1)}%) away before closing through the line, within ${p.horizon} days (${w.horizon} weeks). <b>Break</b> worked if price moved another ${+(p.move * 100).toFixed(1)}% (${+(w.move * 100).toFixed(1)}%) within ${p.follow} days (${w.follow} weeks) before closing back across. <b>Chance</b> = the same target and stop from every bar of the history. A verdict only stands if it keeps its direction when the record is re-run with other settings (${T.robust || 'pivots 3/8 days, margins x0.5 / x2, targets x0.6 / x1.6'}); otherwise it shows as “about chance (not robust)”.${T.scale && T.scale !== 1 ? ` Sizes here are ${T.scale}× CBA's (this stock's volatility), so the margins are ${(p.tol * 100).toFixed(1)}% daily / ${(w.tol * 100).toFixed(1)}% weekly and the targets ${(p.move * 100).toFixed(1)}% / ${(w.move * 100).toFixed(1)}%.` : ''} Closed bars only; past record, not a forecast; not financial advice.`));
     return c;
   }
 
