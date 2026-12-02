@@ -297,7 +297,9 @@
       "vsBtc": "",
       "behave": "NVDA's bulls, drops and bears are dated from its own closing tops and bottoms (moves of 44% or more, NVDA's volatility-scaled version of CBA's 20%): 2004 (-60%), GFC 2007–08 (-85%), 2010 (-53%), 2011–12 (-56%), 2018 (-56%), 2021–22 (-66%), 2026 (-35%).",
       "dates": "top 28 May 2004, low 6 Aug 2004, top 17 Oct 2007, low 20 Nov 2008, top 6 Jan 2010, low 11 Aug 2010, top 17 Feb 2011, low 16 Nov 2012, top 1 Oct 2018, low 24 Dec 2018, top 29 Nov 2021, low 14 Oct 2022, top 6 Oct 2026",
-      "hist": "NVDA daily history starts 20 May 2004 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday)."
+      "hist": "NVDA daily history starts 20 May 2004 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday).",
+      "trend": true,
+      "trend_scale": 2.21
     },
     "GOOGL": {
       "name": "GOOGL",
@@ -461,7 +463,9 @@
       "vsBtc": "",
       "behave": "GOOGL's bulls, drops and bears are dated from its own closing tops and bottoms (moves of 27% or more, GOOGL's volatility-scaled version of CBA's 20%): 2006 (-29%), 2007–08 (-44%), GFC 2008 (-57%), 2010 (-30%), 2020 (-31%), 2021–22 (-44%), 2025 (-30%), 2026 (-25%).",
       "dates": "low 3 Sep 2004, top 11 Jan 2006, low 13 Mar 2006, top 6 Nov 2007, low 10 Mar 2008, top 5 May 2008, low 24 Nov 2008, top 4 Jan 2010, low 6 Jul 2010, top 19 Feb 2020, low 23 Mar 2020, top 18 Nov 2021, low 3 Nov 2022, top 4 Feb 2025, low 8 Apr 2025, top 13 May 2026",
-      "hist": "GOOGL daily history starts 19 Aug 2004 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday)."
+      "hist": "GOOGL daily history starts 19 Aug 2004 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday).",
+      "trend": true,
+      "trend_scale": 1.36
     },
     "AMZN": {
       "name": "AMZN",
@@ -611,7 +615,9 @@
       "vsBtc": "",
       "behave": "AMZN's bulls, drops and bears are dated from its own closing tops and bottoms (moves of 34% or more, AMZN's volatility-scaled version of CBA's 20%): 2004–05 (-42%), 2005–06 (-47%), 2007–08 (-38%), GFC 2008 (-60%), 2018 (-34%), 2021–22 (-45%), 2022 (-43%).",
       "dates": "top 30 Jun 2004, low 27 Apr 2005, top 13 Dec 2005, low 11 Aug 2006, top 23 Oct 2007, low 3 Mar 2008, top 11 Aug 2008, low 20 Nov 2008, top 4 Sep 2018, low 24 Dec 2018, top 8 Jul 2021, low 14 Jun 2022, top 16 Aug 2022, low 28 Dec 2022",
-      "hist": "AMZN daily history starts 20 May 2004 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday)."
+      "hist": "AMZN daily history starts 20 May 2004 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday).",
+      "trend": true,
+      "trend_scale": 1.71
     },
     "TSLA": {
       "name": "TSLA",
@@ -740,7 +746,9 @@
       "vsBtc": "",
       "behave": "TSLA's bulls, drops and bears are dated from its own closing tops and bottoms (moves of 50% or more, TSLA's volatility-scaled version of CBA's 20%): 2017–19 (-54%), 2020 (-61%), 2021–23 (-74%), 2023–24 (-52%), 2024–25 (-54%).",
       "dates": "low 7 Jul 2010, top 18 Sep 2017, low 3 Jun 2019, top 19 Feb 2020, low 18 Mar 2020, top 4 Nov 2021, low 3 Jan 2023, top 18 Jul 2023, low 22 Apr 2024, top 17 Dec 2024, low 8 Apr 2025",
-      "hist": "TSLA daily history starts 29 Jun 2010 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday)."
+      "hist": "TSLA daily history starts 29 Jun 2010 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday).",
+      "trend": true,
+      "trend_scale": 2.5
     },
     "IBM": {
       "name": "IBM",
@@ -890,7 +898,9 @@
       "vsBtc": "",
       "behave": "IBM's bulls, drops and bears are dated from its own closing tops and bottoms (moves of 23% or more, IBM's volatility-scaled version of CBA's 20%): 2004–05 (-27%), GFC 2008 (-45%), 2013–16 (-45%), 2017–18 (-41%), 2020 (-40%), 2025–26 (-32%), 2026 (-37%).",
       "dates": "top 31 Dec 2004, low 20 Apr 2005, top 22 Jul 2008, low 20 Nov 2008, top 14 Mar 2013, low 11 Feb 2016, top 1 Mar 2017, low 24 Dec 2018, top 6 Feb 2020, low 23 Mar 2020, top 12 Nov 2025, low 13 May 2026, top 2 Jun 2026, low 22 Jul 2026",
-      "hist": "IBM daily history starts 20 May 2004 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday)."
+      "hist": "IBM daily history starts 20 May 2004 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday).",
+      "trend": true,
+      "trend_scale": 1.17
     },
     "DELL": {
       "name": "DELL",
@@ -1012,7 +1022,9 @@
       "vsBtc": "",
       "behave": "DELL's bulls, drops and bears are dated from its own closing tops and bottoms (moves of 43% or more, DELL's volatility-scaled version of CBA's 20%): 2019–20 (-59%), 2022 (-44%), 2024 (-51%), 2024–25 (-50%), 2026 (-40%).",
       "dates": "low 18 Aug 2016, top 16 May 2019, low 18 Mar 2020, top 9 Feb 2022, low 12 Oct 2022, top 29 May 2024, low 7 Aug 2024, top 22 Nov 2024, low 4 Apr 2025, top 17 Sep 2026",
-      "hist": "DELL daily history starts 17 Aug 2016 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday)."
+      "hist": "DELL daily history starts 17 Aug 2016 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday).",
+      "trend": true,
+      "trend_scale": 2.17
     },
     "SPX": {
       "name": "SPX",
@@ -1199,7 +1211,9 @@
       "dates": "low 12 Aug 2004, top 9 Oct 2007, low 27 Oct 2008, top 4 Nov 2008, low 20 Nov 2008, top 6 Jan 2009, low 9 Mar 2009, top 29 Apr 2011, low 3 Oct 2011, top 20 Sep 2018, low 24 Dec 2018, top 19 Feb 2020, low 23 Mar 2020, top 3 Jan 2022, low 16 Jun 2022, top 16 Aug 2022, low 12 Oct 2022, top 19 Feb 2025, low 8 Apr 2025",
       "hist": "SPX daily history starts 21 May 2004 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday).",
       "pre": "",
-      "unit": ""
+      "unit": "",
+      "trend": true,
+      "trend_scale": 0.78
     },
     "INTC": {
       "name": "INTC",
@@ -1307,7 +1321,9 @@
       "vsBtc": "",
       "behave": "INTC's bulls, drops and bears are dated from its own closing tops and bottoms (moves of 38% or more, INTC's volatility-scaled version of CBA's 20%): 2020–23 (-64%), 2023–24 (-63%), 2026 (-42%), 2026 (-52%).",
       "dates": "low 22 May 2009, top 24 Jan 2020, low 27 Feb 2023, top 27 Dec 2023, low 6 Sep 2024, top 22 Jun 2026, low 29 Jul 2026, top 24 Sep 2026",
-      "hist": "INTC daily history starts 21 May 2009 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday)."
+      "hist": "INTC daily history starts 21 May 2009 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday).",
+      "trend": true,
+      "trend_scale": 1.88
     }
   }
 }

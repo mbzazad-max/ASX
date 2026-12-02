@@ -20,7 +20,7 @@ const L = require('./levels_core.js');
 const tradePlan = require('./tradeplan.js');
 const { newLow } = require('./newlow.js');
 const { investor } = require('./investor.js');
-const { trend } = require('./trendlines.js');
+const { trendRobust } = require('./trendlines.js');
 const EVENTS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'events.json'), 'utf8')); } catch (e) { return {}; } })();
 const DIVS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'dividends.json'), 'utf8')); } catch (e) { return {}; } })();
 const day = (t) => new Date(t * 1000).toISOString().slice(0, 10);
@@ -201,7 +201,7 @@ for (const sym of CFG.order) {
     // D Trend Line tab (owner, 3 Dec 2026; stocks with "trend": true): build/trendlines.js, drawn by build/ui/trend.js
     if (S.trend) {
       fs.mkdirSync(path.join(dir, 'trend'), { recursive: true });
-      const TL = trend(x.D, x.W.filter((w) => w.closed)); TL.unit = S.unit != null ? S.unit : '$';
+      const TL = trendRobust(x.D, x.W.filter((w) => w.closed), S.trend_scale || 1); TL.unit = S.unit != null ? S.unit : '$';
       write(path.join(dir, 'trend', 'trend.json'), JSON.stringify(TL));
       write(path.join(dir, 'trend', 'trend.js'), fs.readFileSync(path.join(__dirname, 'ui', 'trend.js'), 'utf8'));
       write(path.join(dir, 'trend', 'index.html'), trendPage(S, x, ''));
