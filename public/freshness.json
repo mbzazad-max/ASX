@@ -1,0 +1,16 @@
+{
+ "generated": "2026-12-02T07:15:52.000Z",
+ "stocks": [
+  {
+   "sym": "CBA",
+   "file": "ASX_DLY_CBA, 1D_c2e08.csv",
+   "first_day": "1996-03-18",
+   "last_day": "2026-11-30",
+   "days": 7761,
+   "weeks": 1602,
+   "dropped_forming": 0,
+   "behind_trading_days": 2
+  }
+ ],
+ "kept": []
+}

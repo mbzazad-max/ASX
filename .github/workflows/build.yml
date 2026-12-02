@@ -1,15 +1,16 @@
-name: Build and deploy ASX
+name: Build and deploy Stocks
+# Rebuilds the Stocks dashboard (/asx/ on the home site) from repo mbzazad-max/stock-data and deploys Worker "asx".
+# Runs: on a push to main, by hand (Actions -> Run workflow), and every weekday evening Sydney time after the ASX close
+# so a new TradingView export uploaded to stock-data shows up the same evening.
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - 'build/**'
-      - 'worker/**'
-      - 'wrangler.jsonc'
-      - '.github/workflows/build.yml'
+  schedule:
+    - cron: '40 7 * * 1-5'    # 18:40 Sydney in summer (17:40 in winter), after the 16:10 ASX close
+    - cron: '40 11 * * 1-5'   # 22:40 Sydney in summer: second run for a late upload
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: asx-deploy
   cancel-in-progress: false
@@ -22,13 +23,29 @@ jobs:
         with:
           repository: mbzazad-max/stock-data
           path: stock-data
-          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node build/render.cjs stock-data
-      - run: test -s public/index.html && test -s public/cba/index.html && grep -q '/asx/cba/' public/index.html && grep -q 'CBA Cycle' public/cba/index.html
-      - run: npx --yes wrangler@4 deploy
+      - name: Check the reference originals
+        run: node tools/check_sources.js
+      - name: Build
+        run: node build/build.js stock-data
+      - name: Check the output
+        run: |
+          test -s public/index.html
+          for s in $(node -e "console.log(require('./config/stocks.json').order.map(x=>x.toLowerCase()).join(' '))"); do
+            test -s public/$s/index.html && test -s public/$s/snapshot.json
+            test -s public/$s/cycle/index.html && test -s public/$s/cycle/cycle.json && test -s public/$s/cycle/tradeplan.json
+            ! grep -q 'NaN' public/$s/cycle/tradeplan.json
+          done
+      - name: Commit the build
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public history build/gen
+          if git diff --cached --quiet; then echo "Nothing new"; else git commit -m "Stocks build $(date -u +'%Y-%m-%d %H:%M') UTC" && git push; fi
+      - name: Deploy
+        run: npx --yes wrangler@4 deploy
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

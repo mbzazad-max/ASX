@@ -1,0 +1,44 @@
+{
+  "_about": "Stocks on the Stocks dashboard. One entry per stock: where its candles are in repo mbzazad-max/stock-data (TradingView export, daily; weekly and monthly are built from the daily closes) and its own cycle dates (closing prices, 20%+ moves), used by the Cycle tab (the BTC & ETH dashboard's cycle engine). To add a stock: upload its daily CSV to stock-data, add an entry here and to order.",
+  "order": ["CBA"],
+  "coins": {
+    "CBA": {
+      "name": "CBA",
+      "full": "Commonwealth Bank of Australia",
+      "exchange": "ASX",
+      "file": "ASX_DLY_CBA, 1D",
+      "series": "stock/CBA/1D",
+      "source": "TradingView ASX:CBA (repo stock-data, uploaded by hand)",
+      "an": "a",
+      "start": "2000-03-01",
+      "since": "2000-01-01",
+      "read_from": "2000-03-01",
+      "turning": ["bear09", "bear18", "bull21", "bear22", "bull25", "drop26"],
+      "regimes": [
+        { "id": "bull07", "name": "Bull 2003–07", "kind": "bull", "from": "2003-03-13", "to": "2007-11-01" },
+        { "id": "bear09", "name": "GFC bear 2007–09", "kind": "bear", "from": "2007-11-01", "to": "2009-01-23" },
+        { "id": "bull10", "name": "Rebound 2009–10", "kind": "bull", "from": "2009-01-23", "to": "2010-04-16" },
+        { "id": "drop11", "name": "Drop 2010–11", "kind": "bear", "from": "2010-04-16", "to": "2011-09-22" },
+        { "id": "bull15", "name": "Bull 2011–15", "kind": "bull", "from": "2011-09-22", "to": "2015-03-20" },
+        { "id": "bear18", "name": "Bear 2015–18", "kind": "bear", "from": "2015-03-20", "to": "2018-10-25" },
+        { "id": "bull20", "name": "Bull 2018–20", "kind": "bull", "from": "2018-10-25", "to": "2020-02-14" },
+        { "id": "crash20", "name": "Crash 2020", "kind": "bear", "from": "2020-02-14", "to": "2020-03-23" },
+        { "id": "bull21", "name": "Bull 2020–21", "kind": "bull", "from": "2020-03-23", "to": "2021-11-08" },
+        { "id": "bear22", "name": "Drop 2021–22", "kind": "bear", "from": "2021-11-08", "to": "2022-06-17" },
+        { "id": "bull25", "name": "Bull 2022–25", "kind": "bull", "from": "2022-06-17", "to": "2025-06-25" },
+        { "id": "drop26", "name": "Drop 2025–26", "kind": "bear", "from": "2025-06-25", "to": "2026-01-21" },
+        { "id": "rally26", "name": "Rally 2026 (so far)", "kind": "bull", "from": "2026-01-21", "to": null }
+      ],
+      "cy": { "t1": "2007-11-01", "t1l": "Nov 2007", "b1": "2009-01-23", "t2": "2021-11-08", "t2l": "Nov 2021", "b2": "2022-06-17", "b2l": "Jun 2022", "t3": "2025-06-25", "t3l": "Jun 2025" },
+      "pasts_labels": ["GFC 2007–09", "2021–22"],
+      "sinceY": "2000",
+      "readSince": "Mar 2000",
+      "chart": ["2000-01-01", "Since 2000"],
+      "sig": "Since the 200W first exists (Feb 2000); daily history from Mar 1996.",
+      "vsBtc": "",
+      "behave": "CBA's bulls, drops and bears are dated from its own closing tops and bottoms (moves of 20% or more): GFC 2007–09 (−61%), 2010–11 (−28%), 2015–18 (−32%, two legs), Crash 2020 (−40%), 2021–22 (−21%), 2025–26 (−23%).",
+      "dates": "low 13 Mar 2003, top 1 Nov 2007, GFC bottom 23 Jan 2009, top 16 Apr 2010, low 22 Sep 2011, top 20 Mar 2015, low 25 Oct 2018, top 14 Feb 2020, bottom 23 Mar 2020, top 8 Nov 2021, low 17 Jun 2022, top (all-time high) 25 Jun 2025, low 21 Jan 2026",
+      "hist": "CBA daily history starts 18 Mar 1996 (TradingView ASX:CBA export, prices as exported). ASX trades Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday)."
+    }
+  }
+}
