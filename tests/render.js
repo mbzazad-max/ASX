@@ -23,7 +23,7 @@ const srv = http.createServer((q, s) => {
   for (const [w, h, tag] of [[1280, 900, 'desktop'], [390, 844, 'phone']]) {
     const SY = require('../config/stocks.json').order, DIVS = require('../config/dividends.json');
     const PAGES = [['', SY, 'home']].concat(...SY.map((y) => [[y.toLowerCase() + '/', ['RSI(7) now', 'Weekly gate', 'Daily', 'Weekly'], y + ' rsi'],
-      ...(require('../config/stocks.json').coins[y].trend ? [[y.toLowerCase() + '/trend/', ['D Trend Line', 'what has worked', 'Daily trend lines', 'Weekly trend lines', 'Bull and bear flags', 'Buy zone'], y + ' trend']] : []),
+      ...(require('../config/stocks.json').coins[y].trend ? [[y.toLowerCase() + '/trend/', ['D Trend Line', 'what has worked', 'Daily trend lines', 'Weekly trend lines', 'Bull and bear flags', 'How the lines are drawn'], y + ' trend']] : []),
       [y.toLowerCase() + '/cycle/', ['Trade plan', 'Spot buy checklist', 'Key levels', "This week's read", 'Levels to watch next', 'what restarts it', 'Investor entry', 'Weekly buy zones', 'Show the daily signs'].concat(DIVS[y] ? ['Dividends'] : []), y + ' cycle']]));
     for (const [url, need, name] of PAGES) {
       const pg = await br.newPage({ viewport: { width: w, height: h } });

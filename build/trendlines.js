@@ -185,8 +185,8 @@ function summarise(list, key, baseKey) {
   return { n: done.length, rate: rate == null ? null : Math.round(rate * 100), base: base == null ? null : Math.round(base * 100), edge: rate == null ? null : Math.round((rate - base) * 100) };
 }
 
-function analyse(B, tf, halfT) {
-  const p = P[tf], cache = new Map(), pv = pivots(B, p.k);
+function analyse(B, tf, halfT, scale = 1, over = {}) {
+  const p = { ...P[tf], tol: P[tf].tol * scale, move: P[tf].move * scale, pole: P[tf].pole * scale, ...over }, cache = new Map(), pv = pivots(B, p.k);
   const L = [...lines(B, pv.lo, 1, p), ...lines(B, pv.hi, -1, p)];
   const T = [], K = [];
   for (const x of L) { const ev = follow(B, x, p, cache); x.ev = ev; ev.touches.forEach((t) => T.push({ ...t, side: x.side })); if (ev.brk) K.push({ ...ev.brk, side: x.side }); }
@@ -218,8 +218,26 @@ function analyse(B, tf, halfT) {
     chart: B.slice(-CH).map((b) => [day(b.t), r2(b.c), r2(b.h), r2(b.l)]), ext: EXT };
 }
 
-function trend(D, W) {
+/* scale (config "trend_scale", default 1 = CBA): the stock's weekly volatility / CBA's; multiplies the margin, the target and
+   the flag pole, so a volatile stock is judged on moves of its own size. over = test overrides (robustness checks). */
+function trend(D, W, scale = 1, over = {}) {
   const halfT = D[Math.floor(D.length / 2)].t;
-  return { first: day(D[0].t), daily: analyse(D, 'daily', halfT), weekly: analyse(W, 'weekly', halfT), half: day(halfT), last_day: day(D[D.length - 1].t), last_week: day(W[W.length - 1].t), close: r2(D[D.length - 1].c) };
+  return { first: day(D[0].t), scale, daily: analyse(D, 'daily', halfT, scale, over.daily || {}), weekly: analyse(W, 'weekly', halfT, scale, over.weekly || {}), half: day(halfT), last_day: day(D[D.length - 1].t), last_week: day(W[W.length - 1].t), close: r2(D[D.length - 1].c) };
 }
-module.exports = { trend, P };
+/* trend() plus the robustness check (template Part B 3): the record re-run with pivots 3/8 days (2/5 weeks), margins x0.5
+   and x2, targets x0.6 and x1.6. Each record gets `signs` (the edge's sign in each variant) so a verdict only stands if it
+   keeps its direction in all of them. */
+function trendRobust(D, W, scale = 1) {
+  const T = trend(D, W, scale);
+  const V = [{ daily: { k: 3 }, weekly: { k: 2 } }, { daily: { k: 8 }, weekly: { k: 5 } }]
+    .concat([0.5, 2].map((m) => ({ daily: { tol: P.daily.tol * scale * m }, weekly: { tol: P.weekly.tol * scale * m } })))
+    .concat([0.6, 1.6].map((m) => ({ daily: { move: P.daily.move * scale * m }, weekly: { move: P.weekly.move * scale * m } })))
+    .map((o) => trend(D, W, scale, o));
+  for (const tf of ['daily', 'weekly']) for (const k of Object.keys(T[tf].record)) {
+    if (k === 'lines') continue;
+    T[tf].record[k].signs = V.map((t) => { const a = t[tf].record[k].all; return a.n ? Math.sign(a.edge) : 0; });
+  }
+  T.robust = 'pivots 3/8 days (2/5 weeks), margins x0.5 / x2, targets x0.6 / x1.6';
+  return T;
+}
+module.exports = { trend, trendRobust, P };
