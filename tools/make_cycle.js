@@ -51,6 +51,9 @@ const render = patch(R('cycle_render.original.js'), [
   ['      s.fired && s.btc != null ? `${usd(s.btc)}', '      A.nobtc ? (s.fired ? pxAt(s.fired, X && X.v) : \'—\') : s.fired && s.btc != null ? `${usd(s.btc)}'],
   ['X ? `${PB2} then (vs ${usd(X.btc)})` : `${PB2} then`', 'A.nobtc ? (X ? `Price then (vs $${X.v.toFixed(2)})` : \'Price then\') : X ? `${PB2} then (vs ${usd(X.btc)})` : `${PB2} then`'],
   ["<b>${PB3} then</b> = BTC's close the day the sign fired", "<b>${A.nobtc ? 'Price' : PB3} then</b> = ${A.nobtc ? NM : 'BTC'}'s close the day the sign fired"],
+  // Stocks (2 Dec 2026): the early-warning heading carried ", BTC —", so the no-BTC pass dropped the whole heading; leave BTC out instead
+  ["${dd(X.day)}${X.days_ago ? ` (${X.days_ago} days ago)` : ' (today)'}${OB ? '' : `, BTC ${usd(X.btc)}`}. Earlier than the signs below", "${dd(X.day)}${X.days_ago ? ` (${X.days_ago} days ago)` : ' (today)'}${OB || A.nobtc ? '' : `, BTC ${usd(X.btc)}`}. Earlier than the signs below"],
+  ["    const bt = (v) => (OB ? '' : `, BTC ${usd(v)}`);", "    const bt = (v) => (OB || A.nobtc ? '' : `, BTC ${usd(v)}`);   // Stocks: same fix for the swing-confirmation heading"],
   ["  window.__usdtd = make({ json: 'usdtd.json', root: 'usdtd-root' });",
    "  window.__stock = (coin, json, rootId) => make({ alt: true, nobtc: true, coin, json, root: rootId });\n  window.__usdtd = make({ json: 'usdtd.json', root: 'usdtd-root' });"],
 ], 'cycle renderer');

@@ -21,7 +21,7 @@ const srv = http.createServer((q, s) => {
   const br = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
   const bad = [];
   for (const [w, h, tag] of [[1280, 900, 'desktop'], [390, 844, 'phone']]) {
-    for (const [url, need, name] of [['', ['CBA'], 'home'], ['cba/', ['RSI(7) now', 'Weekly gate', 'Daily', 'Weekly'], 'rsi'], ['cba/cycle/', ['Trade plan', 'Spot buy checklist', 'Key levels', "This week's read", 'Levels to watch next', 'what restarts it'], 'cycle']]) {
+    for (const [url, need, name] of [['', ['CBA'], 'home'], ['cba/', ['RSI(7) now', 'Weekly gate', 'Daily', 'Weekly'], 'rsi'], ['cba/cycle/', ['Trade plan', 'Spot buy checklist', 'Key levels', "This week's read", 'Levels to watch next', 'what restarts it', 'Investor entry', 'Weekly buy zones', 'Dividends', 'Show the daily signs'], 'cycle']]) {
       const pg = await br.newPage({ viewport: { width: w, height: h } });
       const D3 = path.join(NM, 'd3', 'dist', 'd3.min.js');   // the CDN copy, served locally when the test machine has no internet
       if (fs.existsSync(D3)) await pg.route(/cdnjs\.cloudflare\.com\/ajax\/libs\/d3\//, (r) => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(D3, 'utf8') }));

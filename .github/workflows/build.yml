@@ -11,6 +11,7 @@ on:
     - cron: '40 11 * * 1-5'   # 22:40 Sydney in summer: second run for a late upload
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: asx-deploy
   cancel-in-progress: false
@@ -35,9 +36,17 @@ jobs:
           test -s public/index.html
           for s in $(node -e "console.log(require('./config/stocks.json').order.map(x=>x.toLowerCase()).join(' '))"); do
             test -s public/$s/index.html && test -s public/$s/snapshot.json
-            test -s public/$s/cycle/index.html && test -s public/$s/cycle/cycle.json && test -s public/$s/cycle/tradeplan.json && test -s public/$s/cycle/newlow.json
+            test -s public/$s/cycle/index.html && test -s public/$s/cycle/cycle.json && test -s public/$s/cycle/tradeplan.json && test -s public/$s/cycle/newlow.json && test -s public/$s/cycle/investor.json
             ! grep -q 'NaN' public/$s/cycle/tradeplan.json
           done
+      - name: Investor entry alert (email via GitHub issue)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node build/investor_alert.js /tmp/investor_alert.md
+          if [ -s /tmp/investor_alert.md ]; then
+            gh issue create --repo "${{ github.repository }}" --title "$(head -1 /tmp/investor_alert.md)" --body "$(tail -n +2 /tmp/investor_alert.md)"
+          fi
       - name: Commit the build
         run: |
           git config user.name "github-actions[bot]"

@@ -24,16 +24,21 @@ const minAt = (D, a, b) => { let j = a; for (let i = a; i <= b; i++) if (D[i].c 
 const maxAt = (D, a, b) => { let j = a; for (let i = a; i <= b; i++) if (D[i].c > D[j].c) j = i; return j; };
 
 /* D: closed daily candles [{t,c,...}] oldest first; J: the cycle engine's cycle.json for the same data */
-function newLow(D, J, N = 10) {
+function newLow(D, J, N = 10, divs = []) {
   const n = D.length, last = D[n - 1], dates = nextSessions(last.t, N);
+  const exSet = new Map((divs || []).map((d) => [d.ex, d]));
   const sessions = dates.map((d, k) => {          // session k+1: window = the previous 29 closes, of which k are still to come
     const j = minAt(D, n - 29 + k, n - 1);
-    return { day: d, level: r2(D[j].c), set_by: day(D[j].t), pct: r2((D[j].c / last.c - 1) * 100) };
+    return { day: d, level: r2(D[j].c), set_by: day(D[j].t), pct: r2((D[j].c / last.c - 1) * 100), ex_div: exSet.has(d) ? exSet.get(d).amt : undefined };
   });
   const bw = J.bottom_watch || {}, fast = bw.fast || {};
   const lo = minAt(D, n - 89, n - 1), hi = maxAt(D, n - 89, n - 1);
   const ex = fast.extreme || null, sw = bw.extreme || null;
+  // was the current 30-day low set on (or within 3 sessions after) an ex-dividend date? Then part of the drop is the dividend.
+  let exLow = null;
+  if (ex) { const h = D.findIndex((r) => day(r.t) === ex.day); for (const d of divs || []) { const k = D.findIndex((r) => day(r.t) === d.ex); if (k >= 0 && h >= k && h - k <= 3) exLow = d; } }
   return {
+    ex_low: exLow,
     last: { day: day(last.t), close: r2(last.c) },
     fast: { extreme: ex, live: !fast.expired, sessions },
     swing: {

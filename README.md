@@ -13,6 +13,7 @@ listed text edit in `tools/` that must match exactly or the build stops.
 | Stocks list | `/asx/` | — | — |
 | CBA · RSI Analysis | `/asx/cba/` | Stablecoin RSI page (Stablecoin-RSI `reference/index.original.html`) | `tools/make_rsi.js`: the series is the stock (no inversion, no BTC), Daily + Weekly only, weekly early warning from the daily, ASX trading-day dates, weekly gate → daily trigger, wording |
 | CBA · Cycle | `/asx/cba/cycle/` | BTC & ETH cycle engine + renderer (BTC-ETH-Dashboard `build/usdtd.js`, `public/usdtd.js`) | `tools/make_cycle.js`: `--asset=stock` reads `config/stocks.json` (own cycle dates, ASX trading days like the S&P 500 tab, no BTC column) |
+| CBA · Cycle · Investor entry, weekly buy zones, dividends | top of the Cycle tab | `build/investor.js` (backtested weekly signals: Deep dip = weekly RSI(7) ≤ 30 and 10%+ under the 52-week high; Bull pullback = 50W > 100W, dip to the 50W, RSI(7) ≤ 40), `config/dividends.json`; alert `build/investor_alert.js` → GitHub issue | daily early-warning tables folded behind “Show” (build/ui/investor.js) |
 | CBA · Cycle · Trade plan | top of the Cycle tab | BTC & ETH page's level engine (`dash.calc('tp_engine')`) + `build/structure.js` (MSS) + `build/levels_core.js` | `tools/make_tp.js`: 1D and 1W levels only; `build/tradeplan.js`: daily MSS, buy / trim checklists |
 
 ## Data

@@ -19,6 +19,8 @@ const { loadStock, writeSeries, DAY } = require('./data.js');
 const L = require('./levels_core.js');
 const tradePlan = require('./tradeplan.js');
 const { newLow } = require('./newlow.js');
+const { investor } = require('./investor.js');
+const DIVS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'dividends.json'), 'utf8')); } catch (e) { return {}; } })();
 const day = (t) => new Date(t * 1000).toISOString().slice(0, 10);
 const syd = (t) => new Date(t * 1000).toLocaleString('en-AU', { timeZone: 'Australia/Sydney', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
 const nice = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -126,6 +128,7 @@ function rsiPage(S, x, kept) {
 function cyclePage(S, x, kept) {
   return HEAD(`${S.name} · Cycle · Stocks`) + STYLE + NAV_CSS + '</head><body>\n' + nav(S, dataLine(x, kept), 'cycle', '../../') + `
 <div class="page"><div class="br" style="display:flex;flex-direction:column;gap:var(--cds-gap-md)">
+  <div id="inv-root" style="display:flex;flex-direction:column;gap:var(--cds-gap-md)"></div>
   <div id="tp-root" style="display:flex;flex-direction:column;gap:var(--cds-gap-md)"></div>
   <div id="cyc-root" style="display:flex;flex-direction:column;gap:var(--cds-gap-md)"></div>
 </div></div>
@@ -133,7 +136,8 @@ function cyclePage(S, x, kept) {
 <script src="usdtd.js"></script>
 <script src="tradeplan.js"></script>
 <script src="newlow.js"></script>
-<script>window.__stock(${JSON.stringify(S.name)}, 'cycle.json', 'cyc-root')(); window.__tradeplan && window.__tradeplan('tp-root'); window.__newlow && window.__newlow('cyc-root', ${JSON.stringify(S.name)});</script>
+<script src="investor.js"></script>
+<script>window.__stock(${JSON.stringify(S.name)}, 'cycle.json', 'cyc-root')(); window.__tradeplan && window.__tradeplan('tp-root'); window.__newlow && window.__newlow('cyc-root', ${JSON.stringify(S.name)}); window.__investor && window.__investor('inv-root', 'cyc-root', ${JSON.stringify(S.name)});</script>
 </body></html>
 `;
 }
@@ -164,10 +168,15 @@ for (const sym of CFG.order) {
     if (!J || J.now.day !== day(x.lastDay)) throw new Error('cycle engine did not write ' + day(x.lastDay));
     write(path.join(dir, 'cycle', 'levels_next.json'), JSON.stringify({ generated: fresh.generated, assets: { 'cycle.json': L.list(levelsAsset(sym, J)) } }));
     // Bottom watch restart levels (owner, 2 Dec 2026): build/newlow.js, drawn by build/ui/newlow.js
-    write(path.join(dir, 'cycle', 'newlow.json'), JSON.stringify(newLow(x.D, J)));
+    write(path.join(dir, 'cycle', 'newlow.json'), JSON.stringify(newLow(x.D, J, 10, DIVS[sym] || [])));
     write(path.join(dir, 'cycle', 'newlow.js'), fs.readFileSync(path.join(__dirname, 'ui', 'newlow.js'), 'utf8'));
     const tp = tradePlan(x.D, x.W.filter((w) => w.closed), J);
     write(path.join(dir, 'cycle', 'tradeplan.json'), JSON.stringify(tp));
+    // Investor entry, weekly buy zones, dividends (owner, 2 Dec 2026): build/investor.js, drawn by build/ui/investor.js
+    const inv = investor(x.W.filter((w) => w.closed), x.D, DIVS[sym] || [], J.read.verdict);
+    inv.price = x.D[x.D.length - 1].c; inv.day = day(x.lastDay); inv.alert = true;
+    write(path.join(dir, 'cycle', 'investor.json'), JSON.stringify(inv));
+    write(path.join(dir, 'cycle', 'investor.js'), fs.readFileSync(path.join(__dirname, 'ui', 'investor.js'), 'utf8'));
     write(path.join(dir, 'cycle', 'tradeplan.js'), fs.readFileSync(path.join(__dirname, 'ui', 'tradeplan.js'), 'utf8'));
     // RSI tab
     write(path.join(dir, 'snapshot.json'), JSON.stringify(rsiSnapshot(x)));
