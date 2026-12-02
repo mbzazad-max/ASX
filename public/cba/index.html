@@ -12,12 +12,12 @@
 </style><nav class="sx-nav" aria-label="Stocks"><a class="sx-crumb" href="../../">← Dashboards</a><span class="sx-crumb">/</span><a class="sx-crumb" href="../">Stocks</a><span class="sx-crumb">/</span>
 <span class="sx-tk">CBA</span><span class="sx-full">Commonwealth Bank of Australia · ASX</span>
 <span class="sx-tabs" role="tablist"><a role="tab" href="./" aria-current="page">RSI Analysis</a><a role="tab" href="cycle/">Cycle</a></span>
-<span class="sx-data">Data to <b>30 Nov 2026</b> (ASX close) from stock-data <code>ASX_DLY_CBA, 1D_c2e08.csv</code> · built 2 Dec 2026, 6:40 pm Sydney · <span class="sx-warn">2 trading days behind: upload a new export to stock-data</span></span></nav>
+<span class="sx-data">Data to <b>30 Nov 2026</b> (ASX close) from stock-data <code>ASX_DLY_CBA, 1D_c2e08.csv</code> · built 2 Dec 2026, 6:46 pm Sydney · <span class="sx-warn">2 trading days behind: upload a new export to stock-data</span></span></nav>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-/* Layout: status bar with saved-snapshot time + Refresh (same as Bitcoin Dashboard), RSI(7) grid, tabs per driver ticker, one card per timeframe, method notes. */
+/* Layout: status bar with saved-snapshot time + Refresh (same as Bitcoin Dashboard), RSI(14) grid, tabs per driver ticker, one card per timeframe, method notes. */
 :root{
   --bg:#f3f5f8; --panel:#ffffff; --ink:#12202c; --muted:#586878; --line:#dce2e9; --soft:#eaeef3;
   --up:#0d8a5c; --up-bg:#e3f4ec; --dn:#c0410f; --dn-bg:#fbe9df; --acc:#2557d6; --acc-bg:#e4ebfb;
@@ -186,7 +186,7 @@ details summary{cursor:pointer;color:var(--acc);font-weight:500}
     <p id="rfText" class="rf-note" hidden></p>
     <div id="rfBanner" class="rf-banner" hidden></div>
     <div id="rfRej" class="rf-banner bad" hidden></div>
-    <p class="rf-note">RSI period 7 on Commonwealth Bank of Australia (ASX:CBA) on Daily and Weekly, the same engine as your Stablecoin RSI dashboard. RSI 70 = stretched up (top / take-profit zone), RSI 30 = stretched down (bottom / buy zone). The Weekly card shows an early warning from the Daily. Built on GitHub from the closed candles in the stock-data repo.</p>
+    <p class="rf-note">RSI period 14 on Commonwealth Bank of Australia (ASX:CBA) on Daily and Weekly, the same engine as your Stablecoin RSI dashboard. RSI 70 = stretched up (top / take-profit zone), RSI 30 = stretched down (bottom / buy zone). The Weekly card shows an early warning from the Daily. Built on GitHub from the closed candles in the stock-data repo.</p>
   </section>
 
   <div id="rfEmpty" class="rf-empty" hidden>
@@ -195,20 +195,20 @@ details summary{cursor:pointer;color:var(--acc);font-weight:500}
   </div>
 
   <div id="root" class="page" style="gap:14px">
-    <section id="gridPanel" class="panel" aria-label="Current RSI 7">
-      <h2>RSI(7) now</h2>
+    <section id="gridPanel" class="panel" aria-label="Current RSI 14">
+      <h2>RSI(14) now</h2>
       <p class="note">Big number: RSI at the last candle that had closed when you refreshed; the projections use only these. Small: the forming candle's RSI and the value, as of that refresh. Blue is 30 or below, amber 70 or above.</p>
       <div class="scroll"><table class="grid" id="grid"></table></div>
     </section>
 
-    <section id="divPanel" class="panel" aria-label="RSI 7 divergence">
-      <h2>RSI(7) divergence</h2>
-      <p class="note">Regular divergence between closes and RSI(7) on closed candles. Bearish: higher close high, lower RSI high. Bullish: lower close low, higher RSI low. <b>Confirmed</b> once two lower closes follow the second peak; <b>forming</b> means the second peak isn't confirmed yet; <b>played out</b> means RSI(7) has since reached the opposite zone (30 after a bearish one, 70 after a bullish one); <b>failed</b> means price closed beyond the second peak first. A status stays until one of those happens or the window ends (15 candles on 1D, 10 on 1W after the second peak). Colours show what each one means for CBA: green up (bullish), red down (bearish), amber still forming.</p>
+    <section id="divPanel" class="panel" aria-label="RSI 14 divergence">
+      <h2>RSI(14) divergence</h2>
+      <p class="note">Regular divergence between closes and RSI(14) on closed candles. Bearish: higher close high, lower RSI high. Bullish: lower close low, higher RSI low. <b>Confirmed</b> once two lower closes follow the second peak; <b>forming</b> means the second peak isn't confirmed yet; <b>played out</b> means RSI(14) has since reached the opposite zone (30 after a bearish one, 70 after a bullish one); <b>failed</b> means price closed beyond the second peak first. A status stays until one of those happens or the window ends (15 candles on 1D, 10 on 1W after the second peak). Colours show what each one means for CBA: green up (bullish), red down (bearish), amber still forming.</p>
       <div id="divGate"></div>
       <div class="scroll"><table class="grid dv" id="divGrid"></table></div>
       <details id="divHist">
         <summary>Divergence history and hit rates</summary>
-        <p class="note" style="margin-top:8px">Every past RSI(7) divergence in the saved candles, found with the same rules as the live status and checked candle by candle with no look-ahead. Moves run from the confirmation close (two candles after the second peak) to the outcome close, or to the end of the window. ★ marks a divergence whose first peak was in the RSI zone (70/30).</p>
+        <p class="note" style="margin-top:8px">Every past RSI(14) divergence in the saved candles, found with the same rules as the live status and checked candle by candle with no look-ahead. Moves run from the confirmation close (two candles after the second peak) to the outcome close, or to the end of the window. ★ marks a divergence whose first peak was in the RSI zone (70/30).</p>
         <div class="hctl"><select id="dhK" aria-label="Ticker"></select><select id="dhTf" aria-label="Timeframe"></select></div>
         <div id="dhSum" class="hsum"></div>
         <div class="scroll"><table class="ep" id="dhTab"></table></div>
@@ -229,14 +229,14 @@ details summary{cursor:pointer;color:var(--acc);font-weight:500}
   <section class="method">
     <h2>How the estimates are made</h2>
     <ul>
-      <li><b>Same engine as your Stablecoin RSI dashboard.</b> RSI(7) with Wilder smoothing on CBA's closing price, 30/70 swings on Daily and Weekly, the expected next 70 / 30 close, the exact next-close trigger, divergences and the weekly tentative forecast all come from that page's own code. Here the series is CBA itself, so RSI at 70 means CBA is stretched up (a top / take-profit zone) and RSI at 30 means it is stretched down (a bottom / buy zone). No inversion, no BTC.</li>
+      <li><b>Same engine as your Stablecoin RSI dashboard, with RSI(14).</b> RSI(14) with Wilder smoothing on CBA's closing price, 30/70 swings on Daily and Weekly, the expected next 70 / 30 close, the exact next-close trigger, divergences and the weekly tentative forecast all come from that page's own code. Here the series is CBA itself, so RSI at 70 means CBA is stretched up (a top / take-profit zone) and RSI at 30 means it is stretched down (a bottom / buy zone). No inversion, no BTC.</li>
       <li><b>Daily and Weekly only.</b> For long swings. Weekly bars are built from closed daily bars (Monday weeks; a week counts once its last trading day has closed). The daily card counts ASX trading days (Monday to Friday) when it projects a date; public holidays are not taken out, so a date can land on a holiday: read it as the next trading day.</li>
-      <li><b>Closed candles only.</b> A zone counts when a candle closes with RSI(7) at or above 70, or at or below 30. The swing starts at the first such close; a new 30 only counts after a close at 70 (and the reverse). An ASX day counts as closed after 06:30 UTC (16:30 Sydney in winter, 17:30 in summer).</li>
-      <li><b>Early warning from the timeframe below.</b> A weekly RSI(7) extreme almost never happens without the daily getting there first. When the daily first closes at 70 (or 30) while the weekly is heading there, the weekly card shows how often the weekly followed within 3 and 6 of its candles in CBA's own history, next to the normal chance. Raised odds, not a signal.</li>
+      <li><b>Closed candles only.</b> A zone counts when a candle closes with RSI(14) at or above 70, or at or below 30. The swing starts at the first such close; a new 30 only counts after a close at 70 (and the reverse). An ASX day counts as closed after 06:30 UTC (16:30 Sydney in winter, 17:30 in summer).</li>
+      <li><b>Early warning from the timeframe below.</b> A weekly RSI(14) extreme almost never happens without the daily getting there first. When the daily first closes at 70 (or 30) while the weekly is heading there, the weekly card shows how often the weekly followed within 3 and 6 of its candles in CBA's own history, next to the normal chance. Raised odds, not a signal.</li>
       <li><b>Dates and accuracy.</b> The page takes past swings in the same direction that already lasted longer than the current one and uses the median of their remaining candles; the 25th–75th percentile gives the range. Under each date the card shows how this method did on CBA's own past swings (latest third, scored without look-ahead). Use the range, not the single day.</li>
-      <li><b>Next-close level.</b> The exact close the next candle needs for RSI(7) to reach the target, from the RSI formula (maths, not history). When RSI is within 5 points of the target this replaces the history-based date.</li>
+      <li><b>Next-close level.</b> The exact close the next candle needs for RSI(14) to reach the target, from the RSI formula (maths, not history). When RSI is within 5 points of the target this replaces the history-based date.</li>
       <li><b>Value at the target close.</b> The median CBA move of past swings in the same direction, from this swing's start; once the daily swing is under way, the past swings that had moved about as much by the same stage (10 nearest) and their median remaining move. 25th–75th percentile = range. Withheld when past swings disagree on direction.</li>
-      <li><b>Divergence (RSI 7).</b> Bearish: higher close high, lower RSI high (a top warning). Bullish: lower close low, higher RSI low (a bottom warning). Close pivots need 3 candles left and 2 right (2 and 2 on 1W); peaks 4–40 candles apart (3–30 on 1W), the second within the last 15 daily / 10 weekly candles; RSI must differ by more than 1 point. Played out = RSI reached the opposite zone first; failed = price closed beyond the second peak first. <b>Gate:</b> the weekly status is the gate; the daily is read only once the weekly shows a divergence, for a daily divergence or RSI turning back from 70 (or 30).</li>
+      <li><b>Divergence (RSI 14).</b> Bearish: higher close high, lower RSI high (a top warning). Bullish: lower close low, higher RSI low (a bottom warning). Close pivots need 3 candles left and 2 right (2 and 2 on 1W); peaks 4–40 candles apart (3–30 on 1W), the second within the last 15 daily / 10 weekly candles; RSI must differ by more than 1 point. Played out = RSI reached the opposite zone first; failed = price closed beyond the second peak first. <b>Gate:</b> the weekly status is the gate; the daily is read only once the weekly shows a divergence, for a daily divergence or RSI turning back from 70 (or 30).</li>
       <li><b>Lacks confirmation.</b> A card shows a date and levels only with 10 or more completed swings in that direction; a date also needs at least 5 past swings longer than the current one. The weekly tentative box gives a weekly estimate anyway, marked as limited data.</li>
       <li>Data: TradingView ASX:CBA (repo stock-data, uploaded by hand), daily from 18 Mar 1996. Statistical estimates from CBA's past behaviour, not a forecast or financial advice.</li>
     </ul>
@@ -261,7 +261,7 @@ details summary{cursor:pointer;color:var(--acc);font-weight:500}
   // CORE = tickers that set the shared weekly forecast and the conflict check: only USDT.D + USDC.D now.
   const CORE = ['U'];
   const RISK = { U: 1 };   // Stocks: up is up
-  const P = 7, LOOK = 180;
+  const P = 14, LOOK = 180;   // Stocks: RSI(14)
   // RSI zones: 30/70 on every timeframe, weekly included (owner, 20 Nov 2026; weekly was 40/60 before)
   const ZN = (tf) => ({ lo: 30, hi: 70 });
   const RAW = {};
@@ -500,9 +500,9 @@ details summary{cursor:pointer;color:var(--acc);font-weight:500}
     base.away = last.type === 'L' ? Math.max(...seg) : Math.min(...seg);
     let lt = last.i; for (let i = last.i; i < n; i++) if (inZ(r[i])) lt = i;
     base.lastTouchT = D.t[lt];
-    // exact close needed on the next candle for RSI(7) to reach the target (Wilder maths, not an estimate)
+    // exact close needed on the next candle for RSI(14) to reach the target (Wilder maths, not an estimate)
     const k = target / (100 - target);
-    const dNeed = target === Z.hi ? 6 * (k * st.l - st.g) : 6 * st.l - 6 * st.g / k;
+    const dNeed = target === Z.hi ? (P - 1) * (k * st.l - st.g) : (P - 1) * st.l - (P - 1) * st.g / k;
     base.trigger = st.last + dNeed; base.near = Math.abs(now - target) <= 5;
     base.nextT = ADV(D.t[n - 1], 1, sec);
 
@@ -620,7 +620,7 @@ details summary{cursor:pointer;color:var(--acc);font-weight:500}
     let proj = '';
     if (z) { const x1 = x(hist.length - 1 + Math.min(z.w1, fut)), y1 = y(z.t1); proj = `<polyline points="${xe.toFixed(1)},${ye.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}${z.w2 ? ' ' + x(tot).toFixed(1) + ',' + y(z.t2).toFixed(1) : ''}" fill="none" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="3" fill="var(--panel)" stroke="var(--warn)" stroke-width="1.5"/>${z.w2 ? `<circle cx="${x(tot).toFixed(1)}" cy="${y(z.t2).toFixed(1)}" r="3" fill="var(--panel)" stroke="var(--warn)" stroke-width="1.5"/>` : ''}`; }
     else if (p.date && !p.near) proj = `<line x1="${xe.toFixed(1)}" y1="${ye.toFixed(1)}" x2="${x(tot).toFixed(1)}" y2="${y(p.target).toFixed(1)}" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="${x(tot).toFixed(1)}" cy="${y(p.target).toFixed(1)}" r="3" fill="var(--panel)" stroke="var(--acc)" stroke-width="1.5"/>`;
-    return `<svg class="spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="RSI 7 history, last 90 candles${p.none ? '' : ', with projected path'}">
+    return `<svg class="spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="RSI 14 history, last 90 candles${p.none ? '' : ', with projected path'}">
       <rect x="${L}" y="${y(Z.hi)}" width="${W - L - R}" height="${y(Z.lo) - y(Z.hi)}" fill="var(--soft)"/>
       <line x1="${L}" x2="${W - R}" y1="${y(Z.hi)}" y2="${y(Z.hi)}" stroke="var(--warn)" stroke-width="1" stroke-dasharray="2 3"/>
       <line x1="${L}" x2="${W - R}" y1="${y(Z.lo)}" y2="${y(Z.lo)}" stroke="var(--acc)" stroke-width="1" stroke-dasharray="2 3"/>
@@ -673,7 +673,7 @@ details summary{cursor:pointer;color:var(--acc);font-weight:500}
   /* ---- weekly tentative forecast: always shown on 1W, built from whatever swings exist ----
      Small samples by design. Leg 1 = next RSI extreme, leg 2 = the opposite extreme after it.
      Timing: this ticker's own past swings when it has at least 2, otherwise swings pooled from all
-     all tickers' weekly RSI(7); if no past swing is longer than the current one, RSI momentum
+     all tickers' weekly RSI(14); if no past swing is longer than the current one, RSI momentum
      (median weekly RSI change over the last 26 closed weeks) sets the remaining distance. */
   const TENT_MIN = 2;
   function legsOf(k, tf) {
@@ -771,9 +771,9 @@ details summary{cursor:pointer;color:var(--acc);font-weight:500}
     const v2 = z.vals.map((v) => v.v1 != null ? row(v, v.v2, v.v1, 'vs step 1') : row(v, v.v2, v.now, 'vs now')).join('');
     return `<div class="tent">
       <div class="lbl">Tentative weekly forecast · limited data · ${esc(NAME[drv])} only</div>
-      <div class="leg"><div class="leg-h">1 · ${esc(NAME[drv])} RSI(7) ${z.t1} around</div><div class="big num">${fd(z.d1, tf)}</div>
+      <div class="leg"><div class="leg-h">1 · ${esc(NAME[drv])} RSI(14) ${z.t1} around</div><div class="big num">${fd(z.d1, tf)}</div>
         <div class="rng num">Window ${fd(z.d1lo, tf)} – ${fd(z.d1hi, tf)} · from ${esc(z.src1)}.</div>${v1 ? `<div class="vals2 tv">${v1}</div>` : ''}</div>
-      ${z.d2 ? `<div class="leg"><div class="leg-h">2 · then ${esc(NAME[drv])} RSI(7) ${z.t2} around</div><div class="big num">${fd(z.d2, tf)}</div>
+      ${z.d2 ? `<div class="leg"><div class="leg-h">2 · then ${esc(NAME[drv])} RSI(14) ${z.t2} around</div><div class="big num">${fd(z.d2, tf)}</div>
         <div class="rng num">Window ${fd(z.d2lo, tf)} – ${fd(z.d2hi, tf)} · about ${wk(z.d1, z.d2)} weeks after step 1 · from ${esc(z.src2)}.</div>${v2 ? `<div class="vals2 tv">${v2}</div>` : ''}</div>` : ''}
       <p class="foot">${esc(NAME[drv])}'s own estimate from its ${z.ownN} completed weekly swings (pooled swings of the other tickers fill in where it has fewer than 2). It is not part of the shared weekly forecast on the other tabs. Values are each ticker's median move across ${esc(NAME[drv])}'s own past swings. A rough guide, not a confirmed signal.</p>
     </div>`;
@@ -794,11 +794,11 @@ details summary{cursor:pointer;color:var(--acc);font-weight:500}
     const own1 = W.level(drv, 1), own2 = W.level(drv, 2);
     return `<div class="tent">
       <div class="lbl">Tentative weekly forecast · limited data</div>
-      <div class="leg"><div class="leg-h">1 · ${esc(NAME[drv])} RSI(7) ${own1} around</div><div class="big num">${fd(W.d1, tf)}</div>
-        <div class="rng num">Window ${fd(W.s1[0], tf)} – ${fd(W.s1[1], tf)} · from past weekly USDT.D + USDC.D swings blended with RSI momentum.</div>${v1 ? `<div class="vals2 tv">${v1}</div>` : ''}</div>
-      ${W.d2 ? `<div class="leg"><div class="leg-h">2 · then ${esc(NAME[drv])} RSI(7) ${own2} around</div><div class="big num">${fd(W.d2, tf)}</div>
+      <div class="leg"><div class="leg-h">1 · ${esc(NAME[drv])} RSI(14) ${own1} around</div><div class="big num">${fd(W.d1, tf)}</div>
+        <div class="rng num">Window ${fd(W.s1[0], tf)} – ${fd(W.s1[1], tf)} · from CBA's past weekly swings blended with RSI momentum.</div>${v1 ? `<div class="vals2 tv">${v1}</div>` : ''}</div>
+      ${W.d2 ? `<div class="leg"><div class="leg-h">2 · then ${esc(NAME[drv])} RSI(14) ${own2} around</div><div class="big num">${fd(W.d2, tf)}</div>
         <div class="rng num">Window ${fd(W.s2[0], tf)} – ${fd(W.s2[1], tf)} · about ${wk(W.d1, W.d2)} weeks after step 1 · from the typical length of past opposite swings.</div>${v2 ? `<div class="vals2 tv">${v2}</div>` : ''}</div>` : ''}
-      <p class="foot">Values are BTC's median move across past weekly USDT.D + USDC.D swings. Step 1 values are compared with now; step 2 values are compared with step 1, because step 2 is a move from there. Built from small weekly samples, so it is a rough guide, not a confirmed signal. Every refresh recalculates it with the newest weekly close.</p>
+      <p class="foot">Values are CBA's median move across its past weekly swings. Step 1 values are compared with now; step 2 values are compared with step 1, because step 2 is a move from there. Built from small weekly samples, so it is a rough guide, not a confirmed signal. Every refresh recalculates it with the newest weekly close.</p>
     </div>`;
   }
   function weeklySpark(p, tf) {
@@ -826,14 +826,14 @@ details summary{cursor:pointer;color:var(--acc);font-weight:500}
     const firstLine = c.tot ? ` The ${LT.short} got there first in ${c.first} of ${c.tot} completed ${T.short} swings.` : '';
     if (c.now.touched) {
       const faded = c.now.ago > 6 ? ` That was ${c.now.ago} ${T.short} candles ago, past the 6-candle window, so the warning has faded.` : ` That was ${c.now.ago} ${T.short} candle${c.now.ago === 1 ? '' : 's'} ago.`;
-      return `<div class="divline ${c.now.ago > 6 ? '' : 'fm'}"><b>Early warning from the ${LT.short}:</b> the ${LT.short} RSI(7) closed at ${llvl} on the ${fd(c.now.at, c.lt)} candle while the ${T.short} heads for ${lvl}.${faded} ${rates}</div>`;
+      return `<div class="divline ${c.now.ago > 6 ? '' : 'fm'}"><b>Early warning from the ${LT.short}:</b> the ${LT.short} RSI(14) closed at ${llvl} on the ${fd(c.now.at, c.lt)} candle while the ${T.short} heads for ${lvl}.${faded} ${rates}</div>`;
     }
-    return `<div class="divline"><b>No early warning yet:</b> the ${LT.short} RSI(7) has not closed at ${llvl} since this ${T.short} swing began (now ${c.now.rL != null ? c.now.rL.toFixed(1) : '—'}).${firstLine} ${rates}</div>`;
+    return `<div class="divline"><b>No early warning yet:</b> the ${LT.short} RSI(14) has not closed at ${llvl} since this ${T.short} swing began (now ${c.now.rL != null ? c.now.rL.toFixed(1) : '—'}).${firstLine} ${rates}</div>`;
   }
   function card(drv, tf) {
     const p = proj(drv, tf); const T = TF[tf]; const cf = conflict(tf); const Z = ZN(tf);
     if (!p) return `<article class="card"><div class="card-head"><h3>${T.label}</h3></div><p class="state">Lacks confirmation: fewer than 31 closed ${T.short} candles in the snapshot.</p></article>`;
-    const head = `<div class="card-head"><h3>${T.label} · RSI(7)</h3><span><span class="rsi-pill ${zone(p.now, tf)}" title="RSI at the last closed candle">${p.now.toFixed(1)} closed</span>${p.formingRsi != null ? ` <span class="live" title="Forming candle, as of the last refresh">forming ${p.formingRsi.toFixed(1)}</span>` : ''}</span></div>`;
+    const head = `<div class="card-head"><h3>${T.label} · RSI(14)</h3><span><span class="rsi-pill ${zone(p.now, tf)}" title="RSI at the last closed candle">${p.now.toFixed(1)} closed</span>${p.formingRsi != null ? ` <span class="live" title="Forming candle, as of the last refresh">forming ${p.formingRsi.toFixed(1)}</span>` : ''}</span></div>`;
     if (p.none) return `<article class="card">${head}${divLine(drv, tf)}<p class="state">Lacks confirmation: RSI has not closed at ${Z.lo} or ${Z.hi} since ${fd(p.firstT, tf)}.</p>${spark(p)}</article>`;
     const lvl = String(p.last.type === 'L' ? Z.lo : Z.hi), dir = `${lvl} → ${p.target}`;
     const inZone = (p.last.type === 'L' && p.now <= Z.lo) || (p.last.type === 'H' && p.now >= Z.hi);
@@ -847,11 +847,11 @@ details summary{cursor:pointer;color:var(--acc);font-weight:500}
     const hist = p.hist && p.hist.length ? `<details><summary>Past ${dir} swings (${p.count} total)</summary><div class="scroll"><table class="ep"><thead><tr><th>Closed at ${lvl}</th><th>Closed at ${p.target}</th><th>Candles</th><th>${esc(NAME[drv])}</th></tr></thead><tbody>${p.hist.map((h) => `<tr><td>${fd(h.from, tf)}</td><td>${fd(h.to, tf)}</td><td>${h.bars}</td><td class="${h.dMove >= 0 ? 'pos' : 'neg'}">${pct(h.dMove)}</td></tr>`).join('')}</tbody></table></div></details>` : '';
     if (p.thin) {
       return `<article class="card">${head}${divLine(drv, tf)}<p class="state">${state}</p>${cascadeBlock(drv, tf)}
-        <div class="target"><div class="lbl">Lacks confirmation</div><p class="next">${p.count ? 'Only ' + p.count : 'No'} completed ${dir} swing${p.count === 1 ? '' : 's'} since ${fd(p.firstT, tf)}; at least ${MIN_LOW} are needed before the page gives a date, levels or BTC behaviour.</p></div>
-        <p class="next">A ${T.short} close ${p.target === Z.hi ? 'at or above' : 'at or below'} <b>${fmtV(drv, p.trigger)}</b> on the ${fd(p.nextT, tf)} candle puts RSI(7) at ${p.target}. This is exact RSI maths and doesn't need history.</p>
+        <div class="target"><div class="lbl">Lacks confirmation</div><p class="next">${p.count ? 'Only ' + p.count : 'No'} completed ${dir} swing${p.count === 1 ? '' : 's'} since ${fd(p.firstT, tf)}; at least ${MIN_LOW} are needed before the page gives a date or levels.</p></div>
+        <p class="next">A ${T.short} close ${p.target === Z.hi ? 'at or above' : 'at or below'} <b>${fmtV(drv, p.trigger)}</b> on the ${fd(p.nextT, tf)} candle puts RSI(14) at ${p.target}. This is exact RSI maths and doesn't need history.</p>
         ${tentBlock(drv, tf)}${spark(p, weeklySpark(p, tf))}${logBlock(drv, tf)}${hist}${p.histN ? `<p class="foot">History: DefiLlama total stablecoin supply ${fd(p.D.t[0], tf)} – ${fd(p.D.t[p.histN - 1], tf)} (scaled to TradingView's level), then CRYPTOCAP:STABLE.C from ${fd(p.D.t[p.histN], tf)}.</p>` : ''}</article>`;
     }
-    const trig = `A ${T.short} close ${p.target === Z.hi ? 'at or above' : 'at or below'} <b>${fmtV(drv, p.trigger)}</b> on the ${fd(p.nextT, tf)} candle puts ${esc(NAME[drv])} RSI(7) at ${p.target}.`;
+    const trig = `A ${T.short} close ${p.target === Z.hi ? 'at or above' : 'at or below'} <b>${fmtV(drv, p.trigger)}</b> on the ${fd(p.nextT, tf)} candle puts ${esc(NAME[drv])} RSI(14) at ${p.target}.`;
     const dateBlock = p.near
       ? `<div class="big num">Within reach</div><div class="rng">Closed RSI ${p.now.toFixed(1)} is ${Math.abs(p.target - p.now).toFixed(1)} points from ${p.target}. ${trig} The history-based date doesn't apply this close to the level.</div>`
       : p.date
@@ -879,7 +879,7 @@ details summary{cursor:pointer;color:var(--acc);font-weight:500}
     const bs = p.btc;
     const btcBox = true ? '' : bs.hit != null ? `<div class="bstat">
         <span class="chip ${bs.hit >= 0.65 ? 'ok' : bs.hit >= MIN_HIT ? 'warn' : 'bad'}">BTC ${bs.expect > 0 ? 'rose' : 'fell'} in ${Math.round(bs.hit * 100)}% of ${bs.n} swings</span>
-        ${drv !== 'B' && bs.endRsi != null ? `<span class="chip">BTC RSI(7) at the ${p.target} close ≈ ${Math.round(bs.endRsi)}</span>` : ''}
+        ${drv !== 'B' && bs.endRsi != null ? `<span class="chip">BTC RSI(14) at the ${p.target} close ≈ ${Math.round(bs.endRsi)}</span>` : ''}
         <span class="chip">BTC inside the swing ${pct(bs.low)} to ${pct(bs.high)}</span>
       </div>` : `<div class="bstat"><span class="chip warn">BTC behaviour lacks confirmation: only ${bs.n} swings with BTC data</span></div>`;
     const srcNote = p.histN ? `<p class="foot">History: DefiLlama total stablecoin supply ${fd(p.D.t[0], tf)} – ${fd(p.D.t[p.histN - 1], tf)} (scaled to TradingView's level), then CRYPTOCAP:STABLE.C from ${fd(p.D.t[p.histN], tf)}.</p>` : '';
@@ -902,7 +902,7 @@ details summary{cursor:pointer;color:var(--acc);font-weight:500}
     </article>`;
   }
 
-  /* ---- RSI(7) divergence ---- */
+  /* ---- RSI(14) divergence ---- */
   const DIVCFG = { '4h': { L: 3, R: 2, gap: [4, 40], recent: 20 }, '8h': { L: 3, R: 2, gap: [4, 40], recent: 20 }, '1d': { L: 3, R: 2, gap: [4, 40], recent: 15 }, '3d': { L: 2, R: 2, gap: [3, 30], recent: 10 }, '1w': { L: 2, R: 2, gap: [3, 30], recent: 10 } };
   function pivots(c, L, R, hi) {
     const out = [], sg = hi ? 1 : -1;
@@ -999,14 +999,14 @@ details summary{cursor:pointer;color:var(--acc);font-weight:500}
     $('divGrid').innerHTML = `<thead><tr><th>Ticker</th>${Object.values(TF).map((t) => `<th>${t.short}</th>`).join('')}</tr></thead><tbody>${rows}</tbody>`;
     const d1 = divergence('U', '1w'), h4 = divergence('U', '1d'), w1 = null;   // Stocks: weekly gate, daily trigger
     const act = (d, type) => d && d.best && (d.best.state === 'confirmed' || d.best.state === 'forming') && d.best.type === type ? d.best : null;
-    const wk = d1 && d1.rNow != null ? `Weekly RSI(7) ${d1.rNow.toFixed(1)}${d1.rNow >= d1.Z.hi ? ', elevated' : d1.rNow <= d1.Z.lo ? ', washed out' : ''}.` : '';
+    const wk = d1 && d1.rNow != null ? `Weekly RSI(14) ${d1.rNow.toFixed(1)}${d1.rNow >= d1.Z.hi ? ', elevated' : d1.rNow <= d1.Z.lo ? ', washed out' : ''}.` : '';
     let html;
     const dB = act(d1, 'bear'), dT = act(d1, 'bull');
     if (dB || dT) {
       const hi = !!dB, g = dB || dT, h = act(h4, hi ? 'bear' : 'bull'), roll = rollingFrom(h4, hi);
       const trig = h ? `<b>Daily trigger:</b> ${hi ? 'bearish' : 'bullish'} divergence ${DLAB[h.state]} on the daily (${fd(h.t2, '1d')}).`
-        : roll ? `<b>Daily trigger:</b> RSI(7) has rolled ${hi ? 'down from 70' : 'up from 30'} (now ${h4.rNow.toFixed(1)}).`
-        : `<b>Daily: wait.</b> No daily divergence or RSI turn yet${h4 && h4.rNow != null ? ` (daily RSI(7) ${h4.rNow.toFixed(1)})` : ''}.`;
+        : roll ? `<b>Daily trigger:</b> RSI(14) has rolled ${hi ? 'down from 70' : 'up from 30'} (now ${h4.rNow.toFixed(1)}).`
+        : `<b>Daily: wait.</b> No daily divergence or RSI turn yet${h4 && h4.rNow != null ? ` (daily RSI(14) ${h4.rNow.toFixed(1)})` : ''}.`;
       html = `<div class="gate ${hi ? 'top' : 'open'}"><span class="gh">Weekly gate open: ${hi ? 'bearish divergence on CBA, a top setup (take-profit / trim zone)' : 'bullish divergence on CBA, a bottom setup (buy zone)'}${g.state === 'forming' ? ', still forming' : ''}.</span><span>${trig}</span><span class="gs">${wk}</span></div>`;
     } else {
       html = `<div class="gate"><span class="gh">Weekly gate closed: no active divergence on weekly CBA.</span><span class="gs">Daily signals are ignored until the weekly shows one. ${wk}</span></div>`;
@@ -1058,7 +1058,7 @@ details summary{cursor:pointer;color:var(--acc);font-weight:500}
     $('grid').innerHTML = `<thead><tr><th>Ticker</th>${Object.values(TF).map((t) => `<th>${t.short}</th>`).join('')}</tr></thead><tbody>${rows}</tbody>`;
   }
   const LEDE = {
-    U: '<b>CBA</b> RSI(7) sets the swings on these cards (Daily and Weekly). RSI at 70 = CBA stretched up (top / take-profit zone); at 30 = stretched down (bottom / buy zone). Dates and levels come only from CBA\'s own past swings; where there are too few, the card says so.',
+    U: '<b>CBA</b> RSI(14) sets the swings on these cards (Daily and Weekly). RSI at 70 = CBA stretched up (top / take-profit zone); at 30 = stretched down (bottom / buy zone). Dates and levels come only from CBA\'s own past swings; where there are too few, the card says so.',
   };
   function draw() {
     CACHE = {}; WCACHE = null; SCACHE = {}; ACCCACHE = {};
