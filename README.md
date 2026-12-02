@@ -16,9 +16,10 @@ listed text edit in `tools/` that must match exactly or the build stops.
 | CBA · Cycle · Trade plan | top of the Cycle tab | BTC & ETH page's level engine (`dash.calc('tp_engine')`) + `build/structure.js` (MSS) + `build/levels_core.js` | `tools/make_tp.js`: 1D and 1W levels only; `build/tradeplan.js`: daily MSS, buy / trim checklists |
 
 ## Data
-- Repo `mbzazad-max/stock-data`: TradingView exports uploaded by hand. The build takes the newest `ASX_DLY_CBA, 1D*.csv`
-  (TradingView adds a random suffix to every export, so any new upload is picked up; with several, the one with the newest
-  candle wins). Weekly and monthly bars are built from closed days, so the 1W file is not needed.
+- Repo `mbzazad-max/stock-data`: per stock one full-history daily file plus newer short files (weekly 7-day files, fetched
+  every Monday by a scheduled Claude task from the TradingView watchlist "Stocks", or uploaded by hand). The build merges
+  all of a stock's `<EXCHANGE>_DLY_<TICKER>, 1D*.csv` files (newest wins on overlap; stops on a gap or a 5%+ mismatch).
+  See `tools/WEEKLY_DATA.md`. Weekly and monthly bars are built from closed days, so 1W files are not needed.
 - Closed candles only: an ASX day counts after 06:30 UTC; a week counts once its Friday has closed.
 - The page header says how many trading days the data is behind.
 

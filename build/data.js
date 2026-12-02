@@ -1,4 +1,4 @@
-/* Stock candles from repo mbzazad-max/stock-data (TradingView exports uploaded by hand).
+/* Stock candles from repo mbzazad-max/stock-data (TradingView exports + weekly files; all of a stock's files merged, see findFile).
    - Finds the newest daily file of each stock by name ("ASX_DLY_CBA, 1D*.csv"; TradingView adds a random suffix on every
      export, so the name changes each upload). With several, the one whose last candle is newest wins.
    - Rows: time (M/D/YYYY), open, high, low, close, Volume. Stored here as 00:00 UTC of the trading date.
@@ -12,13 +12,30 @@
 const fs = require('fs'), path = require('path');
 const DAY = 86400, CLOSE_UTC = 6.5 * 3600;
 
+/* All of a stock's daily files are merged (owner, 2 Dec 2026: weekly 7-day files on top of one full-history file):
+   files are applied oldest-last-candle first, so where dates overlap the newest file wins. Stops (nothing invented) when
+   - a later file starts more than 10 calendar days after the data so far ends (a gap: upload the missing days), or
+   - an overlapping close differs by more than 5% (likely a split or a differently adjusted export: re-export full history).
+   The result must still be a full history (loadStock checks 1500+ days). */
 function findFile(dir, stem) {
   const c = fs.readdirSync(dir).filter((f) => f.startsWith(stem) && f.toLowerCase().endsWith('.csv'));
   if (!c.length) throw new Error('no file "' + stem + '*.csv" in ' + dir);
-  let best = null;
-  for (const f of c) { const rows = parse(path.join(dir, f)); if (!best || rows[rows.length - 1].t > best.rows[best.rows.length - 1].t) best = { f, rows }; }
-  return best;
+  const files = c.map((f) => ({ f, rows: parse(path.join(dir, f)) })).filter((x) => x.rows.length)
+    .sort((a, b) => a.rows[a.rows.length - 1].t - b.rows[b.rows.length - 1].t || a.rows.length - b.rows.length || (a.f < b.f ? -1 : 1));
+  const all = new Map(); let lastT = null;
+  for (const { f, rows } of files) {
+    if (lastT != null && rows[0].t > lastT + 10 * DAY) throw new Error(f + ' starts ' + day(rows[0].t) + ' but the data before it ends ' + day(lastT) + ': upload the missing days');
+    for (const r of rows) {
+      const p = all.get(r.t);
+      if (p && Math.abs(r.c / p.c - 1) > 0.05) throw new Error(f + ': close on ' + day(r.t) + ' is ' + r.c + ' but ' + p.c + ' in an older file (split or different adjustment?): re-export the full history');
+      all.set(r.t, r);
+    }
+    lastT = Math.max(lastT == null ? -Infinity : lastT, rows[rows.length - 1].t);
+  }
+  const rows = [...all.values()].sort((a, b) => a.t - b.t);
+  return { f: files.length > 1 ? files[files.length - 1].f + ' + ' + (files.length - 1) + ' more' : files[0].f, rows };
 }
+const day = (t) => new Date(t * 1000).toISOString().slice(0, 10);
 function parse(file) {
   const L = fs.readFileSync(file, 'utf8').trim().split(/\r?\n/);
   const head = L.shift().toLowerCase().split(',').map((x) => x.trim());
@@ -60,4 +77,4 @@ function writeSeries(md, S, D) {
   const [src, sym, tf] = S.series.split('/'), d = path.join(md, 'data', src); fs.mkdirSync(d, { recursive: true });
   fs.writeFileSync(path.join(d, `${sym}_${tf}.csv`), 'time,open,high,low,close,volume\n' + D.map((r) => [r.t, r.o, r.h, r.l, r.c, r.v].join(',')).join('\n') + '\n');
 }
-module.exports = { loadStock, writeSeries, weekStart, DAY, CLOSE_UTC };
+module.exports = { findFile, parse, loadStock, writeSeries, weekStart, DAY, CLOSE_UTC };
