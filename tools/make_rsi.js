@@ -20,7 +20,7 @@ const N = S.name;
 const METHOD = `<section class="method">
     <h2>How the estimates are made</h2>
     <ul>
-      <li><b>Same engine as your Stablecoin RSI dashboard.</b> RSI(7) with Wilder smoothing on ${N}'s closing price, 30/70 swings on Daily and Weekly, the expected next 70 / 30 close, the exact next-close trigger, divergences and the weekly tentative forecast all come from that page's own code. Here the series is ${N} itself, so RSI at 70 means ${N} is stretched up (a top / take-profit zone) and RSI at 30 means it is stretched down (a bottom / buy zone). No inversion, no BTC.</li>
+      <li><b>Same engine as your Stablecoin RSI dashboard, with RSI(14).</b> RSI(14) with Wilder smoothing on ${N}'s closing price, 30/70 swings on Daily and Weekly, the expected next 70 / 30 close, the exact next-close trigger, divergences and the weekly tentative forecast all come from that page's own code. Here the series is ${N} itself, so RSI at 70 means ${N} is stretched up (a top / take-profit zone) and RSI at 30 means it is stretched down (a bottom / buy zone). No inversion, no BTC.</li>
       <li><b>Daily and Weekly only.</b> For long swings. Weekly bars are built from closed daily bars (Monday weeks; a week counts once its last trading day has closed). The daily card counts ASX trading days (Monday to Friday) when it projects a date; public holidays are not taken out, so a date can land on a holiday: read it as the next trading day.</li>
       <li><b>Closed candles only.</b> A zone counts when a candle closes with RSI(7) at or above 70, or at or below 30. The swing starts at the first such close; a new 30 only counts after a close at 70 (and the reverse). An ASX day counts as closed after 06:30 UTC (16:30 Sydney in winter, 17:30 in summer).</li>
       <li><b>Early warning from the timeframe below.</b> A weekly RSI(7) extreme almost never happens without the daily getting there first. When the daily first closes at 70 (or 30) while the weekly is heading there, the weekly card shows how often the weekly followed within 3 and 6 of its candles in ${N}'s own history, next to the normal chance. Raised odds, not a signal.</li>
@@ -42,7 +42,7 @@ let out = patch(src, [
   ['<title>Stablecoin RSI Forecast</title>', `<title>${N} · RSI Analysis · Stocks</title>`],
   ['<h1>Stablecoin RSI Clock</h1>', `<h1>${N} RSI Clock</h1>`],
   ['<p class="rf-note">RSI period 7 on USDT.D + USDC.D across 4H, 8H, 1D, 3D and 1W, with BTCUSD shown as context on each card. 8H and 3D are built from the saved 4H and daily candles, so nothing extra is fetched. Each card from 8H up shows an early warning from the timeframe below it. Swings use 30/70 on every timeframe, 1W included. Opening the page shows the last saved snapshot. A scheduled task adds the latest candles after every 4H close; Refresh from TradingView pulls the full history.</p>',
-   `<p class="rf-note">RSI period 7 on ${S.full} (${S.exchange}:${N}) on Daily and Weekly, the same engine as your Stablecoin RSI dashboard. RSI 70 = stretched up (top / take-profit zone), RSI 30 = stretched down (bottom / buy zone). The Weekly card shows an early warning from the Daily. Built on GitHub from the closed candles in the stock-data repo.</p>`],
+   `<p class="rf-note">RSI period 14 on ${S.full} (${S.exchange}:${N}) on Daily and Weekly, the same engine as your Stablecoin RSI dashboard. RSI 70 = stretched up (top / take-profit zone), RSI 30 = stretched down (bottom / buy zone). The Weekly card shows an early warning from the Daily. Built on GitHub from the closed candles in the stock-data repo.</p>`],
   ['<button role="tab" type="button" data-v="U" aria-selected="true">USDT.D + USDC.D</button>', `<button role="tab" type="button" data-v="U" aria-selected="true">${N}</button>`],
   ['(20 candles on 4H, 15 on 1D, 10 on 1W after the second peak). On USDT.D + USDC.D a bearish divergence points to a BTC low, so colours show what each one means for BTC: green BTC up, red BTC down, amber still forming.',
    `(15 candles on 1D, 10 on 1W after the second peak). Colours show what each one means for ${N}: green up (bullish), red down (bearish), amber still forming.`],
@@ -100,6 +100,13 @@ let out = patch(src, [
   ['No date, levels or BTC behaviour until they agree;', 'No date or levels until they agree;'],
   // predicted price at the target close, shown right under the date (the same number as the value row lower down,
   // which on the crypto page was the BTC box; the owner asked for it next to the date, 2 Dec 2026)
+  // RSI(14) for stocks (owner, 2 Dec 2026: a stock is less volatile than crypto); the exact next-close trigger uses P - 1
+  // weekly tentative box and lacks-confirmation text: the stock's own words (the crypto ones showed once RSI(14) left too few weekly swings)
+  ['· from past weekly USDT.D + USDC.D swings blended with RSI momentum.', `· from ${N}'s past weekly swings blended with RSI momentum.`],
+  ["<p class=\"foot\">Values are BTC's median move across past weekly USDT.D + USDC.D swings. Step 1 values", `<p class="foot">Values are ${N}'s median move across its past weekly swings. Step 1 values`],
+  ['needed before the page gives a date, levels or BTC behaviour', 'needed before the page gives a date or levels'],
+  ['  const P = 7, LOOK = 180;', '  const P = 14, LOOK = 180;   // Stocks: RSI(14)'],
+  ['const dNeed = target === Z.hi ? 6 * (k * st.l - st.g) : 6 * st.l - 6 * st.g / k;', 'const dNeed = target === Z.hi ? (P - 1) * (k * st.l - st.g) : (P - 1) * st.l - (P - 1) * st.g / k;'],
   ['.target .rng{font-size:12.5px;color:var(--muted)}',
    '.target .rng{font-size:12.5px;color:var(--muted)}\n.target .px{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line,#d5dde5);font-size:13px}\n.target .px .pv{font-family:var(--mono);font-size:20px;font-weight:600}'],
   ['    const bs = p.btc;\n', `    const pxV = p.vals && p.vals.U, pxLine = cf || !pxV ? '' : pxV.mid == null
@@ -114,7 +121,7 @@ let out = patch(src, [
   ["if (t && t < +lastDaily) {", 'if (false) {'],
   ["else if (t && t < +last4h) {", 'else if (false) {'],
 ], 'rsi page');
-return out.replace('${FROM}', '{{FROM}}').replace(/<title>[^<]*<\/title>\n?/, '');
+return out.replace(/RSI\((?:7)\)/g, 'RSI(14)').replace(/RSI 7\b/g, 'RSI 14').replace('${FROM}', '{{FROM}}').replace(/<title>[^<]*<\/title>\n?/, '');
 }
 module.exports = makeRsi;
 if (require.main === module) { const out = makeRsi(process.argv[2] || 'CBA'); console.log('rsi page generated', out.length); }
