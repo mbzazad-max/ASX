@@ -20,6 +20,7 @@ const L = require('./levels_core.js');
 const tradePlan = require('./tradeplan.js');
 const { newLow } = require('./newlow.js');
 const { investor } = require('./investor.js');
+const { trend } = require('./trendlines.js');
 const EVENTS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'events.json'), 'utf8')); } catch (e) { return {}; } })();
 const DIVS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'dividends.json'), 'utf8')); } catch (e) { return {}; } })();
 const day = (t) => new Date(t * 1000).toISOString().slice(0, 10);
@@ -90,9 +91,12 @@ const NAV_CSS = `<style>
 .sx-data{flex-basis:100%;font-size:12.5px;color:var(--muted,#586878)}.sx-data b{color:var(--ink,#12202c);font-weight:500}.sx-warn{color:var(--warn,#9a6700)}
 </style>`;
 function nav(S, info, tab, up) {
+  // tabs: RSI Analysis (/<sym>/), Cycle (/<sym>/cycle/), D Trend Line (/<sym>/trend/, only for stocks with "trend": true)
+  const base = tab === 'rsi' ? './' : '../', T = [['rsi', 'RSI Analysis', base], ['cycle', 'Cycle', base + 'cycle/']];
+  if (S.trend) T.push(['trend', 'D Trend Line', base + 'trend/']);
   return `<nav class="sx-nav" aria-label="Stocks"><a class="sx-crumb" href="${up}../">← Dashboards</a><span class="sx-crumb">/</span><a class="sx-crumb" href="${up}">Stocks</a><span class="sx-crumb">/</span>
 <span class="sx-tk">${esc(S.name)}</span><span class="sx-full">${esc(S.full)} · ${esc(S.exchange)}</span>
-<span class="sx-tabs" role="tablist"><a role="tab" href="${tab === 'rsi' ? './' : '../'}"${tab === 'rsi' ? ' aria-current="page"' : ''}>RSI Analysis</a><a role="tab" href="${tab === 'rsi' ? 'cycle/' : './'}"${tab === 'cycle' ? ' aria-current="page"' : ''}>Cycle</a></span>
+<span class="sx-tabs" role="tablist">${T.map(([k, label, href]) => `<a role="tab" href="${k === tab ? './' : href}"${k === tab ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</span>
 <span class="sx-data">${info}</span></nav>`;
 }
 function dataLine(x, kept) {
@@ -142,6 +146,14 @@ function cyclePage(S, x, kept) {
 </body></html>
 `;
 }
+function trendPage(S, x, kept) {
+  return HEAD(`${S.name} · D Trend Line · Stocks`) + STYLE + NAV_CSS + '</head><body>\n' + nav(S, dataLine(x, kept), 'trend', '../../') + `
+<div class="page"><div class="br" style="display:flex;flex-direction:column;gap:var(--cds-gap-md)"><div id="tl-root" style="display:flex;flex-direction:column;gap:var(--cds-gap-md);min-width:0"></div></div></div>
+<script src="trend.js"></script>
+<script>window.__trend && window.__trend('tl-root', ${JSON.stringify(S.name)});</script>
+</body></html>
+`;
+}
 function homePage(rows) {
   return HEAD('Stocks') + STYLE + NAV_CSS + `<style>.sx-list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.sx-card{display:block;color:inherit;text-decoration:none}.sx-card:hover{border-color:var(--acc)}.sx-card h2{display:flex;justify-content:space-between;align-items:baseline}.sx-card .px{font-family:var(--mono)}</style></head><body>
 <nav class="sx-nav" aria-label="Stocks"><a class="sx-crumb" href="../">← Dashboards</a><span class="sx-crumb">/</span><span class="sx-tk">Stocks</span>
@@ -186,6 +198,14 @@ for (const sym of CFG.order) {
     write(path.join(dir, 'shim.js'), SHIM);
     write(path.join(dir, 'index.html'), rsiPage(S, x, ''));
     write(path.join(dir, 'cycle', 'index.html'), cyclePage(S, x, ''));
+    // D Trend Line tab (owner, 3 Dec 2026; stocks with "trend": true): build/trendlines.js, drawn by build/ui/trend.js
+    if (S.trend) {
+      fs.mkdirSync(path.join(dir, 'trend'), { recursive: true });
+      const TL = trend(x.D, x.W.filter((w) => w.closed)); TL.unit = S.unit != null ? S.unit : '$';
+      write(path.join(dir, 'trend', 'trend.json'), JSON.stringify(TL));
+      write(path.join(dir, 'trend', 'trend.js'), fs.readFileSync(path.join(__dirname, 'ui', 'trend.js'), 'utf8'));
+      write(path.join(dir, 'trend', 'index.html'), trendPage(S, x, ''));
+    }
     fresh.stocks.push({ sym, file: x.file, first_day: day(x.D[0].t), last_day: day(x.lastDay), days: x.D.length, weeks: x.W.filter((w) => w.closed).length, dropped_forming: x.dropped, behind_trading_days: tradingDaysSince(x.lastDay, S.market) });
     homeRows.push({ slug, name: S.name, full: S.full, price: x.D[x.D.length - 1].c, last: day(x.lastDay), line: `Weekly read: <b>${esc(J.read.verdict)}</b> · Trade plan: <b>${esc(tp.verdict)}</b> · RSI(7) daily ${tp.rsi.d}, weekly ${tp.rsi.w}` });
     console.log(`${sym}: ${x.D.length} days to ${day(x.lastDay)} from ${x.file}; read ${J.read.verdict}; plan ${tp.verdict}`);

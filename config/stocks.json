@@ -153,7 +153,8 @@
       "market": "ASX",
       "fetch": "ASX:CBA",
       "why_bear": "the bear pattern (CBA was below its 100W through the GFC bear and most of 2015–18)",
-      "why_turn": "CBA did this before the GFC bear, in 2015 and in 2025"
+      "why_turn": "CBA did this before the GFC bear, in 2015 and in 2025",
+      "trend": true
     },
     "NVDA": {
       "name": "NVDA",
