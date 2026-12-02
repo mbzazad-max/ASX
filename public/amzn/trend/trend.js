@@ -92,16 +92,23 @@
     const A = T[tf], title = tf === 'daily' ? 'Daily trend lines' : 'Weekly trend lines';
     const c = card(`${title} <span style="font-weight:400;color:var(--muted);font-size:13px">(last ${tf === 'daily' ? 'year' : 'five years'})</span>`);
     const last = A.chart[A.chart.length - 1];
-    c.append(el('p', 'note', `Close ${f(last[1])} on ${dd(last[0])} (last closed ${tf === 'daily' ? 'day' : 'week'}). Green = support line, red = resistance line, each with its ±${+(A.params.tol * 100).toFixed(1)}% zone; only unbroken lines with 3+ touches are drawn.`));
+    c.append(el('p', 'note', `Close ${f(last[1])} on ${dd(last[0])} (last closed ${tf === 'daily' ? 'day' : 'week'}). Green = support line, red = resistance line, each with its ±${+(A.params.tol * 100).toFixed(1)}% zone; only unbroken lines with 3+ touches within ${Math.round(A.params.near)}% of the price are drawn.`));
     const box = el('div'); box.style.color = 'var(--ink)'; box.innerHTML = chart(name, A); c.append(box);
-    if (!A.live.length) { c.append(el('p', 'note', 'No live 3-touch trend line near the price right now.')); return c; }
+    if (!A.live.length) {
+      const N = A.none || {}, far = (N.far || []).map((x) => `a ${x.kind} line ${sp(x.pct)} away`).join(' and ');
+      c.append(el('p', null, `<b>No trend line near the price right now</b> (within ${Math.round(N.near || 0)}%).` +
+        (N.recent_breaks ? ` ${N.recent_breaks} line${N.recent_breaks > 1 ? 's' : ''} broke in the last ${N.recent_window}: the recent move went straight through the old structure.` : '') +
+        ` A new line needs three touches, so it takes a few months of sideways or trending price to form.` + (far ? ` The nearest unbroken lines are far away (${far}), too far to act on.` : '') +
+        ` Until one forms, use the horizontal levels in the Cycle tab's trade plan and the weekly buy zones.`));
+      return c;
+    }
     const V = (k) => verdict(A.record[k]);
     const sup = A.live.filter((l) => l.kind === 'support')[0], res = A.live.filter((l) => l.kind === 'resistance')[0];
     const z = [];
     if (sup) z.push(['<b>Buy zone</b> (nearest support)', `<b>${f(sup.zone[0])} – ${f(sup.zone[1])}</b>`, sp(sup.pct), `Touches held ${A.record.support_hold.all.rate}% vs ${A.record.support_hold.all.base}% chance: ${V('support_hold').txt.toLowerCase()}. A <b>close below ${f(sup.zone[0])}</b> breaks it: ${V('support_break').k === 'good' ? 'historically a real warning' : V('support_break').txt.toLowerCase()}.`]);
     if (res) z.push(['<b>Sell / trim zone</b> (nearest resistance)', `<b>${f(res.zone[0])} – ${f(res.zone[1])}</b>`, sp(res.pct), `Touches turned price down ${A.record.resistance_hold.all.rate}% vs ${A.record.resistance_hold.all.base}% chance: ${V('resistance_hold').txt.toLowerCase()}. A <b>close above ${f(res.zone[1])}</b> breaks it: ${V('resistance_break').k === 'bad' ? 'historically these breakouts mostly failed' : V('resistance_break').txt.toLowerCase()}.`]);
-    if (!sup) z.push(['<b>Buy zone</b>', '—', '—', `No live support line within ${tf === 'daily' ? 20 : 30}% below the price right now.`]);
-    if (!res) z.push(['<b>Sell / trim zone</b>', '—', '—', `No live resistance line within ${tf === 'daily' ? 20 : 30}% above the price right now.`]);
+    if (!sup) z.push(['<b>Buy zone</b>', '—', '—', `No live support line within ${Math.round(A.params.near)}% below the price right now.`]);
+    if (!res) z.push(['<b>Sell / trim zone</b>', '—', '—', `No live resistance line within ${Math.round(A.params.near)}% above the price right now.`]);
     c.append(table(['Zone', 'Price', 'From now', 'What the record says'], z));
     c.append(el('p', null, '<b>All live lines</b> (nearest first)'));
     c.append(table(['Line', 'Now', 'From now', 'Touches', 'Slope / month', 'Drawn from'], A.live.map((l) => [l.kind === 'support' ? '<span style="color:var(--up)">Support</span>' : '<span style="color:var(--down,#c0392b)">Resistance</span>', f(l.now), sp(l.pct), l.touches, sp(l.slope_month), `${dd(l.from)} · ${dd(l.p2)} · ${dd(l.p3)}`])));
