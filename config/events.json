@@ -47,5 +47,13 @@
     "when": "amc"
    }
   ]
+ },
+ "INTC": {
+  "earnings": [
+   {
+    "date": "2026-10-29",
+    "when": "amc"
+   }
+  ]
  }
 }

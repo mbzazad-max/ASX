@@ -8,7 +8,8 @@
     "AMZN",
     "TSLA",
     "IBM",
-    "DELL"
+    "DELL",
+    "INTC"
   ],
   "coins": {
     "CBA": {
@@ -1198,6 +1199,114 @@
       "hist": "SPX daily history starts 21 May 2004 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday).",
       "pre": "",
       "unit": ""
+    },
+    "INTC": {
+      "name": "INTC",
+      "full": "Intel Corporation",
+      "exchange": "NASDAQ",
+      "market": "US",
+      "fetch": "NASDAQ:INTC",
+      "file": "BATS_INTC, 1D",
+      "series": "stock/INTC/1D",
+      "source": "TradingView NASDAQ:INTC (repo stock-data, uploaded by hand)",
+      "an": "an",
+      "start": "2013-05-13",
+      "since": "2009-01-01",
+      "read_from": "2013-05-13",
+      "turning": [
+        "bear23",
+        "drop24",
+        "bull26",
+        "crash26",
+        "rally26",
+        "crash26b"
+      ],
+      "regimes": [
+        {
+          "id": "bull20",
+          "name": "Bull 2009–20",
+          "kind": "bull",
+          "from": "2009-05-22",
+          "to": "2020-01-24"
+        },
+        {
+          "id": "bear23",
+          "name": "Bear 2020–23",
+          "kind": "bear",
+          "from": "2020-01-24",
+          "to": "2023-02-27"
+        },
+        {
+          "id": "bull23",
+          "name": "Bull 2023",
+          "kind": "bull",
+          "from": "2023-02-27",
+          "to": "2023-12-27"
+        },
+        {
+          "id": "drop24",
+          "name": "Drop 2023–24",
+          "kind": "bear",
+          "from": "2023-12-27",
+          "to": "2024-09-06"
+        },
+        {
+          "id": "bull26",
+          "name": "Bull 2024–26",
+          "kind": "bull",
+          "from": "2024-09-06",
+          "to": "2026-06-22"
+        },
+        {
+          "id": "crash26",
+          "name": "Crash 2026",
+          "kind": "bear",
+          "from": "2026-06-22",
+          "to": "2026-07-29"
+        },
+        {
+          "id": "rally26",
+          "name": "Rally 2026",
+          "kind": "bull",
+          "from": "2026-07-29",
+          "to": "2026-09-24"
+        },
+        {
+          "id": "crash26b",
+          "name": "Crash 2026 (so far)",
+          "kind": "bear",
+          "from": "2026-09-24",
+          "to": null
+        }
+      ],
+      "cy": {
+        "t1": "2020-01-24",
+        "t1l": "Jan 2020",
+        "b1": "2023-02-27",
+        "t2": "2023-12-27",
+        "t2l": "Dec 2023",
+        "b2": "2024-09-06",
+        "b2l": "Sep 2024",
+        "t3": "2026-09-24",
+        "t3l": "Sep 2026"
+      },
+      "pasts_labels": [
+        "2020–23",
+        "2023–24"
+      ],
+      "why_bear": "the bear pattern (as in INTC's 2020–23 and 2023–24 bears)",
+      "why_turn": "",
+      "sinceY": "2009",
+      "readSince": "May 2013",
+      "chart": [
+        "2009-01-01",
+        "Since 2009"
+      ],
+      "sig": "Since the 200W first exists (May 2013); daily history from May 2009.",
+      "vsBtc": "",
+      "behave": "INTC's bulls, drops and bears are dated from its own closing tops and bottoms (moves of 38% or more, INTC's volatility-scaled version of CBA's 20%): 2020–23 (-64%), 2023–24 (-63%), 2026 (-42%), 2026 (-52%).",
+      "dates": "low 22 May 2009, top 24 Jan 2020, low 27 Feb 2023, top 27 Dec 2023, low 6 Sep 2024, top 22 Jun 2026, low 29 Jul 2026, top 24 Sep 2026",
+      "hist": "INTC daily history starts 21 May 2009 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday)."
     }
   }
 }
