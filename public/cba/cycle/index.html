@@ -180,7 +180,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14p
 <nav class="sx-nav" aria-label="Stocks"><a class="sx-crumb" href="../../../">← Dashboards</a><span class="sx-crumb">/</span><a class="sx-crumb" href="../../">Stocks</a><span class="sx-crumb">/</span>
 <span class="sx-tk">CBA</span><span class="sx-full">Commonwealth Bank of Australia · ASX</span>
 <span class="sx-tabs" role="tablist"><a role="tab" href="../">RSI Analysis</a><a role="tab" href="./" aria-current="page">Cycle</a></span>
-<span class="sx-data">Data to <b>30 Nov 2026</b> (ASX close) from stock-data <code>ASX_DLY_CBA, 1D_c2e08.csv</code> · built 2 Dec 2026, 7:07 pm Sydney · <span class="sx-warn">2 trading days behind: upload a new export to stock-data</span></span></nav>
+<span class="sx-data">Data to <b>30 Nov 2026</b> (ASX close) from stock-data <code>ASX_DLY_CBA, 1D_c2e08.csv</code> · built 2 Dec 2026, 8:20 pm Sydney · <span class="sx-warn">2 trading days behind: upload a new export to stock-data</span></span></nav>
 <div class="page"><div class="br" style="display:flex;flex-direction:column;gap:var(--cds-gap-md)">
   <div id="tp-root" style="display:flex;flex-direction:column;gap:var(--cds-gap-md)"></div>
   <div id="cyc-root" style="display:flex;flex-direction:column;gap:var(--cds-gap-md)"></div>
@@ -188,5 +188,6 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14p
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="usdtd.js"></script>
 <script src="tradeplan.js"></script>
-<script>window.__stock("CBA", 'cycle.json', 'cyc-root')(); window.__tradeplan && window.__tradeplan('tp-root');</script>
+<script src="newlow.js"></script>
+<script>window.__stock("CBA", 'cycle.json', 'cyc-root')(); window.__tradeplan && window.__tradeplan('tp-root'); window.__newlow && window.__newlow('cyc-root', "CBA");</script>
 </body></html>

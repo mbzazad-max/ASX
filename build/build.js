@@ -18,6 +18,7 @@ const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'stocks.json'),
 const { loadStock, writeSeries, DAY } = require('./data.js');
 const L = require('./levels_core.js');
 const tradePlan = require('./tradeplan.js');
+const { newLow } = require('./newlow.js');
 const day = (t) => new Date(t * 1000).toISOString().slice(0, 10);
 const syd = (t) => new Date(t * 1000).toLocaleString('en-AU', { timeZone: 'Australia/Sydney', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
 const nice = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -131,7 +132,8 @@ function cyclePage(S, x, kept) {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="usdtd.js"></script>
 <script src="tradeplan.js"></script>
-<script>window.__stock(${JSON.stringify(S.name)}, 'cycle.json', 'cyc-root')(); window.__tradeplan && window.__tradeplan('tp-root');</script>
+<script src="newlow.js"></script>
+<script>window.__stock(${JSON.stringify(S.name)}, 'cycle.json', 'cyc-root')(); window.__tradeplan && window.__tradeplan('tp-root'); window.__newlow && window.__newlow('cyc-root', ${JSON.stringify(S.name)});</script>
 </body></html>
 `;
 }
@@ -161,6 +163,9 @@ for (const sym of CFG.order) {
     const J = read(path.join(dir, 'cycle', 'cycle.json'));
     if (!J || J.now.day !== day(x.lastDay)) throw new Error('cycle engine did not write ' + day(x.lastDay));
     write(path.join(dir, 'cycle', 'levels_next.json'), JSON.stringify({ generated: fresh.generated, assets: { 'cycle.json': L.list(levelsAsset(sym, J)) } }));
+    // Bottom watch restart levels (owner, 2 Dec 2026): build/newlow.js, drawn by build/ui/newlow.js
+    write(path.join(dir, 'cycle', 'newlow.json'), JSON.stringify(newLow(x.D, J)));
+    write(path.join(dir, 'cycle', 'newlow.js'), fs.readFileSync(path.join(__dirname, 'ui', 'newlow.js'), 'utf8'));
     const tp = tradePlan(x.D, x.W.filter((w) => w.closed), J);
     write(path.join(dir, 'cycle', 'tradeplan.json'), JSON.stringify(tp));
     write(path.join(dir, 'cycle', 'tradeplan.js'), fs.readFileSync(path.join(__dirname, 'ui', 'tradeplan.js'), 'utf8'));

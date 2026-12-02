@@ -35,7 +35,7 @@ jobs:
           test -s public/index.html
           for s in $(node -e "console.log(require('./config/stocks.json').order.map(x=>x.toLowerCase()).join(' '))"); do
             test -s public/$s/index.html && test -s public/$s/snapshot.json
-            test -s public/$s/cycle/index.html && test -s public/$s/cycle/cycle.json && test -s public/$s/cycle/tradeplan.json
+            test -s public/$s/cycle/index.html && test -s public/$s/cycle/cycle.json && test -s public/$s/cycle/tradeplan.json && test -s public/$s/cycle/newlow.json
             ! grep -q 'NaN' public/$s/cycle/tradeplan.json
           done
       - name: Commit the build
