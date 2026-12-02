@@ -42,6 +42,15 @@ const render = patch(R('cycle_render.original.js'), [
   ["${CC && CC.pre === '' ? 'the last trading day of the week' : 'the Sunday the week closed'}", "${CC && (CC.pre === '' || A.nobtc) ? 'the last trading day of the week' : 'the Sunday the week closed'}"],
   ['return `${ds(x.day)} <span class="${cls(x.btc_chg)}">${sp(x.btc_chg)}</span>${live', 'return `${ds(x.day)}${A.nobtc ? \'\' : ` <span class="${cls(x.btc_chg)}">${sp(x.btc_chg)}</span>`}${live'],
   ["? (bull ? `${NM} is above its 50W (${w50}) and 100W (${w100}) (read: Bull): a confirmed top here is a swing top until ${NM} closes", "? (bull || (A.nobtc && v === 'Turning bull') ? `${NM} is above its 50W (${w50}) and 100W (${w100}) (read: ${v}): a confirmed top here is a swing top until ${NM} closes"],
+  // Stocks (owner, 2 Dec 2026): Bottom / Top watch show the stock's own close the day each sign fired, and its change since the
+  // low / high, in place of the BTC column (the same column the BTC page shows as "Price then")
+  ["  const cls = (v) => (v == null ? '' : v > 0 ? 'pos' : v < 0 ? 'neg' : '');",
+   "  const cls = (v) => (v == null ? '' : v > 0 ? 'pos' : v < 0 ? 'neg' : '');\n  const pxAt = (d, ref) => { const r = J && J.series && J.series.daily.find((x) => x[0] === d); if (!r) return '—'; const c = ref ? (r[1] / ref - 1) * 100 : null; return `<b>$${r[1].toFixed(2)}</b>${c != null ? ` <span class=\"${cls(c)}\">(${sp(c)})</span>` : ''}`; };"],
+  ['      !isBase && s.fired && s.btc != null ? `${usd(s.btc)}', '      A.nobtc ? (!isBase && s.fired ? pxAt(s.fired, X.v) : \'—\') : !isBase && s.fired && s.btc != null ? `${usd(s.btc)}'],
+  ['`${PB} then (vs ${usd(X.btc)})`', 'A.nobtc ? `Price then (vs $${X.v.toFixed(2)})` : `${PB} then (vs ${usd(X.btc)})`'],
+  ['      s.fired && s.btc != null ? `${usd(s.btc)}', '      A.nobtc ? (s.fired ? pxAt(s.fired, X && X.v) : \'—\') : s.fired && s.btc != null ? `${usd(s.btc)}'],
+  ['X ? `${PB2} then (vs ${usd(X.btc)})` : `${PB2} then`', 'A.nobtc ? (X ? `Price then (vs $${X.v.toFixed(2)})` : \'Price then\') : X ? `${PB2} then (vs ${usd(X.btc)})` : `${PB2} then`'],
+  ["<b>${PB3} then</b> = BTC's close the day the sign fired", "<b>${A.nobtc ? 'Price' : PB3} then</b> = ${A.nobtc ? NM : 'BTC'}'s close the day the sign fired"],
   ["  window.__usdtd = make({ json: 'usdtd.json', root: 'usdtd-root' });",
    "  window.__stock = (coin, json, rootId) => make({ alt: true, nobtc: true, coin, json, root: rootId });\n  window.__usdtd = make({ json: 'usdtd.json', root: 'usdtd-root' });"],
 ], 'cycle renderer');

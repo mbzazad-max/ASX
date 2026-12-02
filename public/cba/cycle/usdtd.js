@@ -72,6 +72,7 @@ function make(A) {
   const usd = (v) => (v == null ? '—' : '$' + Math.round(v).toLocaleString('en-US'));
   const el = (tag, attrs, html) => { const e = document.createElement(tag); if (attrs) Object.assign(e, attrs); if (html != null) e.innerHTML = html; return e; };
   const cls = (v) => (v == null ? '' : v > 0 ? 'pos' : v < 0 ? 'neg' : '');
+  const pxAt = (d, ref) => { const r = J && J.series && J.series.daily.find((x) => x[0] === d); if (!r) return '—'; const c = ref ? (r[1] / ref - 1) * 100 : null; return `<b>$${r[1].toFixed(2)}</b>${c != null ? ` <span class="${cls(c)}">(${sp(c)})</span>` : ''}`; };
   const frac = (a) => (a && a[1] ? `${a[0]}/${a[1]}` : '—');
   const fracPct = (a) => (a && a[1] ? ` <span style="color:var(--muted)">(${Math.round(a[0] / a[1] * 100)}%)</span>` : '');
   const root = () => document.getElementById(A.root);
@@ -190,7 +191,7 @@ function make(A) {
     const fmtRow = (lab, s, isBase) => [
       `<span style="white-space:nowrap">${lab}${!F.expired && s.level != null ? ` <span style="color:var(--muted)">(${f2(s.level)})</span>` : ''}</span>`,
       isBase ? '<span style="color:var(--muted)">—</span>' : s.fired ? `<b style="color:${tc(top)}">✓ ${dd(s.fired)}</b>` : '<span style="color:var(--muted)">not yet</span>',
-      !isBase && s.fired && s.btc != null ? `${usd(s.btc)} <span class="${cls(s.btc_chg)}">(${sp(s.btc_chg)})</span>` : '—',
+      A.nobtc ? (!isBase && s.fired ? pxAt(s.fired, X.v) : '—') : !isBase && s.fired && s.btc != null ? `${usd(s.btc)} <span class="${cls(s.btc_chg)}">(${sp(s.btc_chg)})</span>` : '—',
       s.n ? `${s.moved}%` : '—', s.n ? `${s.held}%` : '—', s.n ? `${s.lag} d` : '—',
       s.n && s.btc_by != null ? `<span class="${cls(s.btc_by)}">${sp(s.btc_by)}</span>` : '—',
       s.n && s.btc30 != null ? `<span class="${cls(s.btc30)}">${sp(s.btc30)}</span> <span style="color:var(--muted)">(up ${s.btc30_up}%)</span>` : '—', s.n || '—'];
@@ -199,7 +200,7 @@ function make(A) {
     const rows = F.signs.map((x) => fmtRow((star && x.id === star.id ? '★ ' : '') + x.label, x, false));
     rows.push(fmtRow('<span style="color:var(--muted)">For comparison: any 30-day ' + (top ? 'high' : 'low') + ', no sign</span>', F.base, true));
     const PB = OB ? 'Price' : 'BTC';
-    box.append(table(['Sign', 'Fired', `${PB} then (vs ${usd(X.btc)})`, `Then ${NM} ${top ? '−' : '+'}10%`, 'Held 60 d', 'Fires after', `${PB} by then (typ.)`, `${PB} 30 d after (typ.)`, 'Seen'], rows));
+    box.append(table(['Sign', 'Fired', A.nobtc ? `Price then (vs $${X.v.toFixed(2)})` : `${PB} then (vs ${usd(X.btc)})`, `Then ${NM} ${top ? '−' : '+'}10%`, 'Held 60 d', 'Fires after', `${PB} by then (typ.)`, `${PB} 30 d after (typ.)`, 'Seen'], rows));
     box.append(el('p', { className: 'rf-note' }, `Past record since ${ET ? CC.since : B ? 'Sep 2015' : 'Jun 2017'} (every ${NM} 30-day ${top ? 'high' : 'low'}, each sign counted once within 30 days of it): <b>Then ${NM} ${top ? '−' : '+'}10%</b> = moved 10%+ ${top ? 'down' : 'up'} from the ${top ? 'high' : 'low'} within 60 days; <b>Held 60 d</b> = no ${top ? 'higher' : 'lower'} close in the 60 days after the sign; <b>${PB} 30 d after</b> = BTC's median move over the next 30 days and how often it was up. ` +
       (star ? `★ = the best record here: ${star.label.charAt(0).toLowerCase() + star.label.slice(1)} (${star.moved}% then moved 10%+ ${top ? 'down' : 'up'}, seen ${star.n} times).` : '')));
     return box;
@@ -255,11 +256,11 @@ function make(A) {
     const rows = w.steps.map((s) => [
       `<span style="white-space:nowrap">${s.label}${s.level != null ? ` <span style="color:var(--muted)">(${f2(s.level)})</span>` : ''}</span>`,
       s.fired ? `<b style="color:${tc(top)}">✓ ${dd(s.fired)}</b>${s.on_now ? '' : ' <span style="color:var(--muted)">(since reversed)</span>'}` : '<span style="color:var(--muted)">not yet</span>',
-      s.fired && s.btc != null ? `${usd(s.btc)} <span class="${cls(s.btc_chg)}">(${sp(s.btc_chg)})</span>` : '—',
+      A.nobtc ? (s.fired ? pxAt(s.fired, X && X.v) : '—') : s.fired && s.btc != null ? `${usd(s.btc)} <span class="${cls(s.btc_chg)}">(${sp(s.btc_chg)})</span>` : '—',
       s.n ? `${s.moved}%` : '—', s.n ? `${s.stayed}%` : '—', s.n ? `${s.days} d` : '—', s.btc_typ != null ? `<span class="${cls(s.btc_typ)}">${sp(s.btc_typ)}</span>` : '—', s.n || '—'
     ]);
     const PB2 = OB ? 'Price' : 'BTC';
-    c.append(table(['Sign', 'Fired', X ? `${PB2} then (vs ${usd(X.btc)})` : `${PB2} then`, `Then ${NM} ${top ? '−' : '+'}20%`, `${top ? 'High' : 'Low'} held 4 mo`, 'Fires after', `${PB2} by then (typ.)`, 'Seen'], rows));
+    c.append(table(['Sign', 'Fired', A.nobtc ? (X ? `Price then (vs $${X.v.toFixed(2)})` : 'Price then') : X ? `${PB2} then (vs ${usd(X.btc)})` : `${PB2} then`, `Then ${NM} ${top ? '−' : '+'}20%`, `${top ? 'High' : 'Low'} held 4 mo`, 'Fires after', `${PB2} by then (typ.)`, 'Seen'], rows));
     const d = w.divergence;
     if (d) {
       const what = top
@@ -271,7 +272,7 @@ function make(A) {
       c.append(el('p', { className: 'rf-note' }, what));
     }
     const PB3 = OB ? 'Price' : 'BTC';
-    c.append(el('p', { className: 'rf-note' }, `Columns: <b>${PB3} then</b> = BTC's close the day the sign fired, and its change since the ${OB ? '' : NM + ' '}${top ? 'high' : 'low'}. Past record over every case: <b>Then ${NM} ${top ? '−' : '+'}20%</b> = ${NM} went on to move 20%+ ${top ? 'down' : 'up'} within 6 months; <b>${top ? 'High' : 'Low'} held 4 mo</b> = that ${top ? 'high' : 'low'} stayed the ${top ? 'top' : 'bottom'}; <b>Fires after</b> = typical days after the ${top ? 'high' : 'low'}; <b>${PB3} by then</b> = BTC's typical move by the time the sign fired (what waiting for it cost).<br>How to read it: the early daily signs are good at calling ${ET ? CC.an : 'a'} ${NM} ${top ? 'pullback' : 'bounce'}${B ? '' : (top ? ' (crypto relief rally)' : ' (crypto pullback)')} but often not THE ${top ? 'top' : 'bottom'}: ${ET ? (top ? `in bulls ${NM} tops in waves` : `in bears ${NM} bottoms in waves`) : T2 ? (top ? 'in bulls altcoins top in waves (Mar 2024, Dec 2024, then later)' : 'in bears altcoins bottom in waves (Jun 2022 then Dec 2022; Jun 2026 and now)') : B ? (top ? 'in bulls BTC tops in waves (Mar 2024, Dec 2024, then Oct 2025)' : 'in bears BTC bottoms in waves (Jun 2022 then Nov 2022; Feb 2026, Jun 2026 and now)') : (top ? 'in bears USDT.D tops in waves (Jun 2022 then Nov 2022; Jun 2026 then now)' : 'in bulls USDT.D bottoms in waves (Mar 2024 then Dec 2024)')}. The weekly signs are later but surer (weekly dates = ${CC && (CC.pre === '' || A.nobtc) ? 'the last trading day of the week' : 'the Sunday the week closed'}). Past record = every ${NM} 90-day ${top ? 'high' : 'low'} since ${ET ? CC.since : B ? 'Sep 2015' : 'Jun 2017 (the 2017–19 launch years are included; they make the numbers a little noisier)'}.`));
+    c.append(el('p', { className: 'rf-note' }, `Columns: <b>${A.nobtc ? 'Price' : PB3} then</b> = ${A.nobtc ? NM : 'BTC'}'s close the day the sign fired, and its change since the ${OB ? '' : NM + ' '}${top ? 'high' : 'low'}. Past record over every case: <b>Then ${NM} ${top ? '−' : '+'}20%</b> = ${NM} went on to move 20%+ ${top ? 'down' : 'up'} within 6 months; <b>${top ? 'High' : 'Low'} held 4 mo</b> = that ${top ? 'high' : 'low'} stayed the ${top ? 'top' : 'bottom'}; <b>Fires after</b> = typical days after the ${top ? 'high' : 'low'}; <b>${PB3} by then</b> = BTC's typical move by the time the sign fired (what waiting for it cost).<br>How to read it: the early daily signs are good at calling ${ET ? CC.an : 'a'} ${NM} ${top ? 'pullback' : 'bounce'}${B ? '' : (top ? ' (crypto relief rally)' : ' (crypto pullback)')} but often not THE ${top ? 'top' : 'bottom'}: ${ET ? (top ? `in bulls ${NM} tops in waves` : `in bears ${NM} bottoms in waves`) : T2 ? (top ? 'in bulls altcoins top in waves (Mar 2024, Dec 2024, then later)' : 'in bears altcoins bottom in waves (Jun 2022 then Dec 2022; Jun 2026 and now)') : B ? (top ? 'in bulls BTC tops in waves (Mar 2024, Dec 2024, then Oct 2025)' : 'in bears BTC bottoms in waves (Jun 2022 then Nov 2022; Feb 2026, Jun 2026 and now)') : (top ? 'in bears USDT.D tops in waves (Jun 2022 then Nov 2022; Jun 2026 then now)' : 'in bulls USDT.D bottoms in waves (Mar 2024 then Dec 2024)')}. The weekly signs are later but surer (weekly dates = ${CC && (CC.pre === '' || A.nobtc) ? 'the last trading day of the week' : 'the Sunday the week closed'}). Past record = every ${NM} 90-day ${top ? 'high' : 'low'} since ${ET ? CC.since : B ? 'Sep 2015' : 'Jun 2017 (the 2017–19 launch years are included; they make the numbers a little noisier)'}.`));
     return c;
   }
 
