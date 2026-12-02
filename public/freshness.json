@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T21:15:03.000Z",
+ "generated": "2026-12-02T21:57:48.000Z",
  "stocks": [
   {
    "sym": "CBA",
@@ -19,7 +19,7 @@
    "days": 5668,
    "weeks": 1176,
    "dropped_forming": 0,
-   "behind_trading_days": 0
+   "behind_trading_days": 1
   },
   {
    "sym": "NVDA",
@@ -29,7 +29,7 @@
    "days": 5669,
    "weeks": 1176,
    "dropped_forming": 0,
-   "behind_trading_days": 0
+   "behind_trading_days": 1
   },
   {
    "sym": "GOOGL",
@@ -39,7 +39,7 @@
    "days": 5607,
    "weeks": 1163,
    "dropped_forming": 0,
-   "behind_trading_days": 0
+   "behind_trading_days": 1
   },
   {
    "sym": "AMZN",
@@ -49,7 +49,7 @@
    "days": 5669,
    "weeks": 1176,
    "dropped_forming": 0,
-   "behind_trading_days": 0
+   "behind_trading_days": 1
   },
   {
    "sym": "TSLA",
@@ -59,7 +59,7 @@
    "days": 4132,
    "weeks": 857,
    "dropped_forming": 0,
-   "behind_trading_days": 0
+   "behind_trading_days": 1
   },
   {
    "sym": "IBM",
@@ -69,7 +69,7 @@
    "days": 5669,
    "weeks": 1176,
    "dropped_forming": 0,
-   "behind_trading_days": 0
+   "behind_trading_days": 1
   },
   {
    "sym": "DELL",
@@ -79,16 +79,16 @@
    "days": 2587,
    "weeks": 537,
    "dropped_forming": 0,
-   "behind_trading_days": 0
+   "behind_trading_days": 1
   },
   {
    "sym": "INTC",
    "file": "BATS_INTC, 1D_all.csv",
    "first_day": "2009-05-21",
-   "last_day": "2026-12-01",
-   "days": 4410,
+   "last_day": "2026-12-02",
+   "days": 4411,
    "weeks": 915,
-   "dropped_forming": 1,
+   "dropped_forming": 0,
    "behind_trading_days": 0
   }
  ],
