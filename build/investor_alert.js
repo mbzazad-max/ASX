@@ -12,12 +12,13 @@ const first = !state; state = state || { stocks: {}, log: [] };
 const lines = [], titles = [];
 for (const sym of CFG.order) {
   let P; try { P = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', sym.toLowerCase(), 'cycle', 'investor.json'), 'utf8')); } catch (e) { continue; }
+  const newStock = !state.stocks[sym];   // a stock's first build saves its state only (no alert for an old signal)
   const S = state.stocks[sym] = state.stocks[sym] || { alerted: [] };
   for (const k of ['dip', 'pull']) {
     const G = P.signals[k]; if (!G.fired_last_week) continue;
     const id = k + ':' + P.now.week; if (S.alerted.includes(id)) continue;
     S.alerted.push(id);
-    if (first) continue;
+    if (first || newStock) continue;
     const r = G.record;
     titles.push(`${sym} ${G.name}`);
     lines.push(`### ${sym}: ${G.name} (week of ${P.now.week})`, '',

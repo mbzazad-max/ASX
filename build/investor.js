@@ -26,7 +26,7 @@ function wilder(C, p) {
 const smaArr = (C, p) => { const o = C.map(() => null); let s = 0; for (let i = 0; i < C.length; i++) { s += C[i]; if (i >= p) s -= C[i - p]; if (i >= p - 1) o[i] = s / p; } return o; };
 
 /* W: closed weekly bars [{t,h,l,c}] oldest first; D: closed daily bars; divs: [{ex:'YYYY-MM-DD', amt}] */
-function investor(W, D, divs, read) {
+function investor(W, D, divs, read, market = 'ASX') {
   const C = W.map((w) => w.c), Lo = W.map((w) => w.l), n = C.length;
   const R = wilder(C, 7), r7 = R.rsi;
   const s = { 20: smaArr(C, 20), 50: smaArr(C, 50), 100: smaArr(C, 100), 200: smaArr(C, 200) };
@@ -94,9 +94,10 @@ function investor(W, D, divs, read) {
     const ttm = past.filter((d) => Date.parse(d.ex + 'T00:00:00Z') / 1000 > lastT - 365 * DAY).reduce((a, d) => a + (d.amt || 0), 0);
     const px = D[D.length - 1].c, lastEx = past[0];
     const drop = (d) => { const t = Date.parse(d.ex + 'T00:00:00Z') / 1000, i = D.findIndex((r) => r.t >= t); return i > 0 && D[i].t === t ? r2(pc(D[i].c, D[i - 1].c)) : null; };
-    out.dividends = { ttm: r2(ttm), yield: r2(ttm / px * 100), grossed: r2(ttm / 0.7 / px * 100), last: lastEx ? { ...lastEx, move: drop(lastEx) } : null,
+    const US = market === 'US';
+    out.dividends = { market, small: US && ttm / px * 100 < 1.5, ttm: r2(ttm), yield: r2(ttm / px * 100), grossed: US ? null : r2(ttm / 0.7 / px * 100), last: lastEx ? { ...lastEx, move: drop(lastEx) } : null,
       recent: past.slice(0, 8).map((d) => ({ ...d, move: drop(d), pct: d.amt ? r2(d.amt / D[Math.max(0, D.findIndex((r) => r.t >= Date.parse(d.ex + 'T00:00:00Z') / 1000) - 1)].c * 100) : null })),
-      next_hint: 'CBA goes ex-dividend about a week after its results: mid-February (interim) and mid-August (final). The exact date is set when the result is announced.' };
+      next_hint: US ? 'Paid quarterly; each ex-date is announced a few weeks ahead.' : 'CBA goes ex-dividend about a week after its results: mid-February (interim) and mid-August (final). The exact date is set when the result is announced.' };
   }
   return out;
 }

@@ -1,0 +1,51 @@
+{
+ "_note": "Earnings report dates for US stocks (when: 'amc' after the market close, 'bmo' before the open). Source: stockanalysis.com statistics pages, checked 2 Dec 2026 (last report only; the next date was not announced). Add each new report date (or let the next date be filled in when announced).",
+ "IBM": {
+  "earnings": [
+   {
+    "date": "2026-10-21",
+    "when": "amc"
+   }
+  ]
+ },
+ "NVDA": {
+  "earnings": [
+   {
+    "date": "2026-11-17",
+    "when": "amc"
+   }
+  ]
+ },
+ "GOOGL": {
+  "earnings": [
+   {
+    "date": "2026-10-28",
+    "when": "amc"
+   }
+  ]
+ },
+ "TSLA": {
+  "earnings": [
+   {
+    "date": "2026-10-21",
+    "when": "amc"
+   }
+  ]
+ },
+ "AMZN": {
+  "earnings": [
+   {
+    "date": "2026-10-29",
+    "when": "amc"
+   }
+  ]
+ },
+ "DELL": {
+  "earnings": [
+   {
+    "date": "2026-11-24",
+    "when": "amc"
+   }
+  ]
+ }
+}

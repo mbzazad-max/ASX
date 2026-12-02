@@ -1,5 +1,5 @@
 {
- "_note": "Ex-dividend dates and cash amounts per share (AUD, fully franked). Sources: marketindex.com.au and stockanalysis.com, checked 2 Dec 2026 (2009-02 amount not listed there). Add each new ex-date when CBA announces it (Feb and Aug results).",
+ "_note": "Ex-dividend dates and cash amounts per share (AUD, fully franked). Sources: marketindex.com.au and stockanalysis.com, checked 2 Dec 2026 (2009-02 amount not listed there). Add each new ex-date when CBA announces it (Feb and Aug results). US stocks (IBM, DELL, GOOGL, NVDA): stockanalysis.com dividend history, checked 2 Dec 2026; amounts per share in USD. TSLA, AMZN and the S&P 500 index: none.",
  "CBA": [
   {
    "ex": "2026-08-19",
@@ -144,6 +144,214 @@
   {
    "ex": "2009-02-16",
    "amt": null
+  }
+ ],
+ "IBM": [
+  {
+   "ex": "2026-11-10",
+   "amt": 1.69
+  },
+  {
+   "ex": "2026-08-10",
+   "amt": 1.69
+  },
+  {
+   "ex": "2026-05-08",
+   "amt": 1.69
+  },
+  {
+   "ex": "2026-02-10",
+   "amt": 1.68
+  },
+  {
+   "ex": "2025-11-10",
+   "amt": 1.68
+  },
+  {
+   "ex": "2025-08-08",
+   "amt": 1.68
+  },
+  {
+   "ex": "2025-05-09",
+   "amt": 1.68
+  },
+  {
+   "ex": "2025-02-10",
+   "amt": 1.67
+  },
+  {
+   "ex": "2024-11-12",
+   "amt": 1.67
+  },
+  {
+   "ex": "2024-08-09",
+   "amt": 1.67
+  },
+  {
+   "ex": "2024-05-09",
+   "amt": 1.67
+  },
+  {
+   "ex": "2024-02-08",
+   "amt": 1.66
+  },
+  {
+   "ex": "2023-11-09",
+   "amt": 1.66
+  },
+  {
+   "ex": "2023-08-09",
+   "amt": 1.66
+  },
+  {
+   "ex": "2023-05-09",
+   "amt": 1.66
+  },
+  {
+   "ex": "2023-02-09",
+   "amt": 1.65
+  },
+  {
+   "ex": "2022-11-09",
+   "amt": 1.65
+  },
+  {
+   "ex": "2022-08-09",
+   "amt": 1.65
+  },
+  {
+   "ex": "2022-05-09",
+   "amt": 1.65
+  },
+  {
+   "ex": "2022-02-10",
+   "amt": 1.64
+  }
+ ],
+ "DELL": [
+  {
+   "ex": "2026-10-20",
+   "amt": 0.63
+  },
+  {
+   "ex": "2026-07-21",
+   "amt": 0.63
+  },
+  {
+   "ex": "2026-04-21",
+   "amt": 0.63
+  },
+  {
+   "ex": "2026-01-20",
+   "amt": 0.525
+  },
+  {
+   "ex": "2025-10-21",
+   "amt": 0.525
+  },
+  {
+   "ex": "2025-07-22",
+   "amt": 0.525
+  },
+  {
+   "ex": "2025-04-22",
+   "amt": 0.525
+  },
+  {
+   "ex": "2025-01-22",
+   "amt": 0.445
+  },
+  {
+   "ex": "2024-10-22",
+   "amt": 0.445
+  },
+  {
+   "ex": "2024-07-23",
+   "amt": 0.445
+  },
+  {
+   "ex": "2024-04-22",
+   "amt": 0.445
+  },
+  {
+   "ex": "2024-01-22",
+   "amt": 0.37
+  }
+ ],
+ "GOOGL": [
+  {
+   "ex": "2026-09-04",
+   "amt": 0.22
+  },
+  {
+   "ex": "2026-06-08",
+   "amt": 0.22
+  },
+  {
+   "ex": "2026-03-09",
+   "amt": 0.21
+  },
+  {
+   "ex": "2025-12-08",
+   "amt": 0.21
+  },
+  {
+   "ex": "2025-09-08",
+   "amt": 0.21
+  },
+  {
+   "ex": "2025-06-09",
+   "amt": 0.21
+  },
+  {
+   "ex": "2025-03-10",
+   "amt": 0.2
+  },
+  {
+   "ex": "2024-12-09",
+   "amt": 0.2
+  },
+  {
+   "ex": "2024-09-09",
+   "amt": 0.2
+  },
+  {
+   "ex": "2024-06-10",
+   "amt": 0.2
+  }
+ ],
+ "NVDA": [
+  {
+   "ex": "2026-12-02",
+   "amt": 0.25
+  },
+  {
+   "ex": "2026-09-10",
+   "amt": 0.25
+  },
+  {
+   "ex": "2026-06-04",
+   "amt": 0.25
+  },
+  {
+   "ex": "2026-03-11",
+   "amt": 0.01
+  },
+  {
+   "ex": "2025-12-04",
+   "amt": 0.01
+  },
+  {
+   "ex": "2025-09-11",
+   "amt": 0.01
+  },
+  {
+   "ex": "2025-06-11",
+   "amt": 0.01
+  },
+  {
+   "ex": "2025-03-12",
+   "amt": 0.01
   }
  ]
 }

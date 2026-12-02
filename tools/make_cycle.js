@@ -23,10 +23,10 @@ const engine = patch(R('cycle_engine.original.js'), [
    "const peak22 = STOCK ? maxIn(CY.t2, day(T(CY.b2) + 30 * DAY)) : maxIn('2022-01-01', '2023-01-01'), peak26 = maxIn(CY.t3), peak18 = CY.t1 ? (STOCK ? maxIn(CY.t1, day(T(CY.b1) + 30 * DAY)) : maxIn(CY.t1, '2019-01-15')) : null;"],
   ["[XW + ' 2018' + (UP ? '' : ' (BTC bottom)'), peak18]", "[XW + ' ' + (STOCK ? PL[0] : '2018') + (UP ? '' : ' (BTC bottom)'), peak18]"],
   ["[XW + ' 2022', peak22]", "[XW + ' ' + (STOCK ? PL[1] : '2022'), peak22]"],
-  ["why = NAME + ' closed the week below its 100W: the 2022 bear pattern' +", "why = NAME + ' closed the week below its 100W: ' + (STOCK ? 'the bear pattern (CBA was below its 100W through the GFC bear and most of 2015–18)' : 'the 2022 bear pattern') +"],
-  ["why = IS_SPX ? 'Weekly close below the 50W", "why = STOCK ? 'Weekly close below the 50W while still above the 100W: a correction that has not (yet) become a bear (CBA did this before the GFC bear, in 2015 and in 2025).' : IS_SPX ? 'Weekly close below the 50W"],
+  ["why = NAME + ' closed the week below its 100W: the 2022 bear pattern' +", "why = NAME + ' closed the week below its 100W: ' + (STOCK ? (STOCK.why_bear || 'the bear pattern') : 'the 2022 bear pattern') +"],
+  ["why = IS_SPX ? 'Weekly close below the 50W", "why = STOCK ? 'Weekly close below the 50W while still above the 100W: a correction that has not (yet) become a bear' + (STOCK.why_turn ? ' (' + STOCK.why_turn + ').' : '.') : IS_SPX ? 'Weekly close below the 50W"],
   ["if (W[k].t < T(UP ? '2015-06-01' : START)", "if (W[k].t < T(STOCK ? STOCK.read_from : UP ? '2015-06-01' : START)"],
-  ["source: IS_ALT ?", "source: STOCK ? NAME + ': ' + STOCK.source + ', daily from ' + day(D[0].t) + ' (closing prices; ASX trading days; weeks close on their last trading day).' : IS_ALT ?"],
+  ["source: IS_ALT ?", "source: STOCK ? NAME + ': ' + STOCK.source + ', daily from ' + day(D[0].t) + ' (closing prices; ' + (STOCK.market === 'US' ? 'US' : 'ASX') + ' trading days; weeks close on their last trading day).' : IS_ALT ?"],
   ["daily: ser(D, UP ? '2015-01-01' : '2017-01-01'), weekly: ser(Wall, UP ? '2015-01-01' : '2016-01-01')", "daily: ser(D, STOCK ? STOCK.since : UP ? '2015-01-01' : '2017-01-01'), weekly: ser(Wall, STOCK ? STOCK.since : UP ? '2015-01-01' : '2016-01-01')"],
 ], 'cycle engine');
 fs.mkdirSync(path.join(ROOT, 'build', 'gen'), { recursive: true });
@@ -38,7 +38,7 @@ if (require.main === module) console.log('cycle engine generated');
 const render = patch(R('cycle_render.original.js'), [
   ["  function render() {\n    const R = root(); if (!R) return;",
    "  // Stocks dashboard: a stock has no BTC context column, so columns and lines about BTC are taken out after each draw\n  function render() { render0(); const R = root(); if (A.nobtc && R) noBtc(R); }\n  function render0() {\n    const R = root(); if (!R) return;"],
-  ["${CC && CC.pre === '' ? 'each Saturday 11:00 Sydney (after the Friday close)' : 'each Monday 11:00 Sydney'}", "${A.nobtc ? 'after each Friday ASX close (the next build)' : CC && CC.pre === '' ? 'each Saturday 11:00 Sydney (after the Friday close)' : 'each Monday 11:00 Sydney'}"],
+  ["${CC && CC.pre === '' ? 'each Saturday 11:00 Sydney (after the Friday close)' : 'each Monday 11:00 Sydney'}", "${A.nobtc ? 'after each Friday ' + (CC && CC.market === 'US' ? 'US' : 'ASX') + ' close (the next build)' : CC && CC.pre === '' ? 'each Saturday 11:00 Sydney (after the Friday close)' : 'each Monday 11:00 Sydney'}"],
   ["${CC && CC.pre === '' ? 'the last trading day of the week' : 'the Sunday the week closed'}", "${CC && (CC.pre === '' || A.nobtc) ? 'the last trading day of the week' : 'the Sunday the week closed'}"],
   ['return `${ds(x.day)} <span class="${cls(x.btc_chg)}">${sp(x.btc_chg)}</span>${live', 'return `${ds(x.day)}${A.nobtc ? \'\' : ` <span class="${cls(x.btc_chg)}">${sp(x.btc_chg)}</span>`}${live'],
   ["? (bull ? `${NM} is above its 50W (${w50}) and 100W (${w100}) (read: Bull): a confirmed top here is a swing top until ${NM} closes", "? (bull || (A.nobtc && v === 'Turning bull') ? `${NM} is above its 50W (${w50}) and 100W (${w100}) (read: ${v}): a confirmed top here is a swing top until ${NM} closes"],

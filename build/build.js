@@ -15,11 +15,12 @@ const ROOT = path.join(__dirname, '..'), PUB = path.join(ROOT, 'public');
 const SD = path.resolve(process.argv[2] || '../stock-data');
 const NOW = process.env.BUILD_NOW ? +process.env.BUILD_NOW : Math.floor(Date.now() / 1000);
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'stocks.json'), 'utf8'));
-const { loadStock, writeSeries, DAY } = require('./data.js');
+const { loadStock, writeSeries, closeAt, DAY } = require('./data.js');
 const L = require('./levels_core.js');
 const tradePlan = require('./tradeplan.js');
 const { newLow } = require('./newlow.js');
 const { investor } = require('./investor.js');
+const EVENTS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'events.json'), 'utf8')); } catch (e) { return {}; } })();
 const DIVS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'dividends.json'), 'utf8')); } catch (e) { return {}; } })();
 const day = (t) => new Date(t * 1000).toISOString().slice(0, 10);
 const syd = (t) => new Date(t * 1000).toLocaleString('en-AU', { timeZone: 'Australia/Sydney', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
@@ -95,11 +96,11 @@ function nav(S, info, tab, up) {
 <span class="sx-data">${info}</span></nav>`;
 }
 function dataLine(x, kept) {
-  const last = day(x.lastDay), behind = tradingDaysSince(x.lastDay);
-  return `Data to <b>${nice(last)}</b> (ASX close) from stock-data <code>${esc(x.file)}</code> · built ${syd(NOW)} Sydney` +
+  const last = day(x.lastDay), behind = tradingDaysSince(x.lastDay, x.market);
+  return `Data to <b>${nice(last)}</b> (${x.market === 'US' ? 'US' : 'ASX'} close) from stock-data <code>${esc(x.file)}</code> · built ${syd(NOW)} Sydney` +
     (behind > 1 ? ` · <span class="sx-warn">${behind} trading days behind: upload a new export to stock-data</span>` : '') + (kept ? ` · <span class="sx-warn">${esc(kept)}</span>` : '');
 }
-function tradingDaysSince(t) { let n = 0; for (let d = t + DAY; d + 6.5 * 3600 <= NOW; d += DAY) { const w = new Date(d * 1000).getUTCDay(); if (w && w !== 6) n++; } return n; }
+function tradingDaysSince(t, market) { let n = 0; for (let d = t + DAY; closeAt(d, market) <= NOW; d += DAY) { const w = new Date(d * 1000).getUTCDay(); if (w && w !== 6) n++; } return n; }
 
 const SHIM = `/* Stocks: read-only stand-in for the claude.ai page database (same as the Stablecoin RSI dashboard's shim.js). The page reads
    its saved snapshot ("snap/...") from snapshot.json, built on GitHub from closed candles. Nothing can be written. */
@@ -159,22 +160,24 @@ for (const sym of CFG.order) {
   const S = CFG.coins[sym], slug = sym.toLowerCase(), dir = path.join(PUB, slug);
   let x = null, kept = '';
   try {
-    x = loadStock(SD, S, NOW);
+    x = loadStock(SD, S, NOW); x.market = S.market || 'ASX';
     writeSeries(md, S, x.D);
     // Cycle tab: the BTC & ETH cycle engine on the stock
+    fs.mkdirSync(path.join(dir, 'cycle'), { recursive: true });
+    if (slug !== 'cba') fs.copyFileSync(path.join(PUB, 'cba', 'cycle', 'usdtd.js'), path.join(dir, 'cycle', 'usdtd.js'));   // the renderer (tools/make_cycle.js writes it to cba/)
     cp.execFileSync(process.execPath, [path.join(__dirname, 'gen', 'cycle_engine.js'), md, '--asset=stock'], { stdio: 'inherit',
       env: Object.assign({}, process.env, { STOCK: sym, USDTD_OUT: path.join(dir, 'cycle', 'cycle.json'), USDTD_LOG: path.join(ROOT, 'history', slug + '_log.json') }) });
     const J = read(path.join(dir, 'cycle', 'cycle.json'));
     if (!J || J.now.day !== day(x.lastDay)) throw new Error('cycle engine did not write ' + day(x.lastDay));
     write(path.join(dir, 'cycle', 'levels_next.json'), JSON.stringify({ generated: fresh.generated, assets: { 'cycle.json': L.list(levelsAsset(sym, J)) } }));
     // Bottom watch restart levels (owner, 2 Dec 2026): build/newlow.js, drawn by build/ui/newlow.js
-    write(path.join(dir, 'cycle', 'newlow.json'), JSON.stringify(newLow(x.D, J, 10, DIVS[sym] || [])));
+    write(path.join(dir, 'cycle', 'newlow.json'), JSON.stringify({ ...newLow(x.D, J, 10, DIVS[sym] || [], x.market, EVENTS[sym] || {}), unit: S.unit != null ? S.unit : '$' }));
     write(path.join(dir, 'cycle', 'newlow.js'), fs.readFileSync(path.join(__dirname, 'ui', 'newlow.js'), 'utf8'));
     const tp = tradePlan(x.D, x.W.filter((w) => w.closed), J);
     write(path.join(dir, 'cycle', 'tradeplan.json'), JSON.stringify(tp));
     // Investor entry, weekly buy zones, dividends (owner, 2 Dec 2026): build/investor.js, drawn by build/ui/investor.js
-    const inv = investor(x.W.filter((w) => w.closed), x.D, DIVS[sym] || [], J.read.verdict);
-    inv.price = x.D[x.D.length - 1].c; inv.day = day(x.lastDay); inv.alert = true;
+    const inv = investor(x.W.filter((w) => w.closed), x.D, DIVS[sym] || [], J.read.verdict, x.market);
+    inv.price = x.D[x.D.length - 1].c; inv.day = day(x.lastDay); inv.alert = true; inv.unit = S.unit != null ? S.unit : '$';
     write(path.join(dir, 'cycle', 'investor.json'), JSON.stringify(inv));
     write(path.join(dir, 'cycle', 'investor.js'), fs.readFileSync(path.join(__dirname, 'ui', 'investor.js'), 'utf8'));
     write(path.join(dir, 'cycle', 'tradeplan.js'), fs.readFileSync(path.join(__dirname, 'ui', 'tradeplan.js'), 'utf8'));
@@ -183,7 +186,7 @@ for (const sym of CFG.order) {
     write(path.join(dir, 'shim.js'), SHIM);
     write(path.join(dir, 'index.html'), rsiPage(S, x, ''));
     write(path.join(dir, 'cycle', 'index.html'), cyclePage(S, x, ''));
-    fresh.stocks.push({ sym, file: x.file, first_day: day(x.D[0].t), last_day: day(x.lastDay), days: x.D.length, weeks: x.W.filter((w) => w.closed).length, dropped_forming: x.dropped, behind_trading_days: tradingDaysSince(x.lastDay) });
+    fresh.stocks.push({ sym, file: x.file, first_day: day(x.D[0].t), last_day: day(x.lastDay), days: x.D.length, weeks: x.W.filter((w) => w.closed).length, dropped_forming: x.dropped, behind_trading_days: tradingDaysSince(x.lastDay, S.market) });
     homeRows.push({ slug, name: S.name, full: S.full, price: x.D[x.D.length - 1].c, last: day(x.lastDay), line: `Weekly read: <b>${esc(J.read.verdict)}</b> · Trade plan: <b>${esc(tp.verdict)}</b> · RSI(7) daily ${tp.rsi.d}, weekly ${tp.rsi.w}` });
     console.log(`${sym}: ${x.D.length} days to ${day(x.lastDay)} from ${x.file}; read ${J.read.verdict}; plan ${tp.verdict}`);
   } catch (e) {

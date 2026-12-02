@@ -1,6 +1,15 @@
 {
   "_about": "Stocks on the Stocks dashboard. One entry per stock: where its candles are in repo mbzazad-max/stock-data (TradingView export, daily; weekly and monthly are built from the daily closes) and its own cycle dates (closing prices, 20%+ moves), used by the Cycle tab (the BTC & ETH dashboard's cycle engine). To add a stock: upload its daily CSV to stock-data, add an entry here and to order.",
-  "order": ["CBA"],
+  "order": [
+    "CBA",
+    "SPX",
+    "NVDA",
+    "GOOGL",
+    "AMZN",
+    "TSLA",
+    "IBM",
+    "DELL"
+  ],
   "coins": {
     "CBA": {
       "name": "CBA",
@@ -13,32 +22,1182 @@
       "start": "2000-03-01",
       "since": "2000-01-01",
       "read_from": "2000-03-01",
-      "turning": ["bear09", "bear18", "bull21", "bear22", "bull25", "drop26"],
-      "regimes": [
-        { "id": "bull07", "name": "Bull 2003–07", "kind": "bull", "from": "2003-03-13", "to": "2007-11-01" },
-        { "id": "bear09", "name": "GFC bear 2007–09", "kind": "bear", "from": "2007-11-01", "to": "2009-01-23" },
-        { "id": "bull10", "name": "Rebound 2009–10", "kind": "bull", "from": "2009-01-23", "to": "2010-04-16" },
-        { "id": "drop11", "name": "Drop 2010–11", "kind": "bear", "from": "2010-04-16", "to": "2011-09-22" },
-        { "id": "bull15", "name": "Bull 2011–15", "kind": "bull", "from": "2011-09-22", "to": "2015-03-20" },
-        { "id": "bear18", "name": "Bear 2015–18", "kind": "bear", "from": "2015-03-20", "to": "2018-10-25" },
-        { "id": "bull20", "name": "Bull 2018–20", "kind": "bull", "from": "2018-10-25", "to": "2020-02-14" },
-        { "id": "crash20", "name": "Crash 2020", "kind": "bear", "from": "2020-02-14", "to": "2020-03-23" },
-        { "id": "bull21", "name": "Bull 2020–21", "kind": "bull", "from": "2020-03-23", "to": "2021-11-08" },
-        { "id": "bear22", "name": "Drop 2021–22", "kind": "bear", "from": "2021-11-08", "to": "2022-06-17" },
-        { "id": "bull25", "name": "Bull 2022–25", "kind": "bull", "from": "2022-06-17", "to": "2025-06-25" },
-        { "id": "drop26", "name": "Drop 2025–26", "kind": "bear", "from": "2025-06-25", "to": "2026-01-21" },
-        { "id": "rally26", "name": "Rally 2026 (so far)", "kind": "bull", "from": "2026-01-21", "to": null }
+      "turning": [
+        "bear09",
+        "bear18",
+        "bull21",
+        "bear22",
+        "bull25",
+        "drop26"
       ],
-      "cy": { "t1": "2007-11-01", "t1l": "Nov 2007", "b1": "2009-01-23", "t2": "2021-11-08", "t2l": "Nov 2021", "b2": "2022-06-17", "b2l": "Jun 2022", "t3": "2025-06-25", "t3l": "Jun 2025" },
-      "pasts_labels": ["GFC 2007–09", "2021–22"],
+      "regimes": [
+        {
+          "id": "bull07",
+          "name": "Bull 2003–07",
+          "kind": "bull",
+          "from": "2003-03-13",
+          "to": "2007-11-01"
+        },
+        {
+          "id": "bear09",
+          "name": "GFC bear 2007–09",
+          "kind": "bear",
+          "from": "2007-11-01",
+          "to": "2009-01-23"
+        },
+        {
+          "id": "bull10",
+          "name": "Rebound 2009–10",
+          "kind": "bull",
+          "from": "2009-01-23",
+          "to": "2010-04-16"
+        },
+        {
+          "id": "drop11",
+          "name": "Drop 2010–11",
+          "kind": "bear",
+          "from": "2010-04-16",
+          "to": "2011-09-22"
+        },
+        {
+          "id": "bull15",
+          "name": "Bull 2011–15",
+          "kind": "bull",
+          "from": "2011-09-22",
+          "to": "2015-03-20"
+        },
+        {
+          "id": "bear18",
+          "name": "Bear 2015–18",
+          "kind": "bear",
+          "from": "2015-03-20",
+          "to": "2018-10-25"
+        },
+        {
+          "id": "bull20",
+          "name": "Bull 2018–20",
+          "kind": "bull",
+          "from": "2018-10-25",
+          "to": "2020-02-14"
+        },
+        {
+          "id": "crash20",
+          "name": "Crash 2020",
+          "kind": "bear",
+          "from": "2020-02-14",
+          "to": "2020-03-23"
+        },
+        {
+          "id": "bull21",
+          "name": "Bull 2020–21",
+          "kind": "bull",
+          "from": "2020-03-23",
+          "to": "2021-11-08"
+        },
+        {
+          "id": "bear22",
+          "name": "Drop 2021–22",
+          "kind": "bear",
+          "from": "2021-11-08",
+          "to": "2022-06-17"
+        },
+        {
+          "id": "bull25",
+          "name": "Bull 2022–25",
+          "kind": "bull",
+          "from": "2022-06-17",
+          "to": "2025-06-25"
+        },
+        {
+          "id": "drop26",
+          "name": "Drop 2025–26",
+          "kind": "bear",
+          "from": "2025-06-25",
+          "to": "2026-01-21"
+        },
+        {
+          "id": "rally26",
+          "name": "Rally 2026 (so far)",
+          "kind": "bull",
+          "from": "2026-01-21",
+          "to": null
+        }
+      ],
+      "cy": {
+        "t1": "2007-11-01",
+        "t1l": "Nov 2007",
+        "b1": "2009-01-23",
+        "t2": "2021-11-08",
+        "t2l": "Nov 2021",
+        "b2": "2022-06-17",
+        "b2l": "Jun 2022",
+        "t3": "2025-06-25",
+        "t3l": "Jun 2025"
+      },
+      "pasts_labels": [
+        "GFC 2007–09",
+        "2021–22"
+      ],
       "sinceY": "2000",
       "readSince": "Mar 2000",
-      "chart": ["2000-01-01", "Since 2000"],
+      "chart": [
+        "2000-01-01",
+        "Since 2000"
+      ],
       "sig": "Since the 200W first exists (Feb 2000); daily history from Mar 1996.",
       "vsBtc": "",
       "behave": "CBA's bulls, drops and bears are dated from its own closing tops and bottoms (moves of 20% or more): GFC 2007–09 (−61%), 2010–11 (−28%), 2015–18 (−32%, two legs), Crash 2020 (−40%), 2021–22 (−21%), 2025–26 (−23%).",
       "dates": "low 13 Mar 2003, top 1 Nov 2007, GFC bottom 23 Jan 2009, top 16 Apr 2010, low 22 Sep 2011, top 20 Mar 2015, low 25 Oct 2018, top 14 Feb 2020, bottom 23 Mar 2020, top 8 Nov 2021, low 17 Jun 2022, top (all-time high) 25 Jun 2025, low 21 Jan 2026",
-      "hist": "CBA daily history starts 18 Mar 1996 (TradingView ASX:CBA export, prices as exported). ASX trades Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday)."
+      "hist": "CBA daily history starts 18 Mar 1996 (TradingView ASX:CBA export, prices as exported). ASX trades Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday).",
+      "market": "ASX",
+      "fetch": "ASX:CBA",
+      "why_bear": "the bear pattern (CBA was below its 100W through the GFC bear and most of 2015–18)",
+      "why_turn": "CBA did this before the GFC bear, in 2015 and in 2025"
+    },
+    "NVDA": {
+      "name": "NVDA",
+      "full": "NVIDIA Corporation",
+      "exchange": "NASDAQ",
+      "market": "US",
+      "fetch": "NASDAQ:NVDA",
+      "file": "BATS_NVDA, 1D",
+      "series": "stock/NVDA/1D",
+      "source": "TradingView NASDAQ:NVDA (repo stock-data, uploaded by hand)",
+      "an": "an",
+      "start": "2008-05-12",
+      "since": "2004-01-01",
+      "read_from": "2008-05-12",
+      "turning": [
+        "bear08",
+        "drop18",
+        "bull21",
+        "bear22",
+        "bull26",
+        "crash26"
+      ],
+      "regimes": [
+        {
+          "id": "crash04",
+          "name": "Crash 2004",
+          "kind": "bear",
+          "from": "2004-05-28",
+          "to": "2004-08-06"
+        },
+        {
+          "id": "bull07",
+          "name": "Bull 2004–07",
+          "kind": "bull",
+          "from": "2004-08-06",
+          "to": "2007-10-17"
+        },
+        {
+          "id": "bear08",
+          "name": "Bear 2007–08",
+          "kind": "bear",
+          "from": "2007-10-17",
+          "to": "2008-11-20"
+        },
+        {
+          "id": "bull10",
+          "name": "Bull 2008–10",
+          "kind": "bull",
+          "from": "2008-11-20",
+          "to": "2010-01-06"
+        },
+        {
+          "id": "drop10",
+          "name": "Drop 2010",
+          "kind": "bear",
+          "from": "2010-01-06",
+          "to": "2010-08-11"
+        },
+        {
+          "id": "bull11",
+          "name": "Bull 2010–11",
+          "kind": "bull",
+          "from": "2010-08-11",
+          "to": "2011-02-17"
+        },
+        {
+          "id": "bear12",
+          "name": "Bear 2011–12",
+          "kind": "bear",
+          "from": "2011-02-17",
+          "to": "2012-11-16"
+        },
+        {
+          "id": "bull18",
+          "name": "Bull 2012–18",
+          "kind": "bull",
+          "from": "2012-11-16",
+          "to": "2018-10-01"
+        },
+        {
+          "id": "drop18",
+          "name": "Drop 2018",
+          "kind": "bear",
+          "from": "2018-10-01",
+          "to": "2018-12-24"
+        },
+        {
+          "id": "bull21",
+          "name": "Bull 2018–21",
+          "kind": "bull",
+          "from": "2018-12-24",
+          "to": "2021-11-29"
+        },
+        {
+          "id": "bear22",
+          "name": "Bear 2021–22",
+          "kind": "bear",
+          "from": "2021-11-29",
+          "to": "2022-10-14"
+        },
+        {
+          "id": "bull26",
+          "name": "Bull 2022–26",
+          "kind": "bull",
+          "from": "2022-10-14",
+          "to": "2026-10-06"
+        },
+        {
+          "id": "crash26",
+          "name": "Crash 2026 (so far)",
+          "kind": "bear",
+          "from": "2026-10-06",
+          "to": null
+        }
+      ],
+      "cy": {
+        "t1": "2007-10-17",
+        "t1l": "Oct 2007",
+        "b1": "2008-11-20",
+        "t2": "2021-11-29",
+        "t2l": "Nov 2021",
+        "b2": "2022-10-14",
+        "b2l": "Oct 2022",
+        "t3": "2026-10-06",
+        "t3l": "Oct 2026"
+      },
+      "pasts_labels": [
+        "GFC 2007–08",
+        "2021–22"
+      ],
+      "why_bear": "the bear pattern (as in NVDA's GFC 2007–08 and 2021–22 bears)",
+      "why_turn": "",
+      "sinceY": "2004",
+      "readSince": "May 2008",
+      "chart": [
+        "2004-01-01",
+        "Since 2004"
+      ],
+      "sig": "Since the 200W first exists (May 2008); daily history from May 2004.",
+      "vsBtc": "",
+      "behave": "NVDA's bulls, drops and bears are dated from its own closing tops and bottoms (moves of 44% or more, NVDA's volatility-scaled version of CBA's 20%): 2004 (-60%), GFC 2007–08 (-85%), 2010 (-53%), 2011–12 (-56%), 2018 (-56%), 2021–22 (-66%), 2026 (-35%).",
+      "dates": "top 28 May 2004, low 6 Aug 2004, top 17 Oct 2007, low 20 Nov 2008, top 6 Jan 2010, low 11 Aug 2010, top 17 Feb 2011, low 16 Nov 2012, top 1 Oct 2018, low 24 Dec 2018, top 29 Nov 2021, low 14 Oct 2022, top 6 Oct 2026",
+      "hist": "NVDA daily history starts 20 May 2004 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday)."
+    },
+    "GOOGL": {
+      "name": "GOOGL",
+      "full": "Alphabet Inc. Class A",
+      "exchange": "NASDAQ",
+      "market": "US",
+      "fetch": "NASDAQ:GOOGL",
+      "file": "BATS_GOOGL, 1D",
+      "series": "stock/GOOGL/1D",
+      "source": "TradingView NASDAQ:GOOGL (repo stock-data, uploaded by hand)",
+      "an": "a",
+      "start": "2008-08-08",
+      "since": "2004-01-01",
+      "read_from": "2008-08-08",
+      "turning": [
+        "bear08",
+        "bear22",
+        "bull25",
+        "crash25",
+        "bull26",
+        "drop26"
+      ],
+      "regimes": [
+        {
+          "id": "bull06",
+          "name": "Bull 2004–06",
+          "kind": "bull",
+          "from": "2004-09-03",
+          "to": "2006-01-11"
+        },
+        {
+          "id": "crash06",
+          "name": "Crash 2006",
+          "kind": "bear",
+          "from": "2006-01-11",
+          "to": "2006-03-13"
+        },
+        {
+          "id": "bull07",
+          "name": "Bull 2006–07",
+          "kind": "bull",
+          "from": "2006-03-13",
+          "to": "2007-11-06"
+        },
+        {
+          "id": "drop08",
+          "name": "Drop 2007–08",
+          "kind": "bear",
+          "from": "2007-11-06",
+          "to": "2008-03-10"
+        },
+        {
+          "id": "rally08",
+          "name": "Rally 2008",
+          "kind": "bull",
+          "from": "2008-03-10",
+          "to": "2008-05-05"
+        },
+        {
+          "id": "bear08",
+          "name": "Bear 2008",
+          "kind": "bear",
+          "from": "2008-05-05",
+          "to": "2008-11-24"
+        },
+        {
+          "id": "bull10",
+          "name": "Bull 2008–10",
+          "kind": "bull",
+          "from": "2008-11-24",
+          "to": "2010-01-04"
+        },
+        {
+          "id": "drop10",
+          "name": "Drop 2010",
+          "kind": "bear",
+          "from": "2010-01-04",
+          "to": "2010-07-06"
+        },
+        {
+          "id": "bull20",
+          "name": "Bull 2010–20",
+          "kind": "bull",
+          "from": "2010-07-06",
+          "to": "2020-02-19"
+        },
+        {
+          "id": "crash20",
+          "name": "Crash 2020",
+          "kind": "bear",
+          "from": "2020-02-19",
+          "to": "2020-03-23"
+        },
+        {
+          "id": "bull21",
+          "name": "Bull 2020–21",
+          "kind": "bull",
+          "from": "2020-03-23",
+          "to": "2021-11-18"
+        },
+        {
+          "id": "bear22",
+          "name": "Bear 2021–22",
+          "kind": "bear",
+          "from": "2021-11-18",
+          "to": "2022-11-03"
+        },
+        {
+          "id": "bull25",
+          "name": "Bull 2022–25",
+          "kind": "bull",
+          "from": "2022-11-03",
+          "to": "2025-02-04"
+        },
+        {
+          "id": "crash25",
+          "name": "Crash 2025",
+          "kind": "bear",
+          "from": "2025-02-04",
+          "to": "2025-04-08"
+        },
+        {
+          "id": "bull26",
+          "name": "Bull 2025–26",
+          "kind": "bull",
+          "from": "2025-04-08",
+          "to": "2026-05-13"
+        },
+        {
+          "id": "drop26",
+          "name": "Drop 2026 (so far)",
+          "kind": "bear",
+          "from": "2026-05-13",
+          "to": null
+        }
+      ],
+      "cy": {
+        "t1": "2008-05-05",
+        "t1l": "May 2008",
+        "b1": "2008-11-24",
+        "t2": "2021-11-18",
+        "t2l": "Nov 2021",
+        "b2": "2022-11-03",
+        "b2l": "Nov 2022",
+        "t3": "2026-05-13",
+        "t3l": "May 2026"
+      },
+      "pasts_labels": [
+        "GFC 2008",
+        "2021–22"
+      ],
+      "why_bear": "the bear pattern (as in GOOGL's GFC 2008 and 2021–22 bears)",
+      "why_turn": "",
+      "sinceY": "2004",
+      "readSince": "Aug 2008",
+      "chart": [
+        "2004-01-01",
+        "Since 2004"
+      ],
+      "sig": "Since the 200W first exists (Aug 2008); daily history from Aug 2004.",
+      "vsBtc": "",
+      "behave": "GOOGL's bulls, drops and bears are dated from its own closing tops and bottoms (moves of 27% or more, GOOGL's volatility-scaled version of CBA's 20%): 2006 (-29%), 2007–08 (-44%), GFC 2008 (-57%), 2010 (-30%), 2020 (-31%), 2021–22 (-44%), 2025 (-30%), 2026 (-25%).",
+      "dates": "low 3 Sep 2004, top 11 Jan 2006, low 13 Mar 2006, top 6 Nov 2007, low 10 Mar 2008, top 5 May 2008, low 24 Nov 2008, top 4 Jan 2010, low 6 Jul 2010, top 19 Feb 2020, low 23 Mar 2020, top 18 Nov 2021, low 3 Nov 2022, top 4 Feb 2025, low 8 Apr 2025, top 13 May 2026",
+      "hist": "GOOGL daily history starts 19 Aug 2004 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday)."
+    },
+    "AMZN": {
+      "name": "AMZN",
+      "full": "Amazon.com, Inc.",
+      "exchange": "NASDAQ",
+      "market": "US",
+      "fetch": "NASDAQ:AMZN",
+      "file": "BATS_AMZN, 1D",
+      "series": "stock/AMZN/1D",
+      "source": "TradingView NASDAQ:AMZN (repo stock-data, uploaded by hand)",
+      "an": "an",
+      "start": "2008-05-12",
+      "since": "2004-01-01",
+      "read_from": "2008-05-12",
+      "turning": [
+        "drop08b",
+        "bull21",
+        "bear22",
+        "rally22",
+        "drop22",
+        "rally26"
+      ],
+      "regimes": [
+        {
+          "id": "bear05",
+          "name": "Bear 2004–05",
+          "kind": "bear",
+          "from": "2004-06-30",
+          "to": "2005-04-27"
+        },
+        {
+          "id": "bull05",
+          "name": "Bull 2005",
+          "kind": "bull",
+          "from": "2005-04-27",
+          "to": "2005-12-13"
+        },
+        {
+          "id": "drop06",
+          "name": "Drop 2005–06",
+          "kind": "bear",
+          "from": "2005-12-13",
+          "to": "2006-08-11"
+        },
+        {
+          "id": "bull07",
+          "name": "Bull 2006–07",
+          "kind": "bull",
+          "from": "2006-08-11",
+          "to": "2007-10-23"
+        },
+        {
+          "id": "drop08",
+          "name": "Drop 2007–08",
+          "kind": "bear",
+          "from": "2007-10-23",
+          "to": "2008-03-03"
+        },
+        {
+          "id": "bull08",
+          "name": "Bull 2008",
+          "kind": "bull",
+          "from": "2008-03-03",
+          "to": "2008-08-11"
+        },
+        {
+          "id": "drop08b",
+          "name": "Drop 2008",
+          "kind": "bear",
+          "from": "2008-08-11",
+          "to": "2008-11-20"
+        },
+        {
+          "id": "bull18",
+          "name": "Bull 2008–18",
+          "kind": "bull",
+          "from": "2008-11-20",
+          "to": "2018-09-04"
+        },
+        {
+          "id": "drop18",
+          "name": "Drop 2018",
+          "kind": "bear",
+          "from": "2018-09-04",
+          "to": "2018-12-24"
+        },
+        {
+          "id": "bull21",
+          "name": "Bull 2018–21",
+          "kind": "bull",
+          "from": "2018-12-24",
+          "to": "2021-07-08"
+        },
+        {
+          "id": "bear22",
+          "name": "Bear 2021–22",
+          "kind": "bear",
+          "from": "2021-07-08",
+          "to": "2022-06-14"
+        },
+        {
+          "id": "rally22",
+          "name": "Rally 2022",
+          "kind": "bull",
+          "from": "2022-06-14",
+          "to": "2022-08-16"
+        },
+        {
+          "id": "drop22",
+          "name": "Drop 2022",
+          "kind": "bear",
+          "from": "2022-08-16",
+          "to": "2022-12-28"
+        },
+        {
+          "id": "rally26",
+          "name": "Rally 2022–26 (so far)",
+          "kind": "bull",
+          "from": "2022-12-28",
+          "to": null
+        }
+      ],
+      "cy": {
+        "t1": "2008-08-11",
+        "t1l": "Aug 2008",
+        "b1": "2008-11-20",
+        "t2": "2021-07-08",
+        "t2l": "Jul 2021",
+        "b2": "2022-06-14",
+        "b2l": "Jun 2022",
+        "t3": "2022-08-16",
+        "t3l": "Aug 2022"
+      },
+      "pasts_labels": [
+        "GFC 2008",
+        "2021–22"
+      ],
+      "why_bear": "the bear pattern (as in AMZN's GFC 2008 and 2021–22 bears)",
+      "why_turn": "",
+      "sinceY": "2004",
+      "readSince": "May 2008",
+      "chart": [
+        "2004-01-01",
+        "Since 2004"
+      ],
+      "sig": "Since the 200W first exists (May 2008); daily history from May 2004.",
+      "vsBtc": "",
+      "behave": "AMZN's bulls, drops and bears are dated from its own closing tops and bottoms (moves of 34% or more, AMZN's volatility-scaled version of CBA's 20%): 2004–05 (-42%), 2005–06 (-47%), 2007–08 (-38%), GFC 2008 (-60%), 2018 (-34%), 2021–22 (-45%), 2022 (-43%).",
+      "dates": "top 30 Jun 2004, low 27 Apr 2005, top 13 Dec 2005, low 11 Aug 2006, top 23 Oct 2007, low 3 Mar 2008, top 11 Aug 2008, low 20 Nov 2008, top 4 Sep 2018, low 24 Dec 2018, top 8 Jul 2021, low 14 Jun 2022, top 16 Aug 2022, low 28 Dec 2022",
+      "hist": "AMZN daily history starts 20 May 2004 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday)."
+    },
+    "TSLA": {
+      "name": "TSLA",
+      "full": "Tesla, Inc.",
+      "exchange": "NASDAQ",
+      "market": "US",
+      "fetch": "NASDAQ:TSLA",
+      "file": "BATS_TSLA, 1D",
+      "series": "stock/TSLA/1D",
+      "source": "TradingView NASDAQ:TSLA (repo stock-data, uploaded by hand)",
+      "an": "a",
+      "start": "2014-06-19",
+      "since": "2010-01-01",
+      "read_from": "2014-06-19",
+      "turning": [
+        "bear23",
+        "bull23",
+        "bear24",
+        "bull24",
+        "drop25",
+        "rally26"
+      ],
+      "regimes": [
+        {
+          "id": "bull17",
+          "name": "Bull 2010–17",
+          "kind": "bull",
+          "from": "2010-07-07",
+          "to": "2017-09-18"
+        },
+        {
+          "id": "bear19",
+          "name": "Bear 2017–19",
+          "kind": "bear",
+          "from": "2017-09-18",
+          "to": "2019-06-03"
+        },
+        {
+          "id": "bull20",
+          "name": "Bull 2019–20",
+          "kind": "bull",
+          "from": "2019-06-03",
+          "to": "2020-02-19"
+        },
+        {
+          "id": "crash20",
+          "name": "Crash 2020",
+          "kind": "bear",
+          "from": "2020-02-19",
+          "to": "2020-03-18"
+        },
+        {
+          "id": "bull21",
+          "name": "Bull 2020–21",
+          "kind": "bull",
+          "from": "2020-03-18",
+          "to": "2021-11-04"
+        },
+        {
+          "id": "bear23",
+          "name": "Bear 2021–23",
+          "kind": "bear",
+          "from": "2021-11-04",
+          "to": "2023-01-03"
+        },
+        {
+          "id": "bull23",
+          "name": "Bull 2023",
+          "kind": "bull",
+          "from": "2023-01-03",
+          "to": "2023-07-18"
+        },
+        {
+          "id": "bear24",
+          "name": "Bear 2023–24",
+          "kind": "bear",
+          "from": "2023-07-18",
+          "to": "2024-04-22"
+        },
+        {
+          "id": "bull24",
+          "name": "Bull 2024",
+          "kind": "bull",
+          "from": "2024-04-22",
+          "to": "2024-12-17"
+        },
+        {
+          "id": "drop25",
+          "name": "Drop 2024–25",
+          "kind": "bear",
+          "from": "2024-12-17",
+          "to": "2025-04-08"
+        },
+        {
+          "id": "rally26",
+          "name": "Rally 2025–26 (so far)",
+          "kind": "bull",
+          "from": "2025-04-08",
+          "to": null
+        }
+      ],
+      "cy": {
+        "t1": "2021-11-04",
+        "t1l": "Nov 2021",
+        "b1": "2023-01-03",
+        "t2": "2023-07-18",
+        "t2l": "Jul 2023",
+        "b2": "2024-04-22",
+        "b2l": "Apr 2024",
+        "t3": "2024-12-17",
+        "t3l": "Dec 2024"
+      },
+      "pasts_labels": [
+        "2021–23",
+        "2023–24"
+      ],
+      "why_bear": "the bear pattern (as in TSLA's 2021–23 and 2023–24 bears)",
+      "why_turn": "",
+      "sinceY": "2010",
+      "readSince": "Jun 2014",
+      "chart": [
+        "2010-01-01",
+        "Since 2010"
+      ],
+      "sig": "Since the 200W first exists (Jun 2014); daily history from Jun 2010.",
+      "vsBtc": "",
+      "behave": "TSLA's bulls, drops and bears are dated from its own closing tops and bottoms (moves of 50% or more, TSLA's volatility-scaled version of CBA's 20%): 2017–19 (-54%), 2020 (-61%), 2021–23 (-74%), 2023–24 (-52%), 2024–25 (-54%).",
+      "dates": "low 7 Jul 2010, top 18 Sep 2017, low 3 Jun 2019, top 19 Feb 2020, low 18 Mar 2020, top 4 Nov 2021, low 3 Jan 2023, top 18 Jul 2023, low 22 Apr 2024, top 17 Dec 2024, low 8 Apr 2025",
+      "hist": "TSLA daily history starts 29 Jun 2010 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday)."
+    },
+    "IBM": {
+      "name": "IBM",
+      "full": "International Business Machines",
+      "exchange": "NYSE",
+      "market": "US",
+      "fetch": "NYSE:IBM",
+      "file": "BATS_IBM, 1D",
+      "series": "stock/IBM/1D",
+      "source": "TradingView NYSE:IBM (repo stock-data, uploaded by hand)",
+      "an": "an",
+      "start": "2008-05-12",
+      "since": "2004-01-01",
+      "read_from": "2008-05-12",
+      "turning": [
+        "drop08",
+        "bull25",
+        "drop26",
+        "rally26",
+        "crash26",
+        "rally26b"
+      ],
+      "regimes": [
+        {
+          "id": "drop05",
+          "name": "Drop 2004–05",
+          "kind": "bear",
+          "from": "2004-12-31",
+          "to": "2005-04-20"
+        },
+        {
+          "id": "bull08",
+          "name": "Bull 2005–08",
+          "kind": "bull",
+          "from": "2005-04-20",
+          "to": "2008-07-22"
+        },
+        {
+          "id": "drop08",
+          "name": "Drop 2008",
+          "kind": "bear",
+          "from": "2008-07-22",
+          "to": "2008-11-20"
+        },
+        {
+          "id": "bull13",
+          "name": "Bull 2008–13",
+          "kind": "bull",
+          "from": "2008-11-20",
+          "to": "2013-03-14"
+        },
+        {
+          "id": "bear16",
+          "name": "Bear 2013–16",
+          "kind": "bear",
+          "from": "2013-03-14",
+          "to": "2016-02-11"
+        },
+        {
+          "id": "bull17",
+          "name": "Bull 2016–17",
+          "kind": "bull",
+          "from": "2016-02-11",
+          "to": "2017-03-01"
+        },
+        {
+          "id": "bear18",
+          "name": "Bear 2017–18",
+          "kind": "bear",
+          "from": "2017-03-01",
+          "to": "2018-12-24"
+        },
+        {
+          "id": "bull20",
+          "name": "Bull 2018–20",
+          "kind": "bull",
+          "from": "2018-12-24",
+          "to": "2020-02-06"
+        },
+        {
+          "id": "crash20",
+          "name": "Crash 2020",
+          "kind": "bear",
+          "from": "2020-02-06",
+          "to": "2020-03-23"
+        },
+        {
+          "id": "bull25",
+          "name": "Bull 2020–25",
+          "kind": "bull",
+          "from": "2020-03-23",
+          "to": "2025-11-12"
+        },
+        {
+          "id": "drop26",
+          "name": "Drop 2025–26",
+          "kind": "bear",
+          "from": "2025-11-12",
+          "to": "2026-05-13"
+        },
+        {
+          "id": "rally26",
+          "name": "Rally 2026",
+          "kind": "bull",
+          "from": "2026-05-13",
+          "to": "2026-06-02"
+        },
+        {
+          "id": "crash26",
+          "name": "Crash 2026",
+          "kind": "bear",
+          "from": "2026-06-02",
+          "to": "2026-07-22"
+        },
+        {
+          "id": "rally26b",
+          "name": "Rally 2026 (so far)",
+          "kind": "bull",
+          "from": "2026-07-22",
+          "to": null
+        }
+      ],
+      "cy": {
+        "t1": "2008-07-22",
+        "t1l": "Jul 2008",
+        "b1": "2008-11-20",
+        "t2": "2025-11-12",
+        "t2l": "Nov 2025",
+        "b2": "2026-05-13",
+        "b2l": "May 2026",
+        "t3": "2026-06-02",
+        "t3l": "Jun 2026"
+      },
+      "pasts_labels": [
+        "GFC 2008",
+        "2025–26"
+      ],
+      "why_bear": "the bear pattern (as in IBM's GFC 2008 and 2025–26 bears)",
+      "why_turn": "",
+      "sinceY": "2004",
+      "readSince": "May 2008",
+      "chart": [
+        "2004-01-01",
+        "Since 2004"
+      ],
+      "sig": "Since the 200W first exists (May 2008); daily history from May 2004.",
+      "vsBtc": "",
+      "behave": "IBM's bulls, drops and bears are dated from its own closing tops and bottoms (moves of 23% or more, IBM's volatility-scaled version of CBA's 20%): 2004–05 (-27%), GFC 2008 (-45%), 2013–16 (-45%), 2017–18 (-41%), 2020 (-40%), 2025–26 (-32%), 2026 (-37%).",
+      "dates": "top 31 Dec 2004, low 20 Apr 2005, top 22 Jul 2008, low 20 Nov 2008, top 14 Mar 2013, low 11 Feb 2016, top 1 Mar 2017, low 24 Dec 2018, top 6 Feb 2020, low 23 Mar 2020, top 12 Nov 2025, low 13 May 2026, top 2 Jun 2026, low 22 Jul 2026",
+      "hist": "IBM daily history starts 20 May 2004 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday)."
+    },
+    "DELL": {
+      "name": "DELL",
+      "full": "Dell Technologies Inc.",
+      "exchange": "NYSE",
+      "market": "US",
+      "fetch": "NYSE:DELL",
+      "file": "BATS_DELL, 1D",
+      "series": "stock/DELL/1D",
+      "source": "TradingView NYSE:DELL (repo stock-data, uploaded by hand)",
+      "an": "a",
+      "start": "2020-08-07",
+      "since": "2016-01-01",
+      "read_from": "2020-08-07",
+      "turning": [
+        "bear20",
+        "crash24",
+        "rally24",
+        "drop25",
+        "bull26",
+        "drop26"
+      ],
+      "regimes": [
+        {
+          "id": "bull19",
+          "name": "Bull 2016–19",
+          "kind": "bull",
+          "from": "2016-08-18",
+          "to": "2019-05-16"
+        },
+        {
+          "id": "bear20",
+          "name": "Bear 2019–20",
+          "kind": "bear",
+          "from": "2019-05-16",
+          "to": "2020-03-18"
+        },
+        {
+          "id": "bull22",
+          "name": "Bull 2020–22",
+          "kind": "bull",
+          "from": "2020-03-18",
+          "to": "2022-02-09"
+        },
+        {
+          "id": "drop22",
+          "name": "Drop 2022",
+          "kind": "bear",
+          "from": "2022-02-09",
+          "to": "2022-10-12"
+        },
+        {
+          "id": "bull24",
+          "name": "Bull 2022–24",
+          "kind": "bull",
+          "from": "2022-10-12",
+          "to": "2024-05-29"
+        },
+        {
+          "id": "crash24",
+          "name": "Crash 2024",
+          "kind": "bear",
+          "from": "2024-05-29",
+          "to": "2024-08-07"
+        },
+        {
+          "id": "rally24",
+          "name": "Rally 2024",
+          "kind": "bull",
+          "from": "2024-08-07",
+          "to": "2024-11-22"
+        },
+        {
+          "id": "drop25",
+          "name": "Drop 2024–25",
+          "kind": "bear",
+          "from": "2024-11-22",
+          "to": "2025-04-04"
+        },
+        {
+          "id": "bull26",
+          "name": "Bull 2025–26",
+          "kind": "bull",
+          "from": "2025-04-04",
+          "to": "2026-09-17"
+        },
+        {
+          "id": "drop26",
+          "name": "Drop 2026 (so far)",
+          "kind": "bear",
+          "from": "2026-09-17",
+          "to": null
+        }
+      ],
+      "cy": {
+        "t1": "2019-05-16",
+        "t1l": "May 2019",
+        "b1": "2020-03-18",
+        "t2": "2022-02-09",
+        "t2l": "Feb 2022",
+        "b2": "2022-10-12",
+        "b2l": "Oct 2022",
+        "t3": "2026-09-17",
+        "t3l": "Sep 2026"
+      },
+      "pasts_labels": [
+        "2019–20",
+        "2022"
+      ],
+      "why_bear": "the bear pattern (as in DELL's 2019–20 and 2022 bears)",
+      "why_turn": "",
+      "sinceY": "2016",
+      "readSince": "Aug 2020",
+      "chart": [
+        "2016-01-01",
+        "Since 2016"
+      ],
+      "sig": "Since the 200W first exists (Aug 2020); daily history from Aug 2016.",
+      "vsBtc": "",
+      "behave": "DELL's bulls, drops and bears are dated from its own closing tops and bottoms (moves of 43% or more, DELL's volatility-scaled version of CBA's 20%): 2019–20 (-59%), 2022 (-44%), 2024 (-51%), 2024–25 (-50%), 2026 (-40%).",
+      "dates": "low 18 Aug 2016, top 16 May 2019, low 18 Mar 2020, top 9 Feb 2022, low 12 Oct 2022, top 29 May 2024, low 7 Aug 2024, top 22 Nov 2024, low 4 Apr 2025, top 17 Sep 2026",
+      "hist": "DELL daily history starts 17 Aug 2016 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday)."
+    },
+    "SPX": {
+      "name": "SPX",
+      "full": "S&P 500 Index",
+      "exchange": "SP",
+      "market": "US",
+      "fetch": "SP:SPX",
+      "file": "SP_DLY_SPX, 1D",
+      "series": "stock/SPX/1D",
+      "source": "TradingView SP:SPX (repo stock-data, uploaded by hand)",
+      "an": "an",
+      "start": "2008-05-13",
+      "since": "2004-01-01",
+      "read_from": "2008-05-13",
+      "turning": [
+        "bear08",
+        "rally22",
+        "crash22",
+        "bull25",
+        "crash25",
+        "rally26"
+      ],
+      "regimes": [
+        {
+          "id": "bull07",
+          "name": "Bull 2004–07",
+          "kind": "bull",
+          "from": "2004-08-12",
+          "to": "2007-10-09"
+        },
+        {
+          "id": "bear08",
+          "name": "Bear 2007–08",
+          "kind": "bear",
+          "from": "2007-10-09",
+          "to": "2008-10-27"
+        },
+        {
+          "id": "rally08",
+          "name": "Rally 2008",
+          "kind": "bull",
+          "from": "2008-10-27",
+          "to": "2008-11-04"
+        },
+        {
+          "id": "crash08",
+          "name": "Crash 2008",
+          "kind": "bear",
+          "from": "2008-11-04",
+          "to": "2008-11-20"
+        },
+        {
+          "id": "rally09",
+          "name": "Rally 2008–09",
+          "kind": "bull",
+          "from": "2008-11-20",
+          "to": "2009-01-06"
+        },
+        {
+          "id": "crash09",
+          "name": "Crash 2009",
+          "kind": "bear",
+          "from": "2009-01-06",
+          "to": "2009-03-09"
+        },
+        {
+          "id": "bull11",
+          "name": "Bull 2009–11",
+          "kind": "bull",
+          "from": "2009-03-09",
+          "to": "2011-04-29"
+        },
+        {
+          "id": "drop11",
+          "name": "Drop 2011",
+          "kind": "bear",
+          "from": "2011-04-29",
+          "to": "2011-10-03"
+        },
+        {
+          "id": "bull18",
+          "name": "Bull 2011–18",
+          "kind": "bull",
+          "from": "2011-10-03",
+          "to": "2018-09-20"
+        },
+        {
+          "id": "drop18",
+          "name": "Drop 2018",
+          "kind": "bear",
+          "from": "2018-09-20",
+          "to": "2018-12-24"
+        },
+        {
+          "id": "bull20",
+          "name": "Bull 2018–20",
+          "kind": "bull",
+          "from": "2018-12-24",
+          "to": "2020-02-19"
+        },
+        {
+          "id": "crash20",
+          "name": "Crash 2020",
+          "kind": "bear",
+          "from": "2020-02-19",
+          "to": "2020-03-23"
+        },
+        {
+          "id": "bull22",
+          "name": "Bull 2020–22",
+          "kind": "bull",
+          "from": "2020-03-23",
+          "to": "2022-01-03"
+        },
+        {
+          "id": "drop22",
+          "name": "Drop 2022",
+          "kind": "bear",
+          "from": "2022-01-03",
+          "to": "2022-06-16"
+        },
+        {
+          "id": "rally22",
+          "name": "Rally 2022",
+          "kind": "bull",
+          "from": "2022-06-16",
+          "to": "2022-08-16"
+        },
+        {
+          "id": "crash22",
+          "name": "Crash 2022",
+          "kind": "bear",
+          "from": "2022-08-16",
+          "to": "2022-10-12"
+        },
+        {
+          "id": "bull25",
+          "name": "Bull 2022–25",
+          "kind": "bull",
+          "from": "2022-10-12",
+          "to": "2025-02-19"
+        },
+        {
+          "id": "crash25",
+          "name": "Crash 2025",
+          "kind": "bear",
+          "from": "2025-02-19",
+          "to": "2025-04-08"
+        },
+        {
+          "id": "rally26",
+          "name": "Rally 2025–26 (so far)",
+          "kind": "bull",
+          "from": "2025-04-08",
+          "to": null
+        }
+      ],
+      "cy": {
+        "t1": "2007-10-09",
+        "t1l": "Oct 2007",
+        "b1": "2008-10-27",
+        "t2": "2022-01-03",
+        "t2l": "Jan 2022",
+        "b2": "2022-06-16",
+        "b2l": "Jun 2022",
+        "t3": "2025-02-19",
+        "t3l": "Feb 2025"
+      },
+      "pasts_labels": [
+        "GFC 2007–08",
+        "2022"
+      ],
+      "why_bear": "the bear pattern (as in SPX's GFC 2007–08 and 2022 bears)",
+      "why_turn": "",
+      "sinceY": "2004",
+      "readSince": "May 2008",
+      "chart": [
+        "2004-01-01",
+        "Since 2004"
+      ],
+      "sig": "Since the 200W first exists (May 2008); daily history from May 2004.",
+      "vsBtc": "",
+      "behave": "SPX's bulls, drops and bears are dated from its own closing tops and bottoms (moves of 16% or more, SPX's volatility-scaled version of CBA's 20%): GFC 2007–08 (-46%), GFC 2008 (-25%), GFC 2009 (-28%), 2011 (-19%), 2018 (-20%), 2020 (-34%), 2022 (-24%), 2022 (-17%), 2025 (-19%).",
+      "dates": "low 12 Aug 2004, top 9 Oct 2007, low 27 Oct 2008, top 4 Nov 2008, low 20 Nov 2008, top 6 Jan 2009, low 9 Mar 2009, top 29 Apr 2011, low 3 Oct 2011, top 20 Sep 2018, low 24 Dec 2018, top 19 Feb 2020, low 23 Mar 2020, top 3 Jan 2022, low 16 Jun 2022, top 16 Aug 2022, low 12 Oct 2022, top 19 Feb 2025, low 8 Apr 2025",
+      "hist": "SPX daily history starts 21 May 2004 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday).",
+      "pre": "",
+      "unit": ""
     }
   }
 }

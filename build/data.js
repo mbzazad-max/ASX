@@ -11,6 +11,13 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const DAY = 86400, CLOSE_UTC = 6.5 * 3600;
+/* when a trading day counts as closed, per market (owner, 2 Dec 2026: US stocks): ASX 06:30 UTC of the date (after the 16:10
+   Sydney close in either season); US 16:30 New York time (after the 16:00 close; 21:30 UTC in winter, 20:30 UTC in summer). */
+function nyOffsetH(t) {   // hours New York is behind UTC at time t (5 in winter, 4 in summer)
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23', day: 'numeric' }).formatToParts(new Date(t * 1000)).map((x) => [x.type, x.value]));
+  const h = +p.hour, utcH = new Date(t * 1000).getUTCHours(); return ((utcH - h) % 24 + 24) % 24;
+}
+const closeAt = (t, market) => (market === 'US' ? t + (16.5 + nyOffsetH(t + 12 * 3600)) * 3600 : t + CLOSE_UTC);
 
 /* All of a stock's daily files are merged (owner, 2 Dec 2026: weekly 7-day files on top of one full-history file):
    files are applied oldest-last-candle first, so where dates overlap the newest file wins. Stops (nothing invented) when
@@ -63,7 +70,7 @@ function group(D, keyOf, closedOf) {
 // everything one stock needs: closed daily, weekly (closed + forming), monthly
 function loadStock(dir, S, now) {
   const { f, rows } = findFile(dir, S.file);
-  const D = rows.filter((r) => r.t + CLOSE_UTC <= now);
+  const D = rows.filter((r) => closeAt(r.t, S.market) <= now);
   if (D.length < 1500) throw new Error(S.name + ': only ' + D.length + ' closed days');
   for (let i = Math.max(1, D.length - 250); i < D.length; i++) if (Math.abs(D[i].c / D[i - 1].c - 1) > 0.4) throw new Error(S.name + ': impossible jump on ' + new Date(D[i].t * 1000).toISOString().slice(0, 10));
   const lastT = D[D.length - 1].t;
@@ -77,4 +84,4 @@ function writeSeries(md, S, D) {
   const [src, sym, tf] = S.series.split('/'), d = path.join(md, 'data', src); fs.mkdirSync(d, { recursive: true });
   fs.writeFileSync(path.join(d, `${sym}_${tf}.csv`), 'time,open,high,low,close,volume\n' + D.map((r) => [r.t, r.o, r.h, r.l, r.c, r.v].join(',')).join('\n') + '\n');
 }
-module.exports = { findFile, parse, loadStock, writeSeries, weekStart, DAY, CLOSE_UTC };
+module.exports = { findFile, parse, loadStock, writeSeries, weekStart, closeAt, DAY, CLOSE_UTC };

@@ -19,11 +19,14 @@ Owner's request (2 Dec 2026): stock data is updated every weekday after the ASX 
 Claude only fetches data; GitHub Actions builds and deploys the board on its own schedule (weekdays 07:40 and 11:40 UTC, i.e. after the 16:52 Sydney fetch).
 1. Clone `mbzazad-max/ASX` and `mbzazad-max/stock-data` (push access for stock-data).
 2. Read watchlist 209710123 (TradingView MCP `mcp-watchlist-get-watchlist`). Symbols = every entry not starting `###`.
-3. For each symbol whose stem `<EXCHANGE>_DLY_<TICKER>, 1D` already has a file in stock-data: `mcp-tv-get-ohlcv`
-   symbol, interval 1D, count 15, format columns (15 sessions = a week plus overlap, so a missed week is still covered up
-   to 2 weeks). Save the answer exactly as JSON, then
-   `node tools/tv_to_csv.js <SYMBOL> <answer.json> <stock-data dir>` (closed sessions only, exchange dates).
-   Check its last close and row count against the answer's summary. Symbols with no file: list them, fetch nothing.
+3. **Stocks with a board** (config/stocks.json `order`): for each, `mcp-tv-get-ohlcv` its `fetch` symbol (e.g. NASDAQ:NVDA,
+   SP:SPX, ASX:CBA), interval 1D, count 15, format columns. Save the answer exactly as JSON, then
+   `node tools/tv_to_csv.js <fetch symbol> <answer.json> <stock-data dir> --stem "<its file>"` (e.g. --stem "BATS_NVDA, 1D":
+   the history came from a BATS export; TradingView's BATS and NASDAQ daily closes are the same, checked 2 Dec 2026).
+   **Other watchlist symbols** (not on a board): find a full-history file for the ticker under any exchange prefix
+   (`*_<TICKER>, 1D*.csv`, e.g. BATS_MSFT); if there is one, fetch and write with --stem set to that file's stem; if not,
+   list the symbol as "needs a one-time full-history export" and fetch nothing.
+   Check each written file's last close and row count against the answer's summary.
    Exchanges known to tv_to_csv: ASX, NASDAQ, NYSE, AMEX, CBOE, BATS, SP; another one is listed as skipped.
 4. `node tools/consolidate.js <stock-data dir>`; a stock it can't merge stays as it was and is reported.
 5. Commit and push stock-data ("Daily data <date>"). The build is not started from here.
