@@ -25,6 +25,9 @@
    "alerted": [
     "pull:2026-11-23"
    ]
+  },
+  "INTC": {
+   "alerted": []
   }
  },
  "log": []
