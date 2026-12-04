@@ -7,6 +7,9 @@
   const dd = (s) => { if (!s) return '—'; const d = new Date(s + 'T00:00:00Z'); return d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
   let U = '$';
   const f = (v) => (v == null ? '—' : U + (+v).toFixed(2));
+  // axis and tag text (as the BTC & ETH page): thousands without decimals, cents above $1; SPX (U = '') in points
+  const num = (v) => { const a = Math.abs(v); return a >= 1000 ? Math.round(v).toLocaleString('en-US') : a >= 1 ? v.toFixed(2) : (+v.toPrecision(4)).toString(); };
+  const ax = (v) => U + num(v);
   const sp = (v) => (v == null ? '—' : `<span class="${v > 0 ? 'pos' : v < 0 ? 'neg' : ''}">${v > 0 ? '+' : ''}${(+v).toFixed(1)}%</span>`);
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const card = (title) => { const c = el('div', 'br-card'); c.append(el('h2', null, title)); return c; };
@@ -63,18 +66,30 @@
   }
 
   function chart(name, A) {
-    const W = 800, H = 300, L = 8, R = 56, Tp = 10, B = 22;
+    // same chart as the BTC & ETH dashboard's D Trend Line (BTC-ETH-Dashboard public/trend.js, ported 4 Dec 2026): value tags, real width.
+    // drawn at the screen's real width (1 unit = 1 px), so text stays 11px on any screen (owner, 3 Dec 2026: font was too big on desktop)
+    const cw = (document.getElementById('tl-root') || {}).clientWidth || 800;
+    const W = Math.max(320, cw - 34), H = Math.round(Math.max(240, Math.min(400, W * 0.32))), L = 8, R = 82, Tp = 10, B = 22;
     const C = A.chart, n = C.length + A.ext;
     let lo = Math.min(...C.map((r) => r[3])), hi = Math.max(...C.map((r) => r[2]));
     for (const ln of A.live) for (const p of ln.pts) { lo = Math.min(lo, Math.max(p[1], lo * 0.85)); hi = Math.max(hi, Math.min(p[1], hi * 1.15)); }
-    const pad = (hi - lo) * 0.04; lo -= pad; hi += pad;
+    const pad = (hi - lo) * 0.04; lo = Math.max(0, lo - pad); hi += pad;   // prices never below 0 (MSTR weekly showed $-7.9)
     const x = (i) => L + (i / (n - 1)) * (W - L - R), y = (v) => Tp + (1 - (v - lo) / (hi - lo)) * (H - Tp - B);
     const id = 'clip' + Math.random().toString(36).slice(2, 7);
-    let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${name} ${A.tf} closes with live trend lines" style="display:block;font:11px var(--mono,monospace)"><defs><clipPath id="${id}"><rect x="${L}" y="${Tp}" width="${W - L - R}" height="${H - Tp - B}"/></clipPath></defs>`;
-    for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4; s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".08"/><text x="${W - R + 4}" y="${y(v) + 4}" fill="currentColor" fill-opacity=".55">${U}${v.toFixed(v < 100 ? 1 : 0)}</text>`; }
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${name} ${A.tf} closes with live trend lines" style="display:block;font:12px var(--mono,monospace)"><defs><clipPath id="${id}"><rect x="${L}" y="${Tp}" width="${W - L - R}" height="${H - Tp - B}"/></clipPath></defs>`;
+    // value tags (owner, 3 Dec 2026): the current close next to the dot, and each line's value where the line ends (right edge)
+    const lc0 = C[C.length - 1], tags = [{ v: lc0[1], y: y(lc0[1]), c: 'var(--ink,#111)', fg: 'var(--bg,#fff)', main: true }];
+    for (const ln of A.live) { const q = ln.pts[1]; if (q[1] >= lo && q[1] <= hi) tags.push({ v: ln.now, y: y(q[1]), c: ln.kind === 'support' ? 'var(--up,#1a7f37)' : 'var(--down,#c0392b)', fg: '#fff' }); }
+    tags.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < tags.length; i++) if (tags[i].y - tags[i - 1].y < 14) tags[i].y = tags[i - 1].y + 14;   // keep them apart
+    const maxY = H - 9; if (tags.length && tags[tags.length - 1].y > maxY) { tags[tags.length - 1].y = maxY; for (let i = tags.length - 2; i >= 0; i--) tags[i].y = Math.min(tags[i].y, tags[i + 1].y - 14); }
+    const minY = 9; if (tags.length && tags[0].y < minY) { tags[0].y = minY; for (let i = 1; i < tags.length; i++) tags[i].y = Math.max(tags[i].y, tags[i - 1].y + 14); }
+    for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, gy = y(v), near = tags.some((t) => Math.abs(t.y - gy) < 13);
+      s += `<line x1="${L}" x2="${W - R}" y1="${gy}" y2="${gy}" stroke="currentColor" stroke-opacity=".08"/>` + (near ? '' : `<text x="${W - R + 6}" y="${gy + 4}" fill="currentColor" fill-opacity=".45">${ax(v)}</text>`); }
     const marks = []; let lastM = '';
-    C.forEach((r, i) => { const m = r[0].slice(0, A.tf === 'daily' ? 7 : 4); if (m !== lastM && i > 0 && (A.tf === 'daily' ? +r[0].slice(5, 7) % 3 === 1 : true)) marks.push([i, A.tf === 'daily' ? MON[+r[0].slice(5, 7) - 1] + ' ' + r[0].slice(2, 4) : r[0].slice(0, 4)]); lastM = m; });
-    marks.forEach(([i, t]) => { s += `<text x="${x(i)}" y="${H - 6}" fill="currentColor" fill-opacity=".55" text-anchor="middle">${t}</text>`; });
+    C.forEach((r, i) => {
+      const m = r[0].slice(0, A.tf === 'daily' ? 7 : 4); if (m !== lastM && i > 0 && (A.tf === 'daily' ? +r[0].slice(5, 7) % 3 === 1 : true)) marks.push([i, A.tf === 'daily' ? MON[+r[0].slice(5, 7) - 1] + ' ' + r[0].slice(2, 4) : r[0].slice(0, 4)]); lastM = m; });
+    marks.filter(([i]) => x(i) > 18).forEach(([i, t]) => { s += `<text x="${x(i)}" y="${H - 6}" fill="currentColor" fill-opacity=".55" text-anchor="middle">${t}</text>`; });
     s += `<g clip-path="url(#${id})">`;
     for (const ln of A.live) {
       const c = ln.kind === 'support' ? 'var(--up,#1a7f37)' : 'var(--down,#c0392b)';
@@ -84,7 +99,11 @@
     }
     s += `<polyline fill="none" stroke="currentColor" stroke-width="1.3" points="${C.map((r, i) => `${x(i).toFixed(1)},${y(r[1]).toFixed(1)}`).join(' ')}"/>`;
     const lc = C[C.length - 1]; s += `<circle cx="${x(C.length - 1)}" cy="${y(lc[1])}" r="3" fill="currentColor"/>`;
-    s += '</g></svg>';
+    s += '</g>';
+    // a dotted lead from the dot to its tag, then the tags in the gutter
+    s += `<line x1="${x(C.length - 1) + 4}" x2="${W - R + 2}" y1="${y(lc[1])}" y2="${tags.find((t) => t.main).y}" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="2 3"/>`;
+    for (const t of tags) s += `<rect x="${W - R + 2}" y="${t.y - 7.5}" width="${R - 4}" height="15" rx="3" fill="${t.c}"/><text x="${W - R + 5}" y="${t.y + 4}" fill="${t.fg}" style="font-size:11px;font-weight:${t.main ? 700 : 500}">${ax(t.v)}</text>`;
+    s += '</svg>';
     return s;
   }
 
