@@ -189,6 +189,7 @@ for (const sym of CFG.order) {
     write(path.join(dir, 'cycle', 'tradeplan.json'), JSON.stringify(tp));
     // Investor entry, weekly buy zones, dividends (owner, 2 Dec 2026): build/investor.js, drawn by build/ui/investor.js
     const inv = investor(x.W.filter((w) => w.closed), x.D, DIVS[sym] || [], J.read.verdict, x.market);
+    if (inv.dividends && S.div_hint) inv.dividends.next_hint = S.div_hint;   // per-stock ex-date wording (config div_hint; the default text is CBA's)
     inv.price = x.D[x.D.length - 1].c; inv.day = day(x.lastDay); inv.alert = true; inv.unit = S.unit != null ? S.unit : '$';
     write(path.join(dir, 'cycle', 'investor.json'), JSON.stringify(inv));
     write(path.join(dir, 'cycle', 'investor.js'), fs.readFileSync(path.join(__dirname, 'ui', 'investor.js'), 'utf8'));

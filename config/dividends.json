@@ -1,5 +1,5 @@
 {
- "_note": "Ex-dividend dates and cash amounts per share (AUD, fully franked). Sources: marketindex.com.au and stockanalysis.com, checked 2 Dec 2026 (2009-02 amount not listed there). Add each new ex-date when CBA announces it (Feb and Aug results). US stocks (IBM, DELL, GOOGL, NVDA): stockanalysis.com dividend history, checked 2 Dec 2026; amounts per share in USD. TSLA, AMZN and the S&P 500 index: none.",
+ "_note": "Ex-dividend dates and cash amounts per share (AUD, fully franked). Sources: marketindex.com.au and stockanalysis.com, checked 2 Dec 2026 (2009-02 amount not listed there). Add each new ex-date when CBA announces it (Feb and Aug results). US stocks (IBM, DELL, GOOGL, NVDA): stockanalysis.com dividend history, checked 2 Dec 2026; amounts per share in USD. TSLA, AMZN and the S&P 500 index: none. BHP (added 4 Dec 2026): AUD cash amounts per share, fully franked, from stockanalysis.com (Feb 2022 to Sep 2026) and gurufocus (2015 to Mar 2021), checked 4 Dec 2026; the Jan 2019 off-market buy-back special is included; the Sep 2021 final was not listed and is left out; the Jun 2022 Woodside share distribution is not a cash dividend and is not listed. MSTR and HOOD pay no common dividend.",
  "CBA": [
   {
    "ex": "2026-08-19",
@@ -352,6 +352,104 @@
   {
    "ex": "2025-03-12",
    "amt": 0.01
+  }
+ ],
+ "BHP": [
+  {
+   "ex": "2026-09-03",
+   "amt": 1.37989
+  },
+  {
+   "ex": "2026-03-05",
+   "amt": 1.03847
+  },
+  {
+   "ex": "2025-09-04",
+   "amt": 0.91927
+  },
+  {
+   "ex": "2025-03-06",
+   "amt": 0.79094
+  },
+  {
+   "ex": "2024-09-12",
+   "amt": 1.10999
+  },
+  {
+   "ex": "2024-03-07",
+   "amt": 1.0962
+  },
+  {
+   "ex": "2023-09-07",
+   "amt": 1.25065
+  },
+  {
+   "ex": "2023-03-09",
+   "amt": 1.36364
+  },
+  {
+   "ex": "2022-09-01",
+   "amt": 2.55184
+  },
+  {
+   "ex": "2022-02-24",
+   "amt": 2.08056
+  },
+  {
+   "ex": "2021-03-04",
+   "amt": 1.311347
+  },
+  {
+   "ex": "2020-09-03",
+   "amt": 0.754561
+  },
+  {
+   "ex": "2020-03-05",
+   "amt": 0.994036
+  },
+  {
+   "ex": "2019-09-05",
+   "amt": 1.137026
+  },
+  {
+   "ex": "2019-03-07",
+   "amt": 0.780806
+  },
+  {
+   "ex": "2019-01-10",
+   "amt": 1.412742
+  },
+  {
+   "ex": "2018-09-06",
+   "amt": 0.855978
+  },
+  {
+   "ex": "2018-03-08",
+   "amt": 0.705852
+  },
+  {
+   "ex": "2017-09-07",
+   "amt": 0.529491
+  },
+  {
+   "ex": "2017-03-09",
+   "amt": 0.531774
+  },
+  {
+   "ex": "2016-09-01",
+   "amt": 0.18521
+  },
+  {
+   "ex": "2016-03-10",
+   "amt": 0.213675
+  },
+  {
+   "ex": "2015-09-09",
+   "amt": 0.87781
+  },
+  {
+   "ex": "2015-03-11",
+   "amt": 0.808239
   }
  ]
 }

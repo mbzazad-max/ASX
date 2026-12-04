@@ -9,7 +9,10 @@
     "TSLA",
     "IBM",
     "DELL",
-    "INTC"
+    "INTC",
+    "BHP",
+    "MSTR",
+    "HOOD"
   ],
   "coins": {
     "CBA": {
@@ -1324,6 +1327,449 @@
       "hist": "INTC daily history starts 21 May 2009 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday).",
       "trend": true,
       "trend_scale": 1.88
+    },
+    "BHP": {
+      "name": "BHP",
+      "full": "BHP Group",
+      "exchange": "ASX",
+      "market": "ASX",
+      "fetch": "ASX:BHP",
+      "file": "ASX_DLY_BHP, 1D",
+      "series": "stock/BHP/1D",
+      "source": "TradingView ASX:BHP (repo stock-data, uploaded by hand)",
+      "an": "a",
+      "start": "2012-03-27",
+      "since": "2008-01-01",
+      "read_from": "2012-03-27",
+      "turning": [
+        "bear16",
+        "bull21",
+        "drop21",
+        "bull23",
+        "bear25",
+        "rally26"
+      ],
+      "regimes": [
+        {
+          "id": "drop08",
+          "name": "Drop 2008",
+          "kind": "bear",
+          "from": "2008-05-19",
+          "to": "2008-10-24"
+        },
+        {
+          "id": "rally08",
+          "name": "Rally 2008",
+          "kind": "bull",
+          "from": "2008-10-24",
+          "to": "2008-11-05"
+        },
+        {
+          "id": "crash08",
+          "name": "Crash 2008",
+          "kind": "bear",
+          "from": "2008-11-05",
+          "to": "2008-11-20"
+        },
+        {
+          "id": "bull11",
+          "name": "Bull 2008–11",
+          "kind": "bull",
+          "from": "2008-11-20",
+          "to": "2011-04-11"
+        },
+        {
+          "id": "bear12",
+          "name": "Bear 2011–12",
+          "kind": "bear",
+          "from": "2011-04-11",
+          "to": "2012-07-18"
+        },
+        {
+          "id": "bull14",
+          "name": "Bull 2012–14",
+          "kind": "bull",
+          "from": "2012-07-18",
+          "to": "2014-08-19"
+        },
+        {
+          "id": "bear16",
+          "name": "Bear 2014–16",
+          "kind": "bear",
+          "from": "2014-08-19",
+          "to": "2016-01-21"
+        },
+        {
+          "id": "bull19",
+          "name": "Bull 2016–19",
+          "kind": "bull",
+          "from": "2016-01-21",
+          "to": "2019-07-03"
+        },
+        {
+          "id": "drop20",
+          "name": "Drop 2019–20",
+          "kind": "bear",
+          "from": "2019-07-03",
+          "to": "2020-03-16"
+        },
+        {
+          "id": "bull21",
+          "name": "Bull 2020–21",
+          "kind": "bull",
+          "from": "2020-03-16",
+          "to": "2021-08-04"
+        },
+        {
+          "id": "drop21",
+          "name": "Drop 2021",
+          "kind": "bear",
+          "from": "2021-08-04",
+          "to": "2021-11-02"
+        },
+        {
+          "id": "bull23",
+          "name": "Bull 2021–23",
+          "kind": "bull",
+          "from": "2021-11-02",
+          "to": "2023-12-28"
+        },
+        {
+          "id": "bear25",
+          "name": "Bear 2023–25",
+          "kind": "bear",
+          "from": "2023-12-28",
+          "to": "2025-04-09"
+        },
+        {
+          "id": "rally26",
+          "name": "Rally 2025–26 (so far)",
+          "kind": "bull",
+          "from": "2025-04-09",
+          "to": null
+        }
+      ],
+      "cy": {
+        "t1": "2014-08-19",
+        "t1l": "Aug 2014",
+        "b1": "2016-01-21",
+        "t2": "2019-07-03",
+        "t2l": "Jul 2019",
+        "b2": "2020-03-16",
+        "b2l": "Mar 2020",
+        "t3": "2023-12-28",
+        "t3l": "Dec 2023"
+      },
+      "pasts_labels": [
+        "2014–16",
+        "2019–20"
+      ],
+      "why_bear": "the bear pattern (as in BHP's 2014–16 and 2019–20 bears)",
+      "why_turn": "",
+      "sinceY": "2008",
+      "readSince": "Mar 2012",
+      "chart": [
+        "2008-01-01",
+        "Since 2008"
+      ],
+      "sig": "Since the 200W first exists (Mar 2012); daily history from Apr 2008.",
+      "vsBtc": "",
+      "behave": "BHP's bulls, drops and bears are dated from its own closing tops and bottoms (moves of 27% or more, BHP's volatility-scaled version of CBA's 20%): GFC 2008 (-51%), GFC 2008 (-33%), 2011–12 (-39%), 2014–16 (-61%), 2019–20 (-40%), 2021 (-34%), 2023–25 (-33%).",
+      "dates": "top 19 May 2008, low 24 Oct 2008, top 5 Nov 2008, low 20 Nov 2008, top 11 Apr 2011, low 18 Jul 2012, top 19 Aug 2014, low 21 Jan 2016, top 3 Jul 2019, low 16 Mar 2020, top 4 Aug 2021, low 2 Nov 2021, top 28 Dec 2023, low 9 Apr 2025",
+      "hist": "BHP daily history starts 16 Apr 2008 (TradingView ASX:BHP export, split-adjusted prices as exported). ASX trades Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday).",
+      "trend": true,
+      "trend_scale": 1.37,
+      "div_hint": "BHP goes ex-dividend about two weeks after its results: early March (interim) and early September (final). Declared in US cents and paid in AUD, fully franked; the exact date and AUD amount are set when the result is announced."
+    },
+    "MSTR": {
+      "name": "MSTR",
+      "full": "Strategy Inc (formerly MicroStrategy)",
+      "exchange": "NASDAQ",
+      "market": "US",
+      "fetch": "NASDAQ:MSTR",
+      "file": "BATS_MSTR, 1D",
+      "series": "stock/MSTR/1D",
+      "source": "TradingView NASDAQ:MSTR (repo stock-data, uploaded by hand)",
+      "an": "an",
+      "start": "2011-09-09",
+      "since": "2007-01-01",
+      "read_from": "2011-09-09",
+      "turning": [
+        "bear08",
+        "bear26",
+        "rally26",
+        "crash26",
+        "rally26b",
+        "crash26b"
+      ],
+      "regimes": [
+        {
+          "id": "rally07",
+          "name": "Rally 2007",
+          "kind": "bull",
+          "from": "2007-09-24",
+          "to": "2007-11-07"
+        },
+        {
+          "id": "bear08",
+          "name": "Bear 2007–08",
+          "kind": "bear",
+          "from": "2007-11-07",
+          "to": "2008-11-20"
+        },
+        {
+          "id": "bull11",
+          "name": "Bull 2008–11",
+          "kind": "bull",
+          "from": "2008-11-20",
+          "to": "2011-07-19"
+        },
+        {
+          "id": "bear13",
+          "name": "Bear 2011–13",
+          "kind": "bear",
+          "from": "2011-07-19",
+          "to": "2013-06-26"
+        },
+        {
+          "id": "bull15",
+          "name": "Bull 2013–15",
+          "kind": "bull",
+          "from": "2013-06-26",
+          "to": "2015-08-17"
+        },
+        {
+          "id": "bear20",
+          "name": "Bear 2015–20",
+          "kind": "bear",
+          "from": "2015-08-17",
+          "to": "2020-03-18"
+        },
+        {
+          "id": "bull21",
+          "name": "Bull 2020–21",
+          "kind": "bull",
+          "from": "2020-03-18",
+          "to": "2021-02-09"
+        },
+        {
+          "id": "drop21",
+          "name": "Drop 2021",
+          "kind": "bear",
+          "from": "2021-02-09",
+          "to": "2021-05-21"
+        },
+        {
+          "id": "bull21b",
+          "name": "Bull 2021",
+          "kind": "bull",
+          "from": "2021-05-21",
+          "to": "2021-11-08"
+        },
+        {
+          "id": "drop22",
+          "name": "Drop 2021–22",
+          "kind": "bear",
+          "from": "2021-11-08",
+          "to": "2022-01-27"
+        },
+        {
+          "id": "rally22",
+          "name": "Rally 2022",
+          "kind": "bull",
+          "from": "2022-01-27",
+          "to": "2022-03-29"
+        },
+        {
+          "id": "crash22",
+          "name": "Crash 2022",
+          "kind": "bear",
+          "from": "2022-03-29",
+          "to": "2022-05-11"
+        },
+        {
+          "id": "rally22b",
+          "name": "Rally 2022",
+          "kind": "bull",
+          "from": "2022-05-11",
+          "to": "2022-08-12"
+        },
+        {
+          "id": "drop22b",
+          "name": "Drop 2022",
+          "kind": "bear",
+          "from": "2022-08-12",
+          "to": "2022-12-29"
+        },
+        {
+          "id": "bull24",
+          "name": "Bull 2022–24",
+          "kind": "bull",
+          "from": "2022-12-29",
+          "to": "2024-11-20"
+        },
+        {
+          "id": "bear26",
+          "name": "Bear 2024–26",
+          "kind": "bear",
+          "from": "2024-11-20",
+          "to": "2026-02-05"
+        },
+        {
+          "id": "rally26",
+          "name": "Rally 2026",
+          "kind": "bull",
+          "from": "2026-02-05",
+          "to": "2026-05-11"
+        },
+        {
+          "id": "crash26",
+          "name": "Crash 2026",
+          "kind": "bear",
+          "from": "2026-05-11",
+          "to": "2026-06-26"
+        },
+        {
+          "id": "rally26b",
+          "name": "Rally 2026",
+          "kind": "bull",
+          "from": "2026-06-26",
+          "to": "2026-09-21"
+        },
+        {
+          "id": "crash26b",
+          "name": "Crash 2026 (so far)",
+          "kind": "bear",
+          "from": "2026-09-21",
+          "to": null
+        }
+      ],
+      "cy": {
+        "t1": "2007-11-07",
+        "t1l": "Nov 2007",
+        "b1": "2008-11-20",
+        "t2": "2024-11-20",
+        "t2l": "Nov 2024",
+        "b2": "2026-02-05",
+        "b2l": "Feb 2026",
+        "t3": "2026-09-21",
+        "t3l": "Sep 2026"
+      },
+      "pasts_labels": [
+        "GFC 2007–08",
+        "2024–26"
+      ],
+      "why_bear": "the bear pattern (as in MSTR's GFC 2007–08 and 2024–26 bears)",
+      "why_turn": "",
+      "sinceY": "2007",
+      "readSince": "Sep 2011",
+      "chart": [
+        "2007-01-01",
+        "Since 2007"
+      ],
+      "sig": "Since the 200W first exists (Sep 2011); daily history from Sep 2007.",
+      "vsBtc": "",
+      "behave": "MSTR's bulls, drops and bears are dated from its own closing tops and bottoms (moves of 50% or more, MSTR's volatility-scaled version of CBA's 20%): GFC 2007–08 (-71%), 2011–13 (-52%), 2015–20 (-58%), 2021 (-65%), 2021–22 (-63%), 2022 (-68%), 2022 (-61%), 2024–26 (-77%), 2026 (-58%), 2026 (-58%).",
+      "dates": "low 24 Sep 2007, top 7 Nov 2007, low 20 Nov 2008, top 19 Jul 2011, low 26 Jun 2013, top 17 Aug 2015, low 18 Mar 2020, top 9 Feb 2021, low 21 May 2021, top 8 Nov 2021, low 27 Jan 2022, top 29 Mar 2022, low 11 May 2022, top 12 Aug 2022, low 29 Dec 2022, top 20 Nov 2024, low 5 Feb 2026, top 11 May 2026, low 26 Jun 2026, top 21 Sep 2026",
+      "hist": "MSTR daily history starts 21 Sep 2007 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday).",
+      "trend": true,
+      "trend_scale": 2.5
+    },
+    "HOOD": {
+      "name": "HOOD",
+      "full": "Robinhood Markets",
+      "exchange": "NASDAQ",
+      "market": "US",
+      "fetch": "NASDAQ:HOOD",
+      "file": "BATS_HOOD, 1D",
+      "series": "stock/HOOD/1D",
+      "source": "TradingView NASDAQ:HOOD (repo stock-data, uploaded by hand)",
+      "an": "an",
+      "start": "2025-07-24",
+      "since": "2021-01-01",
+      "read_from": "2025-07-24",
+      "turning": [
+        "bear22",
+        "bull25",
+        "drop26",
+        "bull26",
+        "drop26b"
+      ],
+      "regimes": [
+        {
+          "id": "rally21",
+          "name": "Rally 2021",
+          "kind": "bull",
+          "from": "2021-07-29",
+          "to": "2021-08-04"
+        },
+        {
+          "id": "bear22",
+          "name": "Bear 2021–22",
+          "kind": "bear",
+          "from": "2021-08-04",
+          "to": "2022-06-16"
+        },
+        {
+          "id": "bull25",
+          "name": "Bull 2022–25",
+          "kind": "bull",
+          "from": "2022-06-16",
+          "to": "2025-10-09"
+        },
+        {
+          "id": "drop26",
+          "name": "Drop 2025–26",
+          "kind": "bear",
+          "from": "2025-10-09",
+          "to": "2026-03-30"
+        },
+        {
+          "id": "bull26",
+          "name": "Bull 2026",
+          "kind": "bull",
+          "from": "2026-03-30",
+          "to": "2026-09-03"
+        },
+        {
+          "id": "drop26b",
+          "name": "Drop 2026 (so far)",
+          "kind": "bear",
+          "from": "2026-09-03",
+          "to": null
+        }
+      ],
+      "cy": {
+        "t1": "2021-08-04",
+        "t1l": "Aug 2021",
+        "b1": "2022-06-16",
+        "t2": "2025-10-09",
+        "t2l": "Oct 2025",
+        "b2": "2026-03-30",
+        "b2l": "Mar 2026",
+        "t3": "2026-09-03",
+        "t3l": "Sep 2026"
+      },
+      "pasts_labels": [
+        "2021–22",
+        "2025–26"
+      ],
+      "why_bear": "the bear pattern (as in HOOD's 2021–22 and 2025–26 bears)",
+      "why_turn": "",
+      "sinceY": "2021",
+      "readSince": "Jul 2025",
+      "chart": [
+        "2021-01-01",
+        "Since 2021"
+      ],
+      "sig": "Since the 200W first exists (Jul 2025); daily history from Jul 2021. Short history (IPO 29 Jul 2021): records have few cases.",
+      "vsBtc": "",
+      "behave": "HOOD's bulls, drops and bears are dated from its own closing tops and bottoms (moves of 50% or more, HOOD's volatility-scaled version of CBA's 20%): 2021–22 (-90%), 2025–26 (-57%), 2026 (-41%).",
+      "dates": "low 29 Jul 2021, top 4 Aug 2021, low 16 Jun 2022, top 9 Oct 2025, low 30 Mar 2026, top 3 Sep 2026",
+      "hist": "HOOD daily history starts 29 Jul 2021 (TradingView export, split-adjusted prices as exported). US markets trade Monday to Friday: day counts are trading days and a week closes on its last trading day (usually Friday).",
+      "trend": true,
+      "trend_scale": 2.5,
+      "min_days": 1000
     }
   }
 }

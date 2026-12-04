@@ -23,7 +23,7 @@ const closeAt = (t, market) => (market === 'US' ? t + (16.5 + nyOffsetH(t + 12 *
    files are applied oldest-last-candle first, so where dates overlap the newest file wins. Stops (nothing invented) when
    - a later file starts more than 10 calendar days after the data so far ends (a gap: upload the missing days), or
    - an overlapping close differs by more than 5% (likely a split or a differently adjusted export: re-export full history).
-   The result must still be a full history (loadStock checks 1500+ days). */
+   The result must still be a full history (loadStock checks 1500+ days, or the stock's min_days). */
 function findFile(dir, stem) {
   const c = fs.readdirSync(dir).filter((f) => f.startsWith(stem) && f.toLowerCase().endsWith('.csv'));
   if (!c.length) throw new Error('no file "' + stem + '*.csv" in ' + dir);
@@ -71,7 +71,10 @@ function group(D, keyOf, closedOf) {
 function loadStock(dir, S, now) {
   const { f, rows } = findFile(dir, S.file);
   const D = rows.filter((r) => closeAt(r.t, S.market) <= now);
-  if (D.length < 1500) throw new Error(S.name + ': only ' + D.length + ' closed days');
+  // 1500 closed days (about 6 years) unless the stock's config sets min_days (owner, 4 Dec 2026: HOOD, IPO Jul 2021, built
+  // with a short history; the 200W needs about 1000 days)
+  const MIN = S.min_days || 1500;
+  if (D.length < MIN) throw new Error(S.name + ': only ' + D.length + ' closed days (needs ' + MIN + ')');
   for (let i = Math.max(1, D.length - 250); i < D.length; i++) if (Math.abs(D[i].c / D[i - 1].c - 1) > 0.4) throw new Error(S.name + ': impossible jump on ' + new Date(D[i].t * 1000).toISOString().slice(0, 10));
   const lastT = D[D.length - 1].t;
   const W = group(D, weekStart, (w) => new Date(w.last * 1000).getUTCDay() === 5 || w.t + 7 * DAY <= now || w.t < weekStart(lastT));
