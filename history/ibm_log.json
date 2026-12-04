@@ -5360,6 +5360,27 @@
    "btc_chg": null,
    "logged_at": "2026-12-02 12:18 UTC",
    "live": false
+  },
+  {
+   "key": "bottom|2026-07-15|closed",
+   "swing": "bottom|2026-07-15",
+   "kind": "bottom",
+   "event": "closed",
+   "extreme": {
+    "day": "2026-07-22",
+    "usdtd": 205.77,
+    "btc": null
+   },
+   "next": {
+    "day": "2026-12-03",
+    "usdtd": 274.67,
+    "btc": null,
+    "days": 94,
+    "usdtd_chg": 33.5,
+    "btc_chg": null
+   },
+   "logged_at": "2026-12-04 08:50 UTC",
+   "live": true
   }
  ]
 }

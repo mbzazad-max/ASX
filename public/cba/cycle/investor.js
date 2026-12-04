@@ -52,7 +52,7 @@
     const N = P.now, Z = [...P.zones].sort((a, b) => b.level - a.level);
     const c = card('Weekly buy zones');
     c.append(el('p', 'note', `Where ${name} has found support on the weekly. <b>Tested</b> = a week came down from above to within 1% of the average; <b>held</b> = it closed back above. Bull setup = 50W above the 100W (now: ${N.bull_setup ? 'yes' : 'no'}). Since ${dd(P.since)}.`));
-    c.append(table(['Average', 'Level', 'From now', 'Held (all)', 'Held in bull setup', 'Median 26 wks after a hold'], Z.map((z) => [`<b>${z.sma}</b>`, f(z.level), sp((z.level / P.price - 1) * 100), `${z.held}% <span class="note">of ${z.tests}</span>`, `${z.bull_held}% <span class="note">of ${z.bull_tests}</span>`, sp(z.after26_med)])));
+    c.append(table(['Average', 'Level', 'From now', 'Held (all)', 'Held in bull setup', 'Median 26 wks after a hold'], Z.map((z) => [`<b>${z.sma}</b>`, f(z.level), sp((z.level / P.price - 1) * 100), z.tests ? `${z.held}% <span class="note">of ${z.tests}</span>` : '<span class="note">not tested yet</span>', z.bull_tests ? `${z.bull_held}% <span class="note">of ${z.bull_tests}</span>` : '<span class="note">not tested yet</span>', sp(z.after26_med)])));
     c.append(el('p', 'note', `Averages above the price are resistance, not support, until ${name} closes back over them. Read with the Investor entry signals above: a zone is a place to look, not a signal on its own.`));
     return c;
   }
