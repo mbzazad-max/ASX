@@ -73,6 +73,7 @@ function make(A) {
   const el = (tag, attrs, html) => { const e = document.createElement(tag); if (attrs) Object.assign(e, attrs); if (html != null) e.innerHTML = html; return e; };
   const cls = (v) => (v == null ? '' : v > 0 ? 'pos' : v < 0 ? 'neg' : '');
   const pxAt = (d, ref) => { const r = J && J.series && J.series.daily.find((x) => x[0] === d); if (!r) return '—'; const c = ref ? (r[1] / ref - 1) * 100 : null; return `<b>$${r[1].toFixed(2)}</b>${c != null ? ` <span class="${cls(c)}">(${sp(c)})</span>` : ''}`; };
+  const pxV = (v, ref) => { if (v == null) return ''; const c = ref ? (v / ref - 1) * 100 : null; return ` <b>$${v.toFixed(2)}</b>${c != null ? ` <span class="${cls(c)}">(${sp(c)})</span>` : ''}`; };
   const frac = (a) => (a && a[1] ? `${a[0]}/${a[1]}` : '—');
   const fracPct = (a) => (a && a[1] ? ` <span style="color:var(--muted)">(${Math.round(a[0] / a[1] * 100)}%)</span>` : '');
   const root = () => document.getElementById(A.root);
@@ -286,12 +287,12 @@ function make(A) {
         : 'Each swing between a USDT.D 90-day high and the next 90-day low (and back). <b>USDT.D top</b> = crypto low, <b>USDT.D bottom</b> = crypto high. For each: the extreme with BTC that day, when the best early sign and the swing signs fired (BTC change since the extreme), and what happened up to the next swing. Swings come 2–3 times a year; the few that were BTC cycle tops or bottoms are tagged. New swings and signs are added on their own; ● = written to the permanent log when it happened (history/usdtd_log.json).');
     const STAR = { top: starOf(J.top_watch && J.top_watch.fast), bottom: starOf(J.bottom_watch && J.bottom_watch.fast) };
     const ds = (x) => { const d = new Date(x + 'T00:00:00Z'); return d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + " '" + String(d.getUTCFullYear()).slice(2); };
-    const sg = (w, id, layer) => { const x = (layer === 'fast' ? w.fast : w.slow).find((y) => y.id === id); if (!x || !x.day) return '<span style="color:var(--muted)">—</span>'; const live = w.live && w.live[layer + '|' + id]; return `${ds(x.day)}${A.nobtc ? '' : ` <span class="${cls(x.btc_chg)}">${sp(x.btc_chg)}</span>`}${live ? ' <span title="logged live ' + live + '" style="color:var(--acc)">●</span>' : ''}`; };
+    const sg = (w, id, layer) => { const x = (layer === 'fast' ? w.fast : w.slow).find((y) => y.id === id); if (!x || !x.day) return '<span style="color:var(--muted)">—</span>'; const live = w.live && w.live[layer + '|' + id]; return `${ds(x.day)}${A.nobtc ? pxV(x.usdtd, w.extreme && w.extreme.usdtd) : ` <span class="${cls(x.btc_chg)}">${sp(x.btc_chg)}</span>`}${live ? ' <span title="logged live ' + live + '" style="color:var(--acc)">●</span>' : ''}`; };
     const rows = SW.slice().reverse().map((w) => {
       const top = w.kind === 'top', E = w.extreme;
       const pill = `<span class="rf-pill" style="color:${tc(top)};background:${tbg(top)}">${NM} ${top ? 'top' : 'bottom'}</span>`;
       const nFast = w.fast.filter((x) => x.day).length;
-      const after = T2 || ET ? (w.next ? `→ ${dd(w.next.day)} (${w.next.days} d): ${NM} <span class="${cls(w.next.usdtd_chg)}">${sp(w.next.usdtd_chg)}</span>, BTC <span class="${cls(w.next.btc_chg)}">${sp(w.next.btc_chg)}</span>` : `<b>open</b>, ${w.so_far.days} d so far: ${NM} <span class="${cls(w.so_far.usdtd_chg)}">${sp(w.so_far.usdtd_chg)}</span>, BTC <span class="${cls(w.so_far.btc_chg)}">${sp(w.so_far.btc_chg)}</span>`)
+      const after = T2 || ET ? (w.next ? `→ ${dd(w.next.day)} (${w.next.days} d): ${NM} <span class="${cls(w.next.usdtd_chg)}">${sp(w.next.usdtd_chg)}</span>${A.nobtc && w.next.usdtd != null ? ` to <b>$${w.next.usdtd.toFixed(2)}</b>` : ''}, BTC <span class="${cls(w.next.btc_chg)}">${sp(w.next.btc_chg)}</span>` : `<b>open</b>, ${w.so_far.days} d so far: ${NM} <span class="${cls(w.so_far.usdtd_chg)}">${sp(w.so_far.usdtd_chg)}</span>${A.nobtc && J.now && J.now.usdtd != null ? ` (now <b>$${J.now.usdtd.toFixed(2)}</b>)` : ''}, BTC <span class="${cls(w.so_far.btc_chg)}">${sp(w.so_far.btc_chg)}</span>`)
         : B ? (w.next ? `→ ${dd(w.next.day)} (${w.next.days} d): BTC <span class="${cls(w.next.btc_chg)}">${sp(w.next.btc_chg)}</span> to ${usd(w.next.btc)}` : `<b>open</b>, ${w.so_far.days} d so far: BTC <span class="${cls(w.so_far.btc_chg)}">${sp(w.so_far.btc_chg)}</span>`)
         : w.next ? `→ ${dd(w.next.day)} (${w.next.days} d): USDT.D <span class="${top ? 'pos' : 'neg'}">${sp(w.next.usdtd_chg)}</span>, BTC <span class="${cls(w.next.btc_chg)}">${sp(w.next.btc_chg)}</span>`
         : `<b>open</b>, ${w.so_far.days} d so far: USDT.D ${sp(w.so_far.usdtd_chg)}, BTC <span class="${cls(w.so_far.btc_chg)}">${sp(w.so_far.btc_chg)}</span>`;
@@ -299,11 +300,11 @@ function make(A) {
       const CY = ET ? CC.cy : { '2017-12-16': 'top', '2018-12-15': 'bottom', '2021-11-08': 'top', '2022-11-21': 'bottom', '2025-10-06': 'top' };
       const cy = Object.keys(CY).find((k) => Math.abs(Date.parse(k) - Date.parse(E.day)) <= 21 * 864e5);
       const cyTag = cy ? `<br><span class="rf-pill" style="margin-top:3px">${CYW} cycle ${CY[cy]}</span>` : '';
-      return [pill + (w.open ? ' <b style="color:var(--warn)">now</b>' : '') + cyTag, `<b>${dd(E.day)}</b><br>${OB ? usd(E.btc) : `${fp(E.usdtd)} · BTC ${usd(E.btc)}`}`,
+      return [pill + (w.open ? ' <b style="color:var(--warn)">now</b>' : '') + cyTag, `<b>${dd(E.day)}</b><br>${A.nobtc ? `<b>$${E.usdtd.toFixed(2)}</b>` : OB ? usd(E.btc) : `${fp(E.usdtd)} · BTC ${usd(E.btc)}`}`,
         `★ ${st ? sg(w, st.id, 'fast') : '—'}<br><span style="color:var(--muted)">${nFast}/6 fast signs</span>`,
         ['d20', 'd50', 'w20', 'w50'].map((id) => `<span style="color:var(--muted)">${id.replace('d', '').replace('w', '') + (id[0] === 'd' ? 'D' : 'W')}</span> ${sg(w, id, 'slow')}`).join('<br>'), after];
     });
-    const head = ['Swing', OB ? 'Extreme' : 'Extreme (BTC that day)', 'Early ★ (daily)', 'Swing signs: 20D · 50D · 20W · 50W', 'Then (to the next swing)'];
+    const head = ['Swing', OB || A.nobtc ? 'Extreme' : 'Extreme (BTC that day)', 'Early ★ (daily)', 'Swing signs: 20D · 50D · 20W · 50W', 'Then (to the next swing)'];
     c.append(table(head, rows.slice(0, 10)));
     if (rows.length > 10) { const d = el('details'); d.append(el('summary', { className: 'rf-note' }, `Show all ${rows.length} swings since ${ET ? CC.sinceY : B ? '2015' : '2017'}`)); d.append(table(head, rows.slice(10))); c.append(d); }
     c.append(el('p', { className: 'rf-note' }, `★ = the fast sign with the best record: for ${NM} tops, ${STAR.top ? STAR.top.label.charAt(0).toLowerCase() + STAR.top.label.slice(1) : '—'}; for ${NM} bottoms, ${STAR.bottom ? STAR.bottom.label.charAt(0).toLowerCase() + STAR.bottom.label.slice(1) : '—'}. Signs are crosses (${NM} had to be on the other side of the level after the extreme).${B ? '' : ' Dates before 2020 are in the USDT launch years.'}`));
