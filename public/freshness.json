@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-15T03:59:34.000Z",
+ "generated": "2026-12-15T08:57:02.000Z",
  "stocks": [
   {
    "sym": "CBA",
    "file": "ASX_DLY_CBA, 1D_all.csv",
    "first_day": "1996-03-18",
-   "last_day": "2026-12-14",
-   "days": 7771,
+   "last_day": "2026-12-15",
+   "days": 7772,
    "weeks": 1604,
    "dropped_forming": 0,
    "behind_trading_days": 0
@@ -15,88 +15,88 @@
    "sym": "SPX",
    "file": "SP_DLY_SPX, 1D_all.csv",
    "first_day": "2004-05-21",
-   "last_day": "2026-12-11",
-   "days": 5676,
+   "last_day": "2026-12-14",
+   "days": 5677,
    "weeks": 1178,
    "dropped_forming": 0,
-   "behind_trading_days": 1
+   "behind_trading_days": 0
   },
   {
    "sym": "NVDA",
    "file": "BATS_NVDA, 1D_all.csv",
    "first_day": "2004-05-20",
-   "last_day": "2026-12-11",
-   "days": 5677,
+   "last_day": "2026-12-14",
+   "days": 5678,
    "weeks": 1178,
    "dropped_forming": 0,
-   "behind_trading_days": 1
+   "behind_trading_days": 0
   },
   {
    "sym": "GOOGL",
    "file": "BATS_GOOGL, 1D_all.csv",
    "first_day": "2004-08-19",
-   "last_day": "2026-12-11",
-   "days": 5615,
+   "last_day": "2026-12-14",
+   "days": 5616,
    "weeks": 1165,
    "dropped_forming": 0,
-   "behind_trading_days": 1
+   "behind_trading_days": 0
   },
   {
    "sym": "AMZN",
    "file": "BATS_AMZN, 1D_all.csv",
    "first_day": "2004-05-20",
-   "last_day": "2026-12-11",
-   "days": 5677,
+   "last_day": "2026-12-14",
+   "days": 5678,
    "weeks": 1178,
    "dropped_forming": 0,
-   "behind_trading_days": 1
+   "behind_trading_days": 0
   },
   {
    "sym": "TSLA",
    "file": "BATS_TSLA, 1D_all.csv",
    "first_day": "2010-06-29",
-   "last_day": "2026-12-11",
-   "days": 4140,
+   "last_day": "2026-12-14",
+   "days": 4141,
    "weeks": 859,
    "dropped_forming": 0,
-   "behind_trading_days": 1
+   "behind_trading_days": 0
   },
   {
    "sym": "IBM",
    "file": "BATS_IBM, 1D_all.csv",
    "first_day": "2004-05-20",
-   "last_day": "2026-12-11",
-   "days": 5677,
+   "last_day": "2026-12-14",
+   "days": 5678,
    "weeks": 1178,
    "dropped_forming": 0,
-   "behind_trading_days": 1
+   "behind_trading_days": 0
   },
   {
    "sym": "DELL",
    "file": "BATS_DELL, 1D_all.csv",
    "first_day": "2016-08-17",
-   "last_day": "2026-12-11",
-   "days": 2595,
+   "last_day": "2026-12-14",
+   "days": 2596,
    "weeks": 539,
    "dropped_forming": 0,
-   "behind_trading_days": 1
+   "behind_trading_days": 0
   },
   {
    "sym": "INTC",
    "file": "BATS_INTC, 1D_all.csv",
    "first_day": "2009-05-21",
-   "last_day": "2026-12-11",
-   "days": 4418,
+   "last_day": "2026-12-14",
+   "days": 4419,
    "weeks": 917,
    "dropped_forming": 0,
-   "behind_trading_days": 1
+   "behind_trading_days": 0
   },
   {
    "sym": "BHP",
    "file": "ASX_DLY_BHP, 1D_all.csv",
    "first_day": "2008-04-16",
-   "last_day": "2026-12-14",
-   "days": 4727,
+   "last_day": "2026-12-15",
+   "days": 4728,
    "weeks": 974,
    "dropped_forming": 0,
    "behind_trading_days": 0
@@ -105,21 +105,21 @@
    "sym": "MSTR",
    "file": "BATS_MSTR, 1D_all.csv",
    "first_day": "2007-09-21",
-   "last_day": "2026-12-11",
-   "days": 4837,
+   "last_day": "2026-12-14",
+   "days": 4838,
    "weeks": 1004,
    "dropped_forming": 0,
-   "behind_trading_days": 1
+   "behind_trading_days": 0
   },
   {
    "sym": "HOOD",
    "file": "BATS_HOOD, 1D_all.csv",
    "first_day": "2021-07-29",
-   "last_day": "2026-12-11",
-   "days": 1350,
+   "last_day": "2026-12-14",
+   "days": 1351,
    "weeks": 281,
    "dropped_forming": 0,
-   "behind_trading_days": 1
+   "behind_trading_days": 0
   }
  ],
  "kept": []
