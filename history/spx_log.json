@@ -4415,6 +4415,19 @@
    "btc_chg": null,
    "logged_at": "2026-12-16 18:19 UTC",
    "live": true
+  },
+  {
+   "key": "bottom|2026-11-19|fast|div10",
+   "swing": "bottom|2026-11-19",
+   "kind": "bottom",
+   "layer": "fast",
+   "sign": "div10",
+   "day": "2026-12-17",
+   "usdtd": 7196.6,
+   "btc": null,
+   "btc_chg": null,
+   "logged_at": "2026-12-18 14:19 UTC",
+   "live": true
   }
  ]
 }
