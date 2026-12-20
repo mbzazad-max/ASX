@@ -22,7 +22,7 @@
   function draw(R, P) {
     const e = P.engine, spot = P.spot, out = [];
     // 1. headline + verdicts
-    const head = card('Trade plan · daily and weekly levels', `Spot, long swings. Last daily close <b>${f(spot)}</b> (${dd(P.asof)}). Levels from the BTC &amp; ETH dashboard's own level engine (3+ methods agree) on ${'1D and 1W'} only; structure shifts on daily candles; checks from this stock's RSI(7) and cycle read. Rules of thumb, not financial advice.`);
+    const head = card('Trade plan · daily and weekly levels', `Spot, long swings. Last daily close <b>${f(spot)}</b> (${dd(P.asof)}). Levels from the Crypto Dashboard's own level engine (3+ methods agree) on ${'1D and 1W'} only; structure shifts on daily candles; checks from this stock's RSI(7) and cycle read. Rules of thumb, not financial advice.`);
     const vk = /Main|Starter/.test(P.verdict) ? 'ok' : /Small/.test(P.verdict) ? 'warn' : '';
     head.append(el('p', null, `${pill('Buy: ' + P.verdict, vk)} ${pill('Trim: ' + P.trim, P.trim === 'Hold' ? '' : P.trim === 'Take profit' ? 'bad' : 'warn')} ${pill('Bias: ' + e.bias)} ${pill(e.status)} ${pill(e.trend_state)} ${pill(e.vol_state)} ${P.read ? pill('Weekly read: ' + P.read) : ''}`));
     head.append(el('p', 'note', `<b>Buy:</b> ${P.verdict_note} <b>Trim:</b> ${P.trim_note}`));
