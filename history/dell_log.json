@@ -1489,6 +1489,19 @@
    "btc_chg": null,
    "logged_at": "2026-12-04 08:50 UTC",
    "live": true
+  },
+  {
+   "key": "bottom|2026-11-05|slow|d50",
+   "swing": "bottom|2026-11-05",
+   "kind": "bottom",
+   "layer": "slow",
+   "sign": "d50",
+   "day": "2026-12-24",
+   "usdtd": 369.71,
+   "btc": null,
+   "btc_chg": null,
+   "logged_at": "2026-12-25 15:07 UTC",
+   "live": true
   }
  ]
 }
