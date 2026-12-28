@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T18:06:39.000Z",
+ "generated": "2026-12-28T21:41:36.000Z",
  "stocks": [
   {
    "sym": "CBA",
@@ -19,7 +19,7 @@
    "days": 5685,
    "weeks": 1180,
    "dropped_forming": 0,
-   "behind_trading_days": 1
+   "behind_trading_days": 2
   },
   {
    "sym": "NVDA",
@@ -29,7 +29,7 @@
    "days": 5686,
    "weeks": 1180,
    "dropped_forming": 0,
-   "behind_trading_days": 1
+   "behind_trading_days": 2
   },
   {
    "sym": "GOOGL",
@@ -39,7 +39,7 @@
    "days": 5624,
    "weeks": 1167,
    "dropped_forming": 0,
-   "behind_trading_days": 1
+   "behind_trading_days": 2
   },
   {
    "sym": "AMZN",
@@ -49,7 +49,7 @@
    "days": 5686,
    "weeks": 1180,
    "dropped_forming": 0,
-   "behind_trading_days": 1
+   "behind_trading_days": 2
   },
   {
    "sym": "TSLA",
@@ -59,7 +59,7 @@
    "days": 4149,
    "weeks": 861,
    "dropped_forming": 0,
-   "behind_trading_days": 1
+   "behind_trading_days": 2
   },
   {
    "sym": "IBM",
@@ -69,7 +69,7 @@
    "days": 5686,
    "weeks": 1180,
    "dropped_forming": 0,
-   "behind_trading_days": 1
+   "behind_trading_days": 2
   },
   {
    "sym": "DELL",
@@ -79,7 +79,7 @@
    "days": 2604,
    "weeks": 541,
    "dropped_forming": 0,
-   "behind_trading_days": 1
+   "behind_trading_days": 2
   },
   {
    "sym": "INTC",
@@ -89,7 +89,7 @@
    "days": 4427,
    "weeks": 919,
    "dropped_forming": 0,
-   "behind_trading_days": 1
+   "behind_trading_days": 2
   },
   {
    "sym": "BHP",
@@ -109,7 +109,7 @@
    "days": 4846,
    "weeks": 1006,
    "dropped_forming": 0,
-   "behind_trading_days": 1
+   "behind_trading_days": 2
   },
   {
    "sym": "HOOD",
@@ -119,7 +119,7 @@
    "days": 1359,
    "weeks": 283,
    "dropped_forming": 0,
-   "behind_trading_days": 1
+   "behind_trading_days": 2
   }
  ],
  "kept": []
